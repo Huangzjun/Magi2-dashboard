@@ -1,5 +1,7 @@
 # Raw full-resolution inference outputs & temporary caches (only web-optimized docs/assets/ are committed)
-runs/
+/runs/
+/merged_cache/
+/text_cache_12/
 *.log
 __pycache__/
 *.pyc
