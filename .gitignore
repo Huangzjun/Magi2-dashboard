@@ -1,0 +1,6 @@
+# Raw full-resolution inference outputs & temporary caches (only web-optimized docs/assets/ are committed)
+runs/
+*.log
+__pycache__/
+*.pyc
+.DS_Store

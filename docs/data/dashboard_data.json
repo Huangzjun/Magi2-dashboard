@@ -1,0 +1,1116 @@
+{
+  "generated_at": "2026-12-29T03:41:13.317433+00:00",
+  "project": {
+    "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
+    "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
+    "inference_profiles": [
+      {
+        "mode": "bf16",
+        "name": "BF16 Fast Load (Lossless Reference)",
+        "backend": "mindie_fused_bf16 + FlashAttn3",
+        "purpose": "Zero quantization bias; gold-standard Teacher vs Student quality A/B evaluation."
+      },
+      {
+        "mode": "mxfp8",
+        "name": "Online MXFP8 + RainFusion Sparse (0.8)",
+        "backend": "mindie_fused_w8a8 + RainFusion FP8",
+        "purpose": "Fast online quantized inference directly from merged BF16 Student checkpoints."
+      },
+      {
+        "mode": "mixed",
+        "name": "Online Mixed W4A4/W8A8 Resident",
+        "backend": "mindie_fused (zero CPU offload)",
+        "purpose": "Full-resident 8-NPU high-throughput deployment speed test."
+      }
+    ]
+  },
+  "benchmark": {
+    "suite_name": "MAGI-2 Audio-Video Distillation Benchmark (12 Scenarios)",
+    "version": "1.0",
+    "description": "12 curated audio-video prompts covering lip-sync, musical transients, fast sports motion, night reflections, fluid physics, fire/particles, multi-speaker dialogue, mechanical vehicles, macro textures, Chinese vocals, aerial parallax, and fine text rendering.",
+    "defaults": {
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "fps": 25.0,
+      "seconds": 5.0,
+      "video_shift": 7.0,
+      "audio_shift": 3.0,
+      "generate_audio": true,
+      "video_decoder": "turbo"
+    },
+    "prompts": [
+      {
+        "id": "P01_lipsync_cafe",
+        "title": "Sunlit Cafe Speech & Coffee Pour",
+        "category": "Lip-Sync & Speech",
+        "difficulty": "Medium",
+        "language": "EN",
+        "seed": 42,
+        "seconds": 5.0,
+        "anchor": "Matches Phase-0 diagnostic anchor prompt for direct longitudinal tracking.",
+        "visual_focus": [
+          "Facial identity & lip motion",
+          "Translucent rising steam",
+          "Liquid pour trajectory",
+          "Warm sunlit bokeh"
+        ],
+        "audio_focus": [
+          "Clear human voice articulation",
+          "Audio-visual lip synchronization",
+          "Ceramic coffee pouring foley"
+        ],
+        "rubric": "Check mouth/teeth stability, natural blink/expression, crisp steam without mushy blur, and clean speech free of metallic buzz.",
+        "prompt": "A close-up of a woman speaking clearly in a sunlit cafe while pouring steaming coffee into a ceramic cup."
+      },
+      {
+        "id": "P02_acoustic_guitar",
+        "title": "Golden Hour Acoustic Guitar",
+        "category": "Music & Instrument Sync",
+        "difficulty": "Hard",
+        "language": "EN",
+        "seed": 102,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Left/right finger articulation",
+          "Guitar fret & string geometry",
+          "Warm golden-hour depth of field"
+        ],
+        "audio_focus": [
+          "Plucked string transient alignment",
+          "Natural acoustic body resonance",
+          "Soft vocal humming"
+        ],
+        "rubric": "Verify fingers do not fuse or teleport across frets, strumming matches plucked note attacks, and harmonic decay sounds natural.",
+        "prompt": "A warm close-up of a street musician on a sunlit cobblestone alley at golden hour, his fingers delicately fingerpicking and strumming a weathered wooden acoustic guitar while softly humming a gentle folk melody."
+      },
+      {
+        "id": "P03_basketball_dribble",
+        "title": "Fast Crossover & Basketball Swish",
+        "category": "Fast Action & Sports",
+        "difficulty": "Hard",
+        "language": "EN",
+        "seed": 103,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Rapid limb kinematics",
+          "Ball spherical consistency",
+          "Hardwood floor reflections",
+          "Net deformation on swish"
+        ],
+        "audio_focus": [
+          "Rhythmic bounce sync",
+          "Sneaker rubber squeaks",
+          "Crisp chain/nylon net swish"
+        ],
+        "rubric": "Check for motion ghosting or double-ball artifacts during fast crossover; confirm each floor bounce aligns with impact audio.",
+        "prompt": "A dynamic low-angle tracking shot of a basketball player dribbling rapidly across a polished indoor wooden court, executing a sharp crossover, and pulling up to sink a clean swish shot as sneakers squeak and the net snaps."
+      },
+      {
+        "id": "P04_rain_neon_tokyo",
+        "title": "Rainy Neon Alley Reflections",
+        "category": "Night Lighting & Ambience",
+        "difficulty": "Medium",
+        "language": "EN",
+        "seed": 104,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Dark shadow dynamic range",
+          "Wet asphalt specular reflections",
+          "Falling rain streaks",
+          "Transparent umbrellas"
+        ],
+        "audio_focus": [
+          "Steady rain patter texture",
+          "Distant muffled city traffic",
+          "Absence of high-frequency hiss artifacts"
+        ],
+        "rubric": "Inspect dark regions for temporal flicker or quantization banding; verify rain audio sounds organic rather than white-noise static.",
+        "prompt": "A cinematic slow push-in down a rain-soaked neon alleyway in Tokyo at night; glowing cyan and magenta signs ripple across wet asphalt puddles as pedestrians walk past under clear umbrellas amid gentle rain and distant city ambience."
+      },
+      {
+        "id": "P05_ocean_retriever",
+        "title": "Golden Retriever in Ocean Surf",
+        "category": "Fluid Physics & Fur",
+        "difficulty": "Hard",
+        "language": "EN",
+        "seed": 105,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Backlit water spray droplets",
+          "Wet fur strand coherence",
+          "Breaking shallow wave foam",
+          "Animal gait stability"
+        ],
+        "audio_focus": [
+          "Rolling ocean surf roar",
+          "Energetic water splashes",
+          "Playful dog barks"
+        ],
+        "rubric": "Evaluate whether fast-moving water splashes stay crisp instead of smearing into grey fog, and whether dog anatomy holds across strides.",
+        "prompt": "A golden retriever sprinting joyfully through shallow turquoise ocean surf at sunset, spraying sparkling backlit water droplets into the warm air while letting out playful barks over the rolling crash of waves."
+      },
+      {
+        "id": "P06_wok_flames_kitchen",
+        "title": "High-Flame Wok Stir-Fry",
+        "category": "Fire, Smoke & Particles",
+        "difficulty": "Extreme",
+        "language": "EN",
+        "seed": 106,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Licking orange flames & sparks",
+          "Tossed food trajectories",
+          "Rising steam & smoke plumes",
+          "Metallic specular highlights"
+        ],
+        "audio_focus": [
+          "High-energy oil sizzling",
+          "Gas burner roar",
+          "Crisp metal spatula-on-wok clanks"
+        ],
+        "rubric": "Extreme stress test for 8-step distillation: high-frequency fire/sparks and crisp sizzling audio easily collapse or smear under aggressive step reduction.",
+        "prompt": "Inside a bustling open restaurant kitchen, a chef expertly tosses colorful sliced vegetables and noodles in a seasoned carbon-steel wok over roaring orange flames, sending glowing sparks and fragrant steam upward with loud sizzling and rhythmic metallic clanks."
+      },
+      {
+        "id": "P07_two_person_dialogue",
+        "title": "Jazz Lounge Two-Person Dialogue",
+        "category": "Multi-Speaker Dialogue",
+        "difficulty": "Extreme",
+        "language": "EN",
+        "seed": 107,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Dual-subject identity lock",
+          "Eye contact & gaze shifts",
+          "Natural turn-taking expressions",
+          "Warm moody tungsten lighting"
+        ],
+        "audio_focus": [
+          "Two distinct voices taking turns",
+          "Soft natural laughter",
+          "Subtle background upright bass & jazz drums"
+        ],
+        "rubric": "Verify that neither speaker's face drifts, only the active speaker's lips move during turn-taking, and dialogue stays intelligible over jazz.",
+        "prompt": "A medium two-shot across a warm candlelit table in a cozy jazz lounge: a man in round glasses smiles and asks a brief question, and the woman across from him laughs softly before answering, while quiet upright bass and brushed drums play in the background."
+      },
+      {
+        "id": "P08_steam_train_snow",
+        "title": "Alpine Steam Train in Snowfall",
+        "category": "Vehicle & Particles",
+        "difficulty": "Hard",
+        "language": "EN",
+        "seed": 108,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Rigid locomotive geometry & wheels",
+          "Dense falling snowflakes",
+          "Volumetric white steam plumes",
+          "Tracking camera parallax"
+        ],
+        "audio_focus": [
+          "Rhythmic metallic rail clatter",
+          "Pressurized steam chugging",
+          "Deep resonant brass whistle"
+        ],
+        "rubric": "Check wheel/boiler rigidity during fast tracking motion and verify snow particles do not strobe; listen for clean low-frequency whistle.",
+        "prompt": "A dramatic cinematic tracking shot of a vintage black steam locomotive thundering across a curved stone viaduct through heavy falling snow in pine-covered mountains, billowing thick white steam plumes while blowing a deep resonant brass whistle over rhythmic rail clatter."
+      },
+      {
+        "id": "P09_macro_watchmaker",
+        "title": "Macro Mechanical Watch Assembly",
+        "category": "Macro Detail & Micro-Audio",
+        "difficulty": "Medium",
+        "language": "EN",
+        "seed": 109,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Micro-gear teeth sharpness",
+          "Brushed brass & steel reflections",
+          "Shallow macro focus plane",
+          "Steady tweezers motion"
+        ],
+        "audio_focus": [
+          "Delicate rhythmic watch ticking",
+          "Subtle metallic contact click",
+          "Ultra-clean quiet studio noise floor"
+        ],
+        "rubric": "Ideal sharpness & audio cleanliness probe: gear teeth immediately reveal blurriness, and quiet ambience exposes any audio distortion or hiss.",
+        "prompt": "An extreme macro close-up under a warm desk lamp of a watchmaker's fine brass tweezers delicately lowering a tiny ruby-jeweled gear into an intricate mechanical wristwatch movement as golden balance wheels oscillate with crisp rhythmic ticking."
+      },
+      {
+        "id": "P10_chinese_peking_opera",
+        "title": "Peking Opera Silk Sleeves (ZH)",
+        "category": "Multilingual & Singing",
+        "difficulty": "Hard",
+        "language": "ZH",
+        "seed": 110,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Ornate headdress & painted makeup",
+          "Flowing white water-sleeve cloth physics",
+          "Warm stage spotlight contrast"
+        ],
+        "audio_focus": [
+          "Expressive Peking opera vocal timbre",
+          "Traditional Jinghu fiddle & woodblock percussion",
+          "Clean Chinese pronunciation"
+        ],
+        "rubric": "Tests native Chinese prompt comprehension, intricate costume/makeup stability during spin, cloth dynamics, and traditional vocal fidelity.",
+        "prompt": "古典木质戏台暖色聚光灯下，一位身着精致刺绣戏服的京剧青衣演员轻甩洁白水袖优雅转身，眼神灵动，清亮婉转的唱腔伴随悠扬的京胡与清脆的板鼓声回荡在剧场中。"
+      },
+      {
+        "id": "P11_eagle_alpine_drone",
+        "title": "Soaring Eagle Over Alpine Peaks",
+        "category": "Aerial Parallax & Nature",
+        "difficulty": "Easy",
+        "language": "EN",
+        "seed": 111,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Grand 3D aerial camera sweep",
+          "Feather & wingtip silhouette",
+          "Sunlit snow peaks & cloud sea"
+        ],
+        "audio_focus": [
+          "Smooth rushing alpine wind",
+          "Distant piercing eagle cry",
+          "Dynamic stereo spatial depth"
+        ],
+        "rubric": "Baseline global coherence test: mountain ridges should exhibit smooth parallax without warping, and wind sound should stay smooth.",
+        "prompt": "A sweeping cinematic drone shot gliding alongside a golden eagle soaring effortlessly above sunlit snow-capped alpine ridges and a drifting sea of clouds, accompanied by crisp rushing mountain wind and a distant piercing eagle cry."
+      },
+      {
+        "id": "P12_chalkboard_writing",
+        "title": "Handwriting Text on Chalkboard",
+        "category": "Text Rendering & Contact Foley",
+        "difficulty": "Extreme",
+        "language": "EN",
+        "seed": 112,
+        "seconds": 5.0,
+        "visual_focus": [
+          "Legible stroke-by-stroke text ('E = mc^2', 'MAGI-2')",
+          "Hand-to-chalk contact accuracy",
+          "Floating chalk dust in sunbeam"
+        ],
+        "audio_focus": [
+          "Crisp dry chalk scraping rhythm",
+          "Synchronized pauses between strokes",
+          "Quiet classroom room tone"
+        ],
+        "rubric": "Hardest structural precision test: evaluate text legibility, stroke persistence (no vanishing letters), and chalk-on-slate audio sync.",
+        "prompt": "An over-the-shoulder close-up of a professor's hand steadily writing the clear white chalk text 'MAGI-2' and 'E = mc^2' across a dark green classroom chalkboard, tiny chalk dust motes drifting through a sunbeam as crisp dry chalk scraping sounds align with each stroke."
+      }
+    ]
+  },
+  "runs": [],
+  "phase0": {
+    "prompt": "A close-up of a woman speaking clearly in a sunlit cafe while pouring steaming coffee into a ceramic cup.",
+    "seconds": 3.0,
+    "seed": 42,
+    "resolution": "1280x720",
+    "video_tokens": 72000,
+    "audio_len": 135,
+    "runs": [
+      {
+        "id": "A0_s16_v7.0",
+        "label": "A0 · Teacher 16-step (v_shift=7.0)",
+        "group": "Baseline",
+        "note": "Official 16-step Euler baseline reference.",
+        "steps": 16,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "denoise_seconds": 422.31,
+        "mean_step_seconds": 26.39,
+        "video_sharpness_laplacian": 21.5,
+        "video_temporal_motion": 1.289,
+        "video_latent_std": 0.7067,
+        "audio_latent_std": 1.1407,
+        "audio_stats": {
+          "rms": 0.04952,
+          "peak": 0.31693,
+          "hf_energy_ratio_8k": 0.00036,
+          "spectral_centroid_hz": 569.90544
+        },
+        "vs_A0_pixel": null,
+        "vs_A0_video_latent": null,
+        "vs_A0_audio_latent": null,
+        "vs_A0_audio_wav": null,
+        "video_url": "assets/phase0/A0_s16_v7.0.mp4",
+        "grid_url": "assets/phase0/A0_s16_v7.0_grid.png"
+      },
+      {
+        "id": "A1_s24_v7.0",
+        "label": "A1 · Teacher 24-step (v_shift=7.0)",
+        "group": "Baseline",
+        "note": "Higher step ceiling reference; sharpest texture & motion.",
+        "steps": 24,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "denoise_seconds": 721.35,
+        "mean_step_seconds": 30.06,
+        "video_sharpness_laplacian": 32.45,
+        "video_temporal_motion": 1.653,
+        "video_latent_std": 0.749,
+        "audio_latent_std": 1.1571,
+        "audio_stats": {
+          "rms": 0.03961,
+          "peak": 0.29377,
+          "hf_energy_ratio_8k": 0.0003,
+          "spectral_centroid_hz": 569.40884
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 21.3463,
+          "pixel_mae": 14.5124
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.1747,
+          "mae": 0.29978,
+          "rel_l2": 0.58896,
+          "cosine": 0.83808,
+          "psnr_range": 25.78528
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.37115,
+          "mae": 0.47891,
+          "rel_l2": 0.53412,
+          "cosine": 0.85982,
+          "psnr_range": 24.38505
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00071,
+          "mae": 0.01646,
+          "rel_l2": 0.53712,
+          "cosine": 0.8447,
+          "psnr_range": 26.11297
+        },
+        "video_url": "assets/phase0/A1_s24_v7.0.mp4",
+        "grid_url": "assets/phase0/A1_s24_v7.0_grid.png"
+      },
+      {
+        "id": "A3a_s16_v5.5",
+        "label": "A3a · 16-step (v_shift=5.5)",
+        "group": "Shift Probe",
+        "note": "Lower video shift reduces early-step texture sharpness.",
+        "steps": 16,
+        "video_shift": 5.5,
+        "audio_shift": 3.0,
+        "denoise_seconds": 459.1,
+        "mean_step_seconds": 28.69,
+        "video_sharpness_laplacian": 15.66,
+        "video_temporal_motion": 0.902,
+        "video_latent_std": 0.6729,
+        "audio_latent_std": 1.1245,
+        "audio_stats": {
+          "rms": 0.04464,
+          "peak": 0.22291,
+          "hf_energy_ratio_8k": 0.00062,
+          "spectral_centroid_hz": 476.12569
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 20.2157,
+          "pixel_mae": 17.5138
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.21787,
+          "mae": 0.34268,
+          "rel_l2": 0.65771,
+          "cosine": 0.77411,
+          "psnr_range": 24.82624
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.29921,
+          "mae": 0.38889,
+          "rel_l2": 0.47957,
+          "cosine": 0.88346,
+          "psnr_range": 25.32079
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00097,
+          "mae": 0.01899,
+          "rel_l2": 0.62884,
+          "cosine": 0.78607,
+          "psnr_range": 24.74358
+        },
+        "video_url": "assets/phase0/A3a_s16_v5.5.mp4",
+        "grid_url": "assets/phase0/A3a_s16_v5.5_grid.png"
+      },
+      {
+        "id": "B1_s8_v7.0",
+        "label": "B1 · Naive 8-step (v_shift=7.0)",
+        "group": "Step Reduction",
+        "note": "Direct 8-step without distillation: temporal motion drops -49%, audio RMS -42%.",
+        "steps": 8,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "denoise_seconds": 240.24,
+        "mean_step_seconds": 30.03,
+        "video_sharpness_laplacian": 17.85,
+        "video_temporal_motion": 0.662,
+        "video_latent_std": 0.5886,
+        "audio_latent_std": 0.9337,
+        "audio_stats": {
+          "rms": 0.02857,
+          "peak": 0.18087,
+          "hf_energy_ratio_8k": 0.00088,
+          "spectral_centroid_hz": 533.18587
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 19.1245,
+          "pixel_mae": 21.1945
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.23669,
+          "mae": 0.36819,
+          "rel_l2": 0.68554,
+          "cosine": 0.73495,
+          "psnr_range": 24.46635
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.40646,
+          "mae": 0.47995,
+          "rel_l2": 0.55895,
+          "cosine": 0.82927,
+          "psnr_range": 23.99037
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00123,
+          "mae": 0.02487,
+          "rel_l2": 0.70958,
+          "cosine": 0.71876,
+          "psnr_range": 23.6943
+        },
+        "video_url": "assets/phase0/B1_s8_v7.0.mp4",
+        "grid_url": "assets/phase0/B1_s8_v7.0_grid.png"
+      },
+      {
+        "id": "B2_s8_v5.5",
+        "label": "B2 · Naive 8-step (v_shift=5.5)",
+        "group": "Step Reduction",
+        "note": "8-step with lower shift degrades audio cosine further (0.625).",
+        "steps": 8,
+        "video_shift": 5.5,
+        "audio_shift": 3.0,
+        "denoise_seconds": 238.5,
+        "mean_step_seconds": 29.81,
+        "video_sharpness_laplacian": 15.19,
+        "video_temporal_motion": 0.685,
+        "video_latent_std": 0.5698,
+        "audio_latent_std": 0.9058,
+        "audio_stats": {
+          "rms": 0.02479,
+          "peak": 0.16109,
+          "hf_energy_ratio_8k": 0.00122,
+          "spectral_centroid_hz": 625.3382
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 18.3621,
+          "pixel_mae": 23.5584
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.25667,
+          "mae": 0.38851,
+          "rel_l2": 0.71389,
+          "cosine": 0.7076,
+          "psnr_range": 24.11437
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.47195,
+          "mae": 0.52316,
+          "rel_l2": 0.6023,
+          "cosine": 0.79828,
+          "psnr_range": 23.34166
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00153,
+          "mae": 0.02807,
+          "rel_l2": 0.79029,
+          "cosine": 0.62526,
+          "psnr_range": 22.75859
+        },
+        "video_url": "assets/phase0/B2_s8_v5.5.mp4",
+        "grid_url": "assets/phase0/B2_s8_v5.5_grid.png"
+      },
+      {
+        "id": "B3_s6_v7.0",
+        "label": "B3 · Naive 6-step (v_shift=7.0)",
+        "group": "Step Reduction",
+        "note": "Severe detail collapse and 5.2x higher 8kHz+ audio HF artifact ratio.",
+        "steps": 6,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "denoise_seconds": 178.08,
+        "mean_step_seconds": 29.68,
+        "video_sharpness_laplacian": 14.64,
+        "video_temporal_motion": 0.605,
+        "video_latent_std": 0.5336,
+        "audio_latent_std": 0.8164,
+        "audio_stats": {
+          "rms": 0.02138,
+          "peak": 0.1365,
+          "hf_energy_ratio_8k": 0.00189,
+          "spectral_centroid_hz": 730.23709
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 18.1244,
+          "pixel_mae": 24.2764
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.25192,
+          "mae": 0.3869,
+          "rel_l2": 0.70725,
+          "cosine": 0.70876,
+          "psnr_range": 24.19548
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.47744,
+          "mae": 0.52985,
+          "rel_l2": 0.60579,
+          "cosine": 0.80007,
+          "psnr_range": 23.29142
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00158,
+          "mae": 0.02886,
+          "rel_l2": 0.80217,
+          "cosine": 0.62872,
+          "psnr_range": 22.62904
+        },
+        "video_url": "assets/phase0/B3_s6_v7.0.mp4",
+        "grid_url": "assets/phase0/B3_s6_v7.0_grid.png"
+      },
+      {
+        "id": "C1_s16_sparse32k",
+        "label": "C1 · 16-step Sparse Window 32k",
+        "group": "Training-Free Speedup",
+        "note": "Windowed attention probe at 16 steps.",
+        "steps": 16,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "denoise_seconds": 464.46,
+        "mean_step_seconds": 29.03,
+        "video_sharpness_laplacian": 20.82,
+        "video_temporal_motion": 1.486,
+        "video_latent_std": 0.7293,
+        "audio_latent_std": 1.0758,
+        "audio_stats": {
+          "rms": 0.04253,
+          "peak": 0.34053,
+          "hf_energy_ratio_8k": 0.00066,
+          "spectral_centroid_hz": 660.84242
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 18.7577,
+          "pixel_mae": 20.7143
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.25598,
+          "mae": 0.37901,
+          "rel_l2": 0.71293,
+          "cosine": 0.75416,
+          "psnr_range": 24.12607
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.45066,
+          "mae": 0.49694,
+          "rel_l2": 0.58856,
+          "cosine": 0.81807,
+          "psnr_range": 23.54208
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00136,
+          "mae": 0.02584,
+          "rel_l2": 0.74542,
+          "cosine": 0.68813,
+          "psnr_range": 23.26632
+        },
+        "video_url": "assets/phase0/C1_s16_sparse32k.mp4",
+        "grid_url": "assets/phase0/C1_s16_sparse32k_grid.png"
+      },
+      {
+        "id": "C2_s16_velcache0.08",
+        "label": "C2 · 16-step Velocity Cache (0.08)",
+        "group": "Training-Free Speedup",
+        "note": "Step-caching baseline skipping low-drift velocity steps.",
+        "steps": 16,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "denoise_seconds": 352.94,
+        "mean_step_seconds": 22.06,
+        "video_sharpness_laplacian": 19.59,
+        "video_temporal_motion": 1.181,
+        "video_latent_std": 0.6942,
+        "audio_latent_std": 1.0411,
+        "audio_stats": {
+          "rms": 0.0417,
+          "peak": 0.27403,
+          "hf_energy_ratio_8k": 0.00035,
+          "spectral_centroid_hz": 547.8866
+        },
+        "vs_A0_pixel": {
+          "pixel_psnr": 34.6944,
+          "pixel_mae": 2.4509
+        },
+        "vs_A0_video_latent": {
+          "mse": 0.01154,
+          "mae": 0.06575,
+          "rel_l2": 0.15137,
+          "cosine": 0.98863,
+          "psnr_range": 37.58632
+        },
+        "vs_A0_audio_latent": {
+          "mse": 0.14621,
+          "mae": 0.26586,
+          "rel_l2": 0.33523,
+          "cosine": 0.94261,
+          "psnr_range": 28.43092
+        },
+        "vs_A0_audio_wav": {
+          "mse": 0.00056,
+          "mae": 0.01474,
+          "rel_l2": 0.4795,
+          "cosine": 0.87829,
+          "psnr_range": 27.09852
+        },
+        "video_url": "assets/phase0/C2_s16_velcache0.08.mp4",
+        "grid_url": "assets/phase0/C2_s16_velcache0.08_grid.png"
+      }
+    ],
+    "probe_a4_single_step_x0": [
+      {
+        "tag": "on_grid_u0.125",
+        "u": 0.125,
+        "on_grid": true,
+        "sigma_v": 0.5,
+        "sigma_a": 0.3,
+        "x0_hat_video": {
+          "mse": 0.02419,
+          "mae": 0.1163,
+          "rel_l2": 0.21915,
+          "cosine": 0.97595,
+          "psnr_range": 34.37207
+        },
+        "x0_hat_audio": {
+          "mse": 0.08198,
+          "mae": 0.22668,
+          "rel_l2": 0.25103,
+          "cosine": 0.96799,
+          "psnr_range": 30.94345
+        },
+        "vel_video": {
+          "mse": 0.09675,
+          "mae": 0.2326,
+          "rel_l2": 0.25375,
+          "cosine": 0.96752,
+          "psnr_range": 32.3859
+        },
+        "vel_audio": {
+          "mse": 0.9109,
+          "mae": 0.75559,
+          "rel_l2": 0.62455,
+          "cosine": 0.78102,
+          "psnr_range": 22.36625
+        }
+      },
+      {
+        "tag": "off_grid_u0.09375",
+        "u": 0.09375,
+        "on_grid": false,
+        "sigma_v": 0.42,
+        "sigma_a": 0.23684,
+        "x0_hat_video": {
+          "mse": 0.01924,
+          "mae": 0.10385,
+          "rel_l2": 0.19546,
+          "cosine": 0.98096,
+          "psnr_range": 35.36585
+        },
+        "x0_hat_audio": {
+          "mse": 0.05233,
+          "mae": 0.18098,
+          "rel_l2": 0.20056,
+          "cosine": 0.97969,
+          "psnr_range": 32.893
+        },
+        "vel_video": {
+          "mse": 0.10908,
+          "mae": 0.24726,
+          "rel_l2": 0.26943,
+          "cosine": 0.96337,
+          "psnr_range": 31.86527
+        },
+        "vel_audio": {
+          "mse": 0.93291,
+          "mae": 0.76412,
+          "rel_l2": 0.63205,
+          "cosine": 0.77499,
+          "psnr_range": 22.26256
+        }
+      },
+      {
+        "tag": "on_grid_u0.375",
+        "u": 0.375,
+        "on_grid": true,
+        "sigma_v": 0.80769,
+        "sigma_a": 0.64286,
+        "x0_hat_video": {
+          "mse": 0.06149,
+          "mae": 0.18453,
+          "rel_l2": 0.34941,
+          "cosine": 0.93737,
+          "psnr_range": 30.32037
+        },
+        "x0_hat_audio": {
+          "mse": 0.41154,
+          "mae": 0.50621,
+          "rel_l2": 0.56243,
+          "cosine": 0.82714,
+          "psnr_range": 23.93642
+        },
+        "vel_video": {
+          "mse": 0.09425,
+          "mae": 0.22847,
+          "rel_l2": 0.25045,
+          "cosine": 0.96828,
+          "psnr_range": 32.49972
+        },
+        "vel_audio": {
+          "mse": 0.99584,
+          "mae": 0.78744,
+          "rel_l2": 0.65302,
+          "cosine": 0.75742,
+          "psnr_range": 21.97909
+        }
+      },
+      {
+        "tag": "off_grid_u0.34375",
+        "u": 0.34375,
+        "on_grid": false,
+        "sigma_v": 0.78571,
+        "sigma_a": 0.61111,
+        "x0_hat_video": {
+          "mse": 0.05655,
+          "mae": 0.17708,
+          "rel_l2": 0.33508,
+          "cosine": 0.94256,
+          "psnr_range": 30.68404
+        },
+        "x0_hat_audio": {
+          "mse": 0.35353,
+          "mae": 0.46878,
+          "rel_l2": 0.52128,
+          "cosine": 0.85362,
+          "psnr_range": 24.59638
+        },
+        "vel_video": {
+          "mse": 0.0916,
+          "mae": 0.22537,
+          "rel_l2": 0.2469,
+          "cosine": 0.96919,
+          "psnr_range": 32.62376
+        },
+        "vel_audio": {
+          "mse": 0.94663,
+          "mae": 0.7671,
+          "rel_l2": 0.63668,
+          "cosine": 0.7712,
+          "psnr_range": 22.19916
+        }
+      },
+      {
+        "tag": "on_grid_u0.625",
+        "u": 0.625,
+        "on_grid": true,
+        "sigma_v": 0.92105,
+        "sigma_a": 0.83333,
+        "x0_hat_video": {
+          "mse": 0.11423,
+          "mae": 0.2512,
+          "rel_l2": 0.47624,
+          "cosine": 0.87987,
+          "psnr_range": 27.63046
+        },
+        "x0_hat_audio": {
+          "mse": 1.0146,
+          "mae": 0.78285,
+          "rel_l2": 0.8831,
+          "cosine": 0.47219,
+          "psnr_range": 20.01762
+        },
+        "vel_video": {
+          "mse": 0.13465,
+          "mae": 0.27273,
+          "rel_l2": 0.29935,
+          "cosine": 0.95431,
+          "psnr_range": 30.95058
+        },
+        "vel_audio": {
+          "mse": 1.46103,
+          "mae": 0.93943,
+          "rel_l2": 0.79097,
+          "cosine": 0.61228,
+          "psnr_range": 20.31438
+        }
+      },
+      {
+        "tag": "off_grid_u0.59375",
+        "u": 0.59375,
+        "on_grid": false,
+        "sigma_v": 0.91096,
+        "sigma_a": 0.81429,
+        "x0_hat_video": {
+          "mse": 0.10496,
+          "mae": 0.24083,
+          "rel_l2": 0.45651,
+          "cosine": 0.89021,
+          "psnr_range": 27.99798
+        },
+        "x0_hat_audio": {
+          "mse": 0.93427,
+          "mae": 0.75281,
+          "rel_l2": 0.84742,
+          "cosine": 0.53161,
+          "psnr_range": 20.37588
+        },
+        "vel_video": {
+          "mse": 0.12648,
+          "mae": 0.26436,
+          "rel_l2": 0.29012,
+          "cosine": 0.95715,
+          "psnr_range": 31.22238
+        },
+        "vel_audio": {
+          "mse": 1.40902,
+          "mae": 0.9245,
+          "rel_l2": 0.77676,
+          "cosine": 0.62981,
+          "psnr_range": 20.47179
+        }
+      },
+      {
+        "tag": "on_grid_u0.875",
+        "u": 0.875,
+        "on_grid": true,
+        "sigma_v": 0.98,
+        "sigma_a": 0.95455,
+        "x0_hat_video": {
+          "mse": 0.24504,
+          "mae": 0.37918,
+          "rel_l2": 0.69753,
+          "cosine": 0.72508,
+          "psnr_range": 24.31571
+        },
+        "x0_hat_audio": {
+          "mse": 1.21174,
+          "mae": 0.85802,
+          "rel_l2": 0.96509,
+          "cosine": 0.27544,
+          "psnr_range": 19.24651
+        },
+        "vel_video": {
+          "mse": 0.25515,
+          "mae": 0.38692,
+          "rel_l2": 0.41207,
+          "cosine": 0.91186,
+          "psnr_range": 28.17467
+        },
+        "vel_audio": {
+          "mse": 1.32989,
+          "mae": 0.89888,
+          "rel_l2": 0.75464,
+          "cosine": 0.65638,
+          "psnr_range": 20.72282
+        }
+      },
+      {
+        "tag": "off_grid_u0.84375",
+        "u": 0.84375,
+        "on_grid": false,
+        "sigma_v": 0.97423,
+        "sigma_a": 0.94186,
+        "x0_hat_video": {
+          "mse": 0.22111,
+          "mae": 0.35795,
+          "rel_l2": 0.66259,
+          "cosine": 0.75481,
+          "psnr_range": 24.76207
+        },
+        "x0_hat_audio": {
+          "mse": 1.16436,
+          "mae": 0.83782,
+          "rel_l2": 0.94603,
+          "cosine": 0.33437,
+          "psnr_range": 19.41972
+        },
+        "vel_video": {
+          "mse": 0.23296,
+          "mae": 0.36742,
+          "rel_l2": 0.39375,
+          "cosine": 0.91978,
+          "psnr_range": 28.5697
+        },
+        "vel_audio": {
+          "mse": 1.31254,
+          "mae": 0.88954,
+          "rel_l2": 0.7497,
+          "cosine": 0.66206,
+          "psnr_range": 20.77983
+        }
+      },
+      {
+        "tag": "off_shift_u0.5_v5.5",
+        "u": 0.5,
+        "on_grid": false,
+        "sigma_v": 0.84615,
+        "sigma_a": 0.75,
+        "x0_hat_video": {
+          "mse": 0.07224,
+          "mae": 0.1998,
+          "rel_l2": 0.37873,
+          "cosine": 0.92597,
+          "psnr_range": 29.62028
+        },
+        "x0_hat_audio": {
+          "mse": 0.67654,
+          "mae": 0.6469,
+          "rel_l2": 0.72113,
+          "cosine": 0.69596,
+          "psnr_range": 21.77765
+        },
+        "vel_video": {
+          "mse": 0.1009,
+          "mae": 0.23612,
+          "rel_l2": 0.25913,
+          "cosine": 0.966,
+          "psnr_range": 32.20369
+        },
+        "vel_audio": {
+          "mse": 1.20274,
+          "mae": 0.86254,
+          "rel_l2": 0.71766,
+          "cosine": 0.69722,
+          "psnr_range": 21.15925
+        }
+      }
+    ],
+    "probe_c2_step_drift": [
+      {
+        "step": 1,
+        "sigma_v": 0.9905660152435303,
+        "sigma_a": 0.97826087474823,
+        "rel_diff_v": 0.24718,
+        "rel_diff_a": 0.12318
+      },
+      {
+        "step": 2,
+        "sigma_v": 0.9800000190734863,
+        "sigma_a": 0.9545454382896423,
+        "rel_diff_v": 0.20216,
+        "rel_diff_a": 0.25697
+      },
+      {
+        "step": 3,
+        "sigma_v": 0.9680851101875305,
+        "sigma_a": 0.9285714030265808,
+        "rel_diff_v": 0.17831,
+        "rel_diff_a": 0.23068
+      },
+      {
+        "step": 4,
+        "sigma_v": 0.9545454382896423,
+        "sigma_a": 0.8999999761581421,
+        "rel_diff_v": 0.12455,
+        "rel_diff_a": 0.16354
+      },
+      {
+        "step": 5,
+        "sigma_v": 0.9390243887901306,
+        "sigma_a": 0.8684210777282715,
+        "rel_diff_v": 0.07928,
+        "rel_diff_a": 0.19498
+      },
+      {
+        "step": 6,
+        "sigma_v": 0.9210526347160339,
+        "sigma_a": 0.8333333134651184,
+        "rel_diff_v": 0.06799,
+        "rel_diff_a": 0.26307
+      },
+      {
+        "step": 7,
+        "sigma_v": 0.8999999761581421,
+        "sigma_a": 0.7941176295280457,
+        "rel_diff_v": 0.05184,
+        "rel_diff_a": 0.30546
+      },
+      {
+        "step": 8,
+        "sigma_v": 0.875,
+        "sigma_a": 0.75,
+        "rel_diff_v": 0.04335,
+        "rel_diff_a": 0.25642
+      },
+      {
+        "step": 9,
+        "sigma_v": 0.8448275923728943,
+        "sigma_a": 0.699999988079071,
+        "rel_diff_v": 0.04022,
+        "rel_diff_a": 0.24015
+      },
+      {
+        "step": 10,
+        "sigma_v": 0.807692289352417,
+        "sigma_a": 0.6428571343421936,
+        "rel_diff_v": 0.03856,
+        "rel_diff_a": 0.22643
+      },
+      {
+        "step": 11,
+        "sigma_v": 0.760869562625885,
+        "sigma_a": 0.5769230723381042,
+        "rel_diff_v": 0.0379,
+        "rel_diff_a": 0.16435
+      },
+      {
+        "step": 12,
+        "sigma_v": 0.699999988079071,
+        "sigma_a": 0.5,
+        "rel_diff_v": 0.0396,
+        "rel_diff_a": 0.1563
+      },
+      {
+        "step": 13,
+        "sigma_v": 0.6176470518112183,
+        "sigma_a": 0.40909090638160706,
+        "rel_diff_v": 0.04711,
+        "rel_diff_a": 0.14902
+      },
+      {
+        "step": 14,
+        "sigma_v": 0.5,
+        "sigma_a": 0.30000001192092896,
+        "rel_diff_v": 0.06554,
+        "rel_diff_a": 0.21096
+      },
+      {
+        "step": 15,
+        "sigma_v": 0.3181818127632141,
+        "sigma_a": 0.1666666716337204,
+        "rel_diff_v": 0.11763,
+        "rel_diff_a": 0.24502
+      }
+    ]
+  },
+  "training": {
+    "run_name": "MAGI-2 Route B1 · 8-Step Asymmetric DMD2 (W8A16 MoE + BF16 Dense LoRA)",
+    "target_steps": 2000,
+    "latest_step": 150,
+    "critic_steps": 0,
+    "student_steps": 0,
+    "mean_step_time_s": null,
+    "max_hbm_peak_gib": null,
+    "latest_student": null,
+    "latest_critic": null,
+    "critic_series": [],
+    "student_series": []
+  }
+}
