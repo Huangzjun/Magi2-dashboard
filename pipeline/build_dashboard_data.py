@@ -142,11 +142,27 @@ def collect_training_telemetry(metrics_jsonl: Path | None) -> dict | None:
             r = json.loads(line)
         except json.JSONDecodeError:
             continue
+        role = r.get("role")
+        if role is None and r.get("phase") is not None:
+            role = "student" if float(r["phase"]) >= 0.5 else "critic"
+        loss_val = r.get("loss") if r.get("loss") is not None else r.get("total_loss")
+        step_time_val = r.get("step_time_s") if r.get("step_time_s") is not None else r.get("seconds")
+        hbm_peak_val = r.get("hbm_peak_gib") if r.get("hbm_peak_gib") is not None else r.get("hbm_peak_gb")
+        pdmd_val = r.get("pdmd_keep")
+        if pdmd_val is None:
+            vp = r.get("video_pdmd_keep")
+            ap = r.get("audio_pdmd_keep")
+            if vp is not None and ap is not None:
+                pdmd_val = 0.5 * (float(vp) + float(ap))
+            elif vp is not None:
+                pdmd_val = vp
+            elif ap is not None:
+                pdmd_val = ap
         records.append(
             {
                 "step": r.get("step"),
-                "role": r.get("role"),
-                "loss": round(float(r["loss"]), 5) if r.get("loss") is not None else None,
+                "role": role,
+                "loss": round(float(loss_val), 5) if loss_val is not None else None,
                 "video_loss": round(float(r["video_loss"]), 5) if r.get("video_loss") is not None else None,
                 "audio_loss": round(float(r["audio_loss"]), 5) if r.get("audio_loss") is not None else None,
                 "video_dist": round(float(r["video_dist"]), 5) if r.get("video_dist") is not None else None,
@@ -155,10 +171,12 @@ def collect_training_telemetry(metrics_jsonl: Path | None) -> dict | None:
                 "audio_gap": round(float(r["audio_gap"]), 5) if r.get("audio_gap") is not None else None,
                 "video_std": round(float(r["video_std"]), 4) if r.get("video_std") is not None else None,
                 "audio_std": round(float(r["audio_std"]), 4) if r.get("audio_std") is not None else None,
-                "pdmd_keep": round(float(r["pdmd_keep"]), 4) if r.get("pdmd_keep") is not None else None,
+                "pdmd_keep": round(float(pdmd_val), 4) if pdmd_val is not None else None,
+                "video_pdmd_keep": round(float(r["video_pdmd_keep"]), 4) if r.get("video_pdmd_keep") is not None else None,
+                "audio_pdmd_keep": round(float(r["audio_pdmd_keep"]), 4) if r.get("audio_pdmd_keep") is not None else None,
                 "grad_norm": round(float(r["grad_norm"]), 4) if r.get("grad_norm") is not None else None,
-                "step_time_s": round(float(r["step_time_s"]), 2) if r.get("step_time_s") is not None else None,
-                "hbm_peak_gib": round(float(r["hbm_peak_gib"]), 2) if r.get("hbm_peak_gib") is not None else None,
+                "step_time_s": round(float(step_time_val), 2) if step_time_val is not None else None,
+                "hbm_peak_gib": round(float(hbm_peak_val), 2) if hbm_peak_val is not None else None,
                 "lr": r.get("lr"),
             }
         )

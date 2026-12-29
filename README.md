@@ -21,34 +21,34 @@ Reusable inference comparison pipeline and interactive web dashboard for evaluat
 
 > **Note**: Wait until the 8 NPUs are idle before launching inference (the script automatically checks for active training jobs).
 
-### 1. Generate 16-Step Teacher Reference (All 12 Prompts)
+### 1. Generate 16-Step Teacher Reference (10s@720p Standard BF16, All 12 Prompts)
 ```bash
 bash pipeline/run_compare.sh \
   --run-id teacher_16s_bf16 \
-  --label "Teacher 16-step (BF16)" \
-  --role teacher --mode bf16 --steps 16 --seconds 5
+  --label "Teacher 16-step (BF16 · 10s@720p)" \
+  --role teacher --mode bf16 --steps 16 --seconds 10.0
 ```
 
-### 2. Evaluate a Distilled 8-Step Student LoRA Checkpoint (Auto Zero-Copy Merge)
+### 2. Evaluate a Distilled 8-Step Student LoRA Checkpoint (Auto Zero-Copy Merge, 10s@720p)
 ```bash
 bash pipeline/run_compare.sh \
-  --run-id student_step0500_8s_bf16 \
-  --label "Student Step 500 (8-step BF16)" \
-  --role student --mode bf16 --steps 8 --seconds 5 \
-  --checkpoint-step 500 \
-  --lora-path /path/to/student_lora_step00500.safetensors \
+  --run-id student_step0200_8s_bf16 \
+  --label "Student Step 200 (8-step BF16)" \
+  --role student --mode bf16 --steps 8 --seconds 10.0 \
+  --checkpoint-step 200 \
+  --lora-path /path/to/student_lora_step00200.safetensors \
   --ref-run teacher_16s_bf16
 ```
 
-### 3. Fast 3-Prompt Smoke Check (Online MXFP8 + RainFusion)
+### 3. Fast 4-Prompt Flagship Wave (10s@720p Standard BF16)
 ```bash
 bash pipeline/run_compare.sh \
-  --run-id student_step0500_8s_mxfp8 \
-  --label "Student Step 500 (8-step MXFP8)" \
-  --role student --mode mxfp8 --steps 8 --seconds 5 \
-  --checkpoint-step 500 \
-  --lora-path /path/to/student_lora_step00500.safetensors \
-  --prompt-ids P01_lipsync_cafe,P06_wok_flames_kitchen,P10_chinese_peking_opera \
+  --run-id student_step0200_8s_bf16 \
+  --label "Student Step 200 (8-step BF16)" \
+  --role student --mode bf16 --steps 8 --seconds 10.0 \
+  --checkpoint-step 200 \
+  --lora-path /path/to/student_lora_step00200.safetensors \
+  --prompt-ids P01_lipsync_cafe,P03_basketball_dribble,P06_wok_flames_kitchen,P10_chinese_peking_opera \
   --ref-run teacher_16s_bf16
 ```
 

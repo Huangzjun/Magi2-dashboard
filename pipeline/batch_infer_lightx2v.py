@@ -81,10 +81,13 @@ def main() -> int:
 
     import torch
     import torch.distributed as dist
+    from lightx2v.models.runners.config import validate_config_paths
     from lightx2v.models.runners.registry import get_model_spec
+    from lightx2v.models.runners.runner_factory import build_runner
+    from lightx2v.utils.parallel import configure_nccl_graph, init_parallel
     from lightx2v.utils.set_config import build_startup_config
-    from lightx2v.utils.utils import build_runner
     from lightx2v_platform.base.global_var import AI_DEVICE
+    from lightx2v_platform.registry_factory import PLATFORM_DEVICE_REGISTER
 
     torch_device_module = getattr(torch, AI_DEVICE)
 
@@ -102,7 +105,7 @@ def main() -> int:
     videos_dir = out_dir / "videos"
     videos_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Build startup config and initialize the 482B LightX2V runner ONCE.
+    # 1. Build startup config, init parallel env, and initialize the 482B LightX2V runner ONCE.
     t_init_start = time.time()
     startup_args = {
         "model_cls": "magi2",
@@ -111,6 +114,13 @@ def main() -> int:
         "config_json": args.config_json,
     }
     startup_config = build_startup_config(startup_args)
+    configure_nccl_graph(startup_config)
+    if startup_config.get("parallel", False):
+        platform_device = PLATFORM_DEVICE_REGISTER[os.getenv("PLATFORM", "cuda")]
+        platform_device.init_parallel_env()
+        init_parallel(startup_config)
+    validate_config_paths(startup_config)
+
     runner = build_runner(startup_config)
     prep_ns = SimpleNamespace(**startup_args)
     get_model_spec(startup_config["model_cls"]).prepare_runner(runner, prep_ns)
@@ -245,9 +255,13 @@ def main() -> int:
             torch_device_module.empty_cache()
 
     _save_meta()
-    if dist.is_initialized():
-        dist.barrier()
-        dist.destroy_process_group()
+    try:
+        if hasattr(runner, "close"):
+            runner.close()
+    finally:
+        if dist.is_initialized():
+            dist.barrier()
+            dist.destroy_process_group()
     if is_main:
         print(f"[batch_eval] All prompts complete! Metadata saved to {meta_path}")
     return 0

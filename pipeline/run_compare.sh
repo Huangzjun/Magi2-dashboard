@@ -32,12 +32,19 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-CONTAINER="${LIGHTX2V_CONTAINER:-lightx2v-magi2}"
+CONTAINER="${LIGHTX2V_CONTAINER:-zijun-lightx2v}"
+VLLM_CONTAINER="${VLLM_CONTAINER:-magi2-zijun}"
+METRICS_CONTAINER="${METRICS_CONTAINER:-magi2-zijun}"
 SRC_DIR="${LIGHTX2V_SRC_DIR:-/workspace/src/LightX2V-magi2-s19}"
+VLLM_SRC_DIR="${VLLM_SRC_DIR:-/mnt/share/z00893943/magi2/vllm-omni-sm2}"
 BASE_MODEL="${BASE_MODEL:-/data1/weight/magi2/MAGI-2-Dev}"
-MERGE_CACHE_ROOT="${MERGE_CACHE_ROOT:-/data1/weight/magi2/merged_eval_cache}"
+MERGE_CACHE_ROOT="${MERGE_CACHE_ROOT:-/mnt/share/h00944024/magi2_eval_dashboard/merged_cache}"
 PROMPTS_JSON="${PROMPTS_JSON:-${REPO_DIR}/prompts/benchmark_12.json}"
 MASTER_PORT="${MASTER_PORT:-29820}"
+NPROC="${NPROC:-8}"
+VISIBLE_DEVICES="${ASCEND_RT_VISIBLE_DEVICES:-}"
+ENGINE="${ENGINE:-auto}"
+MOE_CHUNK_ROWS="${MOE_CHUNK_ROWS:-32768}"
 
 RUN_ID=""
 LABEL=""
@@ -80,6 +87,10 @@ while [[ $# -gt 0 ]]; do
     --ref-run) REF_RUN="$2"; shift 2 ;;
     --prompt-ids) PROMPT_IDS="$2"; shift 2 ;;
     --notes) NOTES="$2"; shift 2 ;;
+    --nproc) NPROC="$2"; shift 2 ;;
+    --devices) VISIBLE_DEVICES="$2"; shift 2 ;;
+    --engine) ENGINE="$2"; shift 2 ;;
+    --moe-chunk-rows) MOE_CHUNK_ROWS="$2"; shift 2 ;;
     --no-skip-existing) SKIP_EXISTING="0"; shift ;;
     --no-web-mp4) MAKE_WEB_MP4="0"; shift ;;
     --skip-dashboard) SKIP_DASHBOARD="1"; shift ;;
@@ -96,7 +107,13 @@ if [[ -z "${RUN_ID}" ]]; then
 fi
 
 case "${MODE}" in
-  bf16)  CONFIG_JSON="${REPO_DIR}/configs/lightx2v_bf16_fast.json" ;;
+  bf16)
+    if [[ "${NPROC}" == "4" ]]; then
+      CONFIG_JSON="${REPO_DIR}/configs/lightx2v_bf16_fast_4npu.json"
+    else
+      CONFIG_JSON="${REPO_DIR}/configs/lightx2v_bf16_fast.json"
+    fi
+    ;;
   mxfp8) CONFIG_JSON="${REPO_DIR}/configs/lightx2v_mxfp8_online.json" ;;
   mixed) CONFIG_JSON="${REPO_DIR}/configs/lightx2v_mixed_online.json" ;;
   *) echo "ERROR: --mode must be one of bf16 | mxfp8 | mixed (got ${MODE})" >&2; exit 1 ;;
@@ -105,6 +122,17 @@ esac
 LABEL="${LABEL:-${RUN_ID} (${STEPS}-step ${MODE})}"
 OUT_DIR="${REPO_DIR}/runs/${RUN_ID}"
 mkdir -p "${OUT_DIR}"
+
+if [[ "${ENGINE}" == "auto" ]]; then
+  if [[ "${NPROC}" == "4" ]]; then
+    ENGINE="vllm_omni"
+  else
+    ENGINE="lightx2v"
+  fi
+fi
+if [[ "${ENGINE}" == "vllm_omni" ]]; then
+  CONTAINER="${VLLM_CONTAINER}"
+fi
 
 # Detect whether we are already inside the container or on the host.
 IN_CONTAINER="0"
@@ -133,18 +161,23 @@ fi
 MODEL_PATH="${BASE_MODEL}"
 if [[ -n "${LORA_PATH}" ]]; then
   MERGED_DIR="${MERGE_CACHE_ROOT}/${RUN_ID}"
-  echo "[run_compare] Zero-copy overlay merge: ${LORA_PATH} -> ${MERGED_DIR}"
-  MERGE_CMD="python3 '${REPO_DIR}/pipeline/merge_lora_checkpoint.py' \
-    --base-model '${BASE_MODEL}' \
-    --lora-path '${LORA_PATH}' \
-    --output-dir '${MERGED_DIR}'"
-  if [[ "${DRY_RUN}" == "1" ]]; then
-    MERGE_CMD="${MERGE_CMD} --dry-run"
-    echo "[dry-run] ${MERGE_CMD}"
-    run_in_env "${MERGE_CMD}"
-  else
-    run_in_env "${MERGE_CMD}"
+  if [[ -f "${MERGED_DIR}/base/model.safetensors.index.json" && "${DRY_RUN}" != "1" ]]; then
+    echo "[run_compare] Reusing existing merged overlay checkpoint: ${MERGED_DIR}"
     MODEL_PATH="${MERGED_DIR}"
+  else
+    echo "[run_compare] Zero-copy overlay merge: ${LORA_PATH} -> ${MERGED_DIR}"
+    MERGE_CMD="python3 '${REPO_DIR}/pipeline/merge_lora_checkpoint.py' \
+      --base-model '${BASE_MODEL}' \
+      --lora-path '${LORA_PATH}' \
+      --output-dir '${MERGED_DIR}'"
+    if [[ "${DRY_RUN}" == "1" ]]; then
+      MERGE_CMD="${MERGE_CMD} --dry-run"
+      echo "[dry-run] ${MERGE_CMD}"
+      run_in_env "${MERGE_CMD}"
+    else
+      run_in_env "${MERGE_CMD}"
+      MODEL_PATH="${MERGED_DIR}"
+    fi
   fi
 fi
 
@@ -154,17 +187,53 @@ if [[ -n "${PROMPT_IDS}" ]]; then EXTRA_ARGS+=" --prompt-ids '${PROMPT_IDS}'"; f
 if [[ -n "${NOTES}" ]]; then EXTRA_ARGS+=" --notes '${NOTES}'"; fi
 if [[ "${SKIP_EXISTING}" == "1" ]]; then EXTRA_ARGS+=" --skip-existing"; fi
 
-INFER_CMD="set -euo pipefail
+if [[ "${ENGINE}" == "vllm_omni" ]]; then
+  INFER_CMD="set -euo pipefail
+export PYTHONPATH='${VLLM_SRC_DIR}':\"\${PYTHONPATH:-}\"
+export PYTHONDONTWRITEBYTECODE=1
+export HF_HUB_OFFLINE=1
+export HCCL_NPU_SOCKET_PORT_RANGE=auto
+export HCCL_ALGO='allgather:mesh'
+export GLOO_SOCKET_IFNAME=lo
+if [ -n '${VISIBLE_DEVICES}' ]; then
+  export ASCEND_RT_VISIBLE_DEVICES='${VISIBLE_DEVICES}'
+fi
+cd '${OUT_DIR}'
+torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
+  '${REPO_DIR}/pipeline/batch_infer_vllm_omni.py' \
+  --model-path '${MODEL_PATH}' \
+  --prompts-json '${PROMPTS_JSON}' \
+  --output-dir '${OUT_DIR}' \
+  --run-id '${RUN_ID}' \
+  --label '${LABEL}' \
+  --role '${ROLE}' \
+  --mode '${MODE}' \
+  --infer-steps '${STEPS}' \
+  --seconds '${SECONDS_LEN}' \
+  --video-shift '${VIDEO_SHIFT}' \
+  --audio-shift '${AUDIO_SHIFT}' \
+  --moe-chunk-rows '${MOE_CHUNK_ROWS}' \
+  ${EXTRA_ARGS}"
+else
+  INFER_CMD="set -euo pipefail
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
+if [ -d /usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd_s13_backup_20261227/ops/vendors/aie_ascendc ]; then
+  export ASCEND_CUSTOM_OPP_PATH=\"/usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd/ops/vendors/aie_ascendc:/usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd_s13_backup_20261227/ops/vendors/aie_ascendc:\${ASCEND_CUSTOM_OPP_PATH:-}\"
+  export LD_LIBRARY_PATH=\"/usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd/ops/vendors/aie_ascendc/op_api/lib:/usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd_s13_backup_20261227/ops/vendors/aie_ascendc/op_api/lib:\${LD_LIBRARY_PATH:-}\"
+fi
 export PYTHONPATH='${SRC_DIR}':\"\${PYTHONPATH:-}\"
+export PYTHONDONTWRITEBYTECODE=1
 export PLATFORM=ascend_npu
 export DTYPE=BF16
+if [ -n '${VISIBLE_DEVICES}' ]; then
+  export ASCEND_RT_VISIBLE_DEVICES='${VISIBLE_DEVICES}'
+fi
 export OMP_NUM_THREADS=\${MAGI2_OMP_NUM_THREADS:-32}
 export HCCL_CONNECT_TIMEOUT=1800
 export HCCL_EXEC_TIMEOUT=14400
-export HCCL_NPU_SOCKET_PORT_RANGE=\${HCCL_NPU_SOCKET_PORT_RANGE:-17000,17999}
-cd '${SRC_DIR}'
-torchrun --nproc_per_node=8 --master_port='${MASTER_PORT}' \
+export HCCL_NPU_SOCKET_PORT_RANGE=\${HCCL_NPU_SOCKET_PORT_RANGE:-auto}
+cd '${OUT_DIR}'
+torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
   '${REPO_DIR}/pipeline/batch_infer_lightx2v.py' \
   --model-path '${MODEL_PATH}' \
   --config-json '${CONFIG_JSON}' \
@@ -180,6 +249,7 @@ torchrun --nproc_per_node=8 --master_port='${MASTER_PORT}' \
   --video-shift '${VIDEO_SHIFT}' \
   --audio-shift '${AUDIO_SHIFT}' \
   ${EXTRA_ARGS}"
+fi
 
 echo "[run_compare] Mode=${MODE} | Steps=${STEPS} | Seconds=${SECONDS_LEN} | Out=${OUT_DIR}"
 if [[ "${DRY_RUN}" == "1" ]]; then
@@ -199,7 +269,11 @@ if [[ "${MAKE_WEB_MP4}" == "1" ]]; then
   METRIC_CMD+=" --make-web-mp4"
 fi
 echo "[run_compare] Computing metrics & contact sheets..."
-run_in_env "${METRIC_CMD}"
+if [[ "${IN_CONTAINER}" == "1" ]]; then
+  bash -lc "${METRIC_CMD}"
+else
+  docker exec -i "${METRICS_CONTAINER}" bash -lc "${METRIC_CMD}"
+fi
 
 if [[ "${SKIP_DASHBOARD}" != "1" ]]; then
   echo "[run_compare] Rebuilding GitHub Pages dashboard data..."
