@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:37:43.579772+00:00",
+  "generated_at": "2026-12-29T20:44:55.614178+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -433,6 +433,126 @@
       }
     },
     {
+      "run_id": "student_step0150_8s_bf16",
+      "label": "Student Step 150 (8-step BF16)",
+      "role": "student",
+      "mode": "bf16",
+      "checkpoint_step": 150,
+      "notes": "Route B1 Step 150 (pre-collapse checkpoint) 8-step lossless BF16 on 4 NPUs",
+      "updated_at": "2026-12-29T20:43:56.450383+00:00",
+      "init_seconds": 21.05,
+      "params": {
+        "infer_steps": 8,
+        "seconds": 10.0,
+        "resolution": "1280x720",
+        "aspect_ratio": "16:9",
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "video_decoder": "turbo",
+        "generate_audio": true
+      },
+      "summary": {
+        "completed_prompts": 1,
+        "total_prompts": 1,
+        "mean_wall_seconds": 889.65
+      },
+      "aggregate": {
+        "num_evaluated": 1,
+        "mean_wall_seconds": 889.65,
+        "mean_sharpness": 17.51,
+        "mean_motion": 1.757,
+        "mean_audio_rms": 0.022,
+        "mean_audio_hf8k": 0.0,
+        "mean_pixel_psnr_vs_ref": 16.81,
+        "mean_audio_cosine_vs_ref": 0.42
+      },
+      "items": {
+        "P01_lipsync_cafe": {
+          "prompt_id": "P01_lipsync_cafe",
+          "video_url": "assets/runs/student_step0150_8s_bf16/P01_lipsync_cafe.mp4",
+          "grid_url": "assets/runs/student_step0150_8s_bf16/P01_lipsync_cafe_grid.png",
+          "wall_seconds": 889.65,
+          "peak_hbm_gib": 40.13,
+          "video_sharpness_laplacian": 17.51,
+          "video_temporal_motion": 1.757,
+          "audio_stats": {
+            "rms": 0.02161,
+            "peak": 0.23633,
+            "hf_energy_ratio_8k": 0.00049,
+            "spectral_centroid_hz": 1832.05
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.81,
+            "pixel_mae": 29.1
+          },
+          "vs_ref_audio": {
+            "cosine": 0.4196,
+            "rel_l2": 0.9112
+          }
+        }
+      }
+    },
+    {
+      "run_id": "student_step0175_8s_bf16",
+      "label": "Student Step 175 (8-step BF16)",
+      "role": "student",
+      "mode": "bf16",
+      "checkpoint_step": 175,
+      "notes": "Route B1 Step 175 (pre-collapse checkpoint) 8-step lossless BF16 on 4 NPUs",
+      "updated_at": "2026-12-29T20:28:08.976446+00:00",
+      "init_seconds": 21.55,
+      "params": {
+        "infer_steps": 8,
+        "seconds": 10.0,
+        "resolution": "1280x720",
+        "aspect_ratio": "16:9",
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "video_decoder": "turbo",
+        "generate_audio": true
+      },
+      "summary": {
+        "completed_prompts": 1,
+        "total_prompts": 1,
+        "mean_wall_seconds": 850.48
+      },
+      "aggregate": {
+        "num_evaluated": 1,
+        "mean_wall_seconds": 850.48,
+        "mean_sharpness": 11.79,
+        "mean_motion": 0.857,
+        "mean_audio_rms": 0.093,
+        "mean_audio_hf8k": 0.0,
+        "mean_pixel_psnr_vs_ref": 6.69,
+        "mean_audio_cosine_vs_ref": 0.528
+      },
+      "items": {
+        "P01_lipsync_cafe": {
+          "prompt_id": "P01_lipsync_cafe",
+          "video_url": "assets/runs/student_step0175_8s_bf16/P01_lipsync_cafe.mp4",
+          "grid_url": "assets/runs/student_step0175_8s_bf16/P01_lipsync_cafe_grid.png",
+          "wall_seconds": 850.48,
+          "peak_hbm_gib": 40.13,
+          "video_sharpness_laplacian": 11.79,
+          "video_temporal_motion": 0.857,
+          "audio_stats": {
+            "rms": 0.09275,
+            "peak": 0.68399,
+            "hf_energy_ratio_8k": 9e-05,
+            "spectral_centroid_hz": 1180.27
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 6.69,
+            "pixel_mae": 108.16
+          },
+          "vs_ref_audio": {
+            "cosine": 0.5285,
+            "rel_l2": 1.8271
+          }
+        }
+      }
+    },
+    {
       "run_id": "student_step0200_8s_bf16",
       "label": "Student Step 200 (8-step BF16)",
       "role": "student",
@@ -568,8 +688,8 @@
       "mode": "bf16",
       "checkpoint_step": null,
       "notes": "Official 16-step MAGI-2-Dev standard BF16 reference (10s@720p, 4-NPU Ulysses=4 DLO)",
-      "updated_at": "2026-12-29T17:40:08.136770+00:00",
-      "init_seconds": 21.18,
+      "updated_at": "2026-12-29T20:06:53.386661+00:00",
+      "init_seconds": 22.76,
       "params": {
         "infer_steps": 16,
         "seconds": 10.0,
@@ -581,9 +701,9 @@
         "generate_audio": true
       },
       "summary": {
-        "completed_prompts": 4,
-        "total_prompts": 4,
-        "mean_wall_seconds": 1742.05
+        "completed_prompts": 5,
+        "total_prompts": 12,
+        "mean_wall_seconds": 1734.04
       },
       "aggregate": {
         "num_evaluated": 4,
@@ -661,6 +781,18 @@
             "hf_energy_ratio_8k": 0.0002,
             "spectral_centroid_hz": 2149.67
           },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "P02_acoustic_guitar": {
+          "prompt_id": "P02_acoustic_guitar",
+          "video_url": "assets/runs/teacher_16s_bf16/P02_acoustic_guitar.mp4",
+          "grid_url": null,
+          "wall_seconds": 1701.97,
+          "peak_hbm_gib": 40.14,
+          "video_sharpness_laplacian": null,
+          "video_temporal_motion": null,
+          "audio_stats": null,
           "vs_ref_pixel": null,
           "vs_ref_audio": null
         }

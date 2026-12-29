@@ -295,7 +295,13 @@ def main() -> int:
                     audio = audio - v_audio * schedule.audio_delta[s_idx]
                     torch.npu.synchronize()
                     if is_main:
-                        print(f"  [{pid}] step {s_idx + 1}/{args.infer_steps} ({time.perf_counter() - st0:.1f}s)", flush=True)
+                        vm = float(video.float().mean().item())
+                        vs = float(video.float().std().item())
+                        print(
+                            f"  [{pid}] step {s_idx + 1}/{args.infer_steps} ({time.perf_counter() - st0:.1f}s) "
+                            f"| vid_mean={vm:+.3f} vid_std={vs:.3f}",
+                            flush=True,
+                        )
 
             frames_u8, wav = pipeline._decode_outputs(video, audio)
             torch.npu.synchronize()
