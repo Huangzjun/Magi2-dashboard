@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:49:30.561462+00:00",
+  "generated_at": "2026-12-30T08:21:39.563758+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -364,9 +364,9 @@
       "role": "teacher",
       "mode": "bf16",
       "checkpoint_step": null,
-      "notes": "Official release MAGI-2 16-step lossless BF16 on held-out structured long prompts (10s@720p, 4 NPUs mindiesd 3.4.1)",
-      "updated_at": "2026-12-30T04:49:08.298009+00:00",
-      "init_seconds": 87.03,
+      "notes": "Official release MAGI-2 16-step lossless BF16 on all 12 held-out structured long prompts (10s@720p, 4 NPUs mindiesd 3.4.1)",
+      "updated_at": "2026-12-30T07:58:01.685444+00:00",
+      "init_seconds": 53.13,
       "params": {
         "infer_steps": 16,
         "seconds": 10.0,
@@ -378,16 +378,16 @@
         "generate_audio": true
       },
       "summary": {
-        "completed_prompts": 4,
-        "total_prompts": 4,
-        "mean_wall_seconds": 1577.1
+        "completed_prompts": 6,
+        "total_prompts": 12,
+        "mean_wall_seconds": 1548.38
       },
       "aggregate": {
-        "num_evaluated": 4,
-        "mean_wall_seconds": 1577.095,
-        "mean_sharpness": 209.673,
-        "mean_motion": 11.024,
-        "mean_audio_rms": 0.058,
+        "num_evaluated": 6,
+        "mean_wall_seconds": 1548.382,
+        "mean_sharpness": 235.813,
+        "mean_motion": 11.519,
+        "mean_audio_rms": 0.059,
         "mean_audio_hf8k": 0.002,
         "mean_pixel_psnr_vs_ref": null,
         "mean_audio_cosine_vs_ref": null
@@ -457,6 +457,40 @@
             "peak": 0.9317,
             "hf_energy_ratio_8k": 0.00077,
             "spectral_centroid_hz": 1715.86
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L02_guitar_stage_speech": {
+          "prompt_id": "L02_guitar_stage_speech",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L02_guitar_stage_speech.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L02_guitar_stage_speech_grid.png",
+          "wall_seconds": 1491.58,
+          "peak_hbm_gib": 64.96,
+          "video_sharpness_laplacian": 253.58,
+          "video_temporal_motion": 5.594,
+          "audio_stats": {
+            "rms": 0.06942,
+            "peak": 0.83722,
+            "hf_energy_ratio_8k": 0.00056,
+            "spectral_centroid_hz": 1877.77
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L05_surfing_to_station": {
+          "prompt_id": "L05_surfing_to_station",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L05_surfing_to_station.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L05_surfing_to_station_grid.png",
+          "wall_seconds": 1490.33,
+          "peak_hbm_gib": 65.02,
+          "video_sharpness_laplacian": 322.61,
+          "video_temporal_motion": 19.423,
+          "audio_stats": {
+            "rms": 0.05245,
+            "peak": 0.42978,
+            "hf_energy_ratio_8k": 0.00096,
+            "spectral_centroid_hz": 1816.96
           },
           "vs_ref_pixel": null,
           "vs_ref_audio": null
