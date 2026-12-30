@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:45:50.171870+00:00",
+  "generated_at": "2026-12-30T03:37:30.712889+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -25,9 +25,9 @@
     ]
   },
   "benchmark": {
-    "suite_name": "MAGI-2 Audio-Video Distillation Benchmark (12 Scenarios)",
-    "version": "1.0",
-    "description": "12 curated audio-video prompts covering lip-sync, musical transients, fast sports motion, night reflections, fluid physics, fire/particles, multi-speaker dialogue, mechanical vehicles, macro textures, Chinese vocals, aerial parallax, and fine text rendering.",
+    "suite_name": "MAGI-2 Held-Out Official Long-Prompt Benchmark (12 Scenarios)",
+    "version": "2.0",
+    "description": "12 curated held-out official MAGI-2 structured long prompts (strictly disjoint from the 512 distillation training prompts, line > 512) covering lip-sync, live music, sports action, frying/steam, ocean surf + LED text cut, heavy rain driving, Chinese night street, 2-shot dialogue, animal fur/gait, highway motorcycle, macro craft foley, and studio piano.",
     "defaults": {
       "resolution": "720p",
       "aspect_ratio": "16:9",
@@ -40,656 +40,333 @@
     },
     "prompts": [
       {
-        "id": "P01_lipsync_cafe",
-        "title": "Sunlit Cafe Speech & Coffee Pour",
+        "id": "L01_lipsync_journalist",
+        "title": "Stage Journalist Lecture (Close-Up Lip-Sync)",
         "category": "Lip-Sync & Speech",
         "difficulty": "Medium",
         "language": "EN",
         "seed": 42,
         "seconds": 10.0,
-        "anchor": "Matches Phase-0 diagnostic anchor prompt for direct longitudinal tracking.",
+        "source_index": 3487,
+        "source_lineno": 3488,
+        "source_clip_id": "1fLeS6dQEsg.10",
+        "source_duration_s": 9.449,
+        "has_dialogue": true,
+        "has_multishot": false,
         "visual_focus": [
           "Facial identity & lip motion",
-          "Translucent rising steam",
-          "Liquid pour trajectory",
-          "Warm sunlit bokeh"
+          "Overhead spotlight contrast",
+          "Chrome mic reflections"
         ],
         "audio_focus": [
-          "Clear human voice articulation",
-          "Audio-visual lip synchronization",
-          "Ceramic coffee pouring foley"
+          "Commanding spoken articulation",
+          "Auditorium room tone & mic clink",
+          "Subtle cello drone"
         ],
-        "rubric": "Check mouth/teeth stability, natural blink/expression, crisp steam without mushy blur, and clean speech free of metallic buzz.",
-        "prompt": "A close-up of a woman speaking clearly in a sunlit cafe while pouring steaming coffee into a ceramic cup."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 3488, dur=9.449s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium close-up, slight low angle, slow push-in. An on-screen female journalist (S1) in her early forties with short, neatly parted dark hair appears in the center foreground, wearing a tailored navy blue blazer over a crisp white blouse. She sits in a polished mahogany armchair on a dark, minimalist stage, surrounded by a deep, shadowy background punctuated by faint, out-of-focus amber stage lights. A sharp, cool white overhead spotlight illuminates her face and shoulders, casting dramatic contrast against the dim surroundings. She leans slightly forward, gripping a vintage chrome microphone with her left hand, while her right hand rests motionless by her side on the wooden armrest. With a stern, focused expression and a noticeably furrowed brow, she delivers a serious lecture in a firm, commanding tone, stating, <d>[English] True accessibility is not a privilege, it is a fundamental right.</d> As she finishes the line, her posture remains rigid and she gives a singular, emphatic nod, her eyes locked intensely ahead while a subtle reflection of the spotlight gleams on the microphone's metallic grille.\noverall_soundscape: A low, hollow room tone establishes the cavernous auditorium space, paired with a faint, continuous electronic hum from the sound amplifier. A pronounced, crisp fabric rustle is clearly heard as the journalist leans forward in her heavy clothing, accompanied by a subtle, dull wooden creak from the mahogany chair frame under her shifting weight. A sharp, metallic clink echoes in the foreground as her fingers adjust their grip on the metal microphone chassis.\nnon_diegetic_music: A solitary, sustained low cello note plays at a slow tempo, maintaining a steady, minimalist drone underneath the scene with no melodic swells or dynamic changes."
       },
       {
-        "id": "P02_acoustic_guitar",
-        "title": "Golden Hour Acoustic Guitar",
-        "category": "Music & Instrument Sync",
-        "difficulty": "Hard",
+        "id": "L02_guitar_stage_speech",
+        "title": "Indie Stage Guitarist & Crowd Applause",
+        "category": "Music & Live Venue",
+        "difficulty": "Medium",
         "language": "EN",
         "seed": 102,
         "seconds": 10.0,
+        "source_index": 4685,
+        "source_lineno": 4649,
+        "source_clip_id": "UDRusvYBmZw.11",
+        "source_duration_s": 9.49,
+        "has_dialogue": true,
+        "has_multishot": false,
         "visual_focus": [
-          "Left/right finger articulation",
-          "Guitar fret & string geometry",
-          "Warm golden-hour depth of field"
+          "Acoustic guitar geometry & frets",
+          "Warm stage bokeh & skin tone",
+          "Natural mic handling"
         ],
         "audio_focus": [
-          "Plucked string transient alignment",
-          "Natural acoustic body resonance",
-          "Soft vocal humming"
+          "Spoken vocal clarity",
+          "Rising crowd applause & whistling swell",
+          "PA system room ambience"
         ],
-        "rubric": "Verify fingers do not fuse or teleport across frets, strumming matches plucked note attacks, and harmonic decay sounds natural.",
-        "prompt": "A warm close-up of a street musician on a sunlit cobblestone alley at golden hour, his fingers delicately fingerpicking and strumming a weathered wooden acoustic guitar while softly humming a gentle folk melody."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 4649, dur=9.49s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium close-up, the camera slowly pushes in on a dimly lit stage inside an intimate indie music venue with exposed brick walls and warm, out-of-focus string lights in the background. An on-screen adult male musician (S1) in his late twenties with tousled curly brown hair, wearing a faded blue denim jacket over a white t-shirt, stands directly in the center of the frame. A scratched sunburst acoustic guitar is strapped securely across his chest, and he rests his left hand lightly on its wooden neck. In his right hand, he firmly holds a black dynamic microphone. A warm, dramatic overhead spotlight illuminates his face and shoulders, casting soft shadows under his jaw and making the metal frets of the guitar gleam. He looks straight ahead toward the off-screen audience, his shoulders relaxing visibly as he shifts his weight. He brings the microphone close to his lips, leans forward slightly, and speaks in a low, appreciative tone, <d>[English] Thank you guys so much, have a great night.</d> As he finishes his sentence, he smiles gently, closes his eyes for a brief moment, and lowers the microphone away from his face.\noverall_soundscape: A low indoor room tone with the subtle electrical hum of a PA system, accompanied by a soft fabric rustle and a distinct plastic tap as the microphone is handled. The foreground spoken vocal is clearly heard, immediately followed by a pronounced, rising swell of overlapping crowd applause, loud whistling, and lively ambient venue chatter that floods the space at the end of the event.\nnon_diegetic_music: N/A"
       },
       {
-        "id": "P03_basketball_dribble",
-        "title": "Fast Crossover & Basketball Swish",
+        "id": "L03_baseball_action",
+        "title": "Sunlit Baseball Diamond Pitch & Catch",
         "category": "Fast Action & Sports",
         "difficulty": "Hard",
         "language": "EN",
         "seed": 103,
         "seconds": 10.0,
+        "source_index": 1741,
+        "source_lineno": 1742,
+        "source_clip_id": "EBUyhiGTrLI.7",
+        "source_duration_s": 9.571,
+        "has_dialogue": false,
+        "has_multishot": false,
         "visual_focus": [
-          "Rapid limb kinematics",
-          "Ball spherical consistency",
-          "Hardwood floor reflections",
-          "Net deformation on swish"
+          "Fast ball & limb kinematics",
+          "Dusty turf & sunlit stadium depth",
+          "Catcher glove impact"
         ],
         "audio_focus": [
-          "Rhythmic bounce sync",
-          "Sneaker rubber squeaks",
-          "Crisp chain/nylon net swish"
+          "Impact foley sync",
+          "Stadium crowd ambience",
+          "No high-frequency hiss"
         ],
-        "rubric": "Check for motion ghosting or double-ball artifacts during fast crossover; confirm each floor bounce aligns with impact audio.",
-        "prompt": "A dynamic low-angle tracking shot of a basketball player dribbling rapidly across a polished indoor wooden court, executing a sharp crossover, and pulling up to sink a clean swish shot as sneakers squeak and the net snaps."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 1742, dur=9.571s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, Medium Wide Shot from behind home plate, featuring a slow Push In on a sunlit, dusty baseball diamond with green turf. In the foreground with his back partially to the camera, a stocky catcher with a weathered face wearing a black padded chest protector, rigid plastic shin guards, and a dark metal mask squats low, raising a brown leather mitt. In the midground, a young athletic male baseball batter with a clean-shaven face, dressed in a pristine white and red pinstripe polyester uniform and a glossy red plastic batting helmet, stands in the right-handed batter's box. Unconventionally, the batter holds a wooden baseball bat loosely resting on his left shoulder, while gripping a white stitched baseball in his bare right hand. The batter steps his left foot back, casually winds up his right arm, and throws the baseball straight forward toward the camera. The catcher shifts his weight slightly and snaps his mitt shut, cleanly catching the incoming ball. The batter then lowers his wooden bat to his waist, relaxing his shoulders and tilting his head in a casual reaction.\noverall_soundscape: A loud, echoing stadium ambience dominates the scene, suddenly punctuated by a pronounced, heavy thud of a ball being violently kicked off-screen, which immediately transitions into a massive, roaring crowd cheer simulating a soccer goal celebration. Alongside the stadium roar, a sharp, distinct leather smack is clearly heard in the foreground as the baseball hits the catcher's mitt, followed by the faint rustle and clack of the catcher's protective gear shifting.\nnon_diegetic_music: N/A"
       },
       {
-        "id": "P04_rain_neon_tokyo",
-        "title": "Rainy Neon Alley Reflections",
-        "category": "Night Lighting & Ambience",
-        "difficulty": "Medium",
+        "id": "L04_frying_kitchen",
+        "title": "Commercial Kitchen Frying & Sizzle",
+        "category": "Fire, Cooking & Steam",
+        "difficulty": "Extreme",
         "language": "EN",
         "seed": 104,
         "seconds": 10.0,
+        "source_index": 4809,
+        "source_lineno": 4771,
+        "source_clip_id": "SjVHXV4_lhM.27",
+        "source_duration_s": 9.51,
+        "has_dialogue": false,
+        "has_multishot": true,
         "visual_focus": [
-          "Dark shadow dynamic range",
-          "Wet asphalt specular reflections",
-          "Falling rain streaks",
-          "Transparent umbrellas"
+          "Hot oil bubbling & steam plumes",
+          "Stainless steel specular highlights",
+          "2-shot chef consistency"
         ],
         "audio_focus": [
-          "Steady rain patter texture",
-          "Distant muffled city traffic",
-          "Absence of high-frequency hiss artifacts"
+          "Continuous frying sizzle clarity",
+          "Kitchen utensil metallic foley",
+          "Clean broadband transients"
         ],
-        "rubric": "Inspect dark regions for temporal flicker or quantization banding; verify rain audio sounds organic rather than white-noise static.",
-        "prompt": "A cinematic slow push-in down a rain-soaked neon alleyway in Tokyo at night; glowing cyan and magenta signs ripple across wet asphalt puddles as pedestrians walk past under clear umbrellas amid gentle rain and distant city ambience."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 4771, dur=9.51s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium close-up, static shot. A middle-aged male cook with short black hair, wearing a crisp white chef's coat and a black apron, stands in the center foreground of a bustling, stainless-steel commercial kitchen lit by bright overhead fluorescent panels. He holds the handle of a black cast-iron pan over a bright blue gas flame on the stovetop. Inside the pan, two thick, golden-brown pieces of chicken sizzle intensely in a shallow pool of hot oil. With his free right hand, the cook pinches a blend of red and green coarse seasoning from a small metal prep bowl, sprinkling it evenly over the bubbling meat. He gives the pan a slight, practiced shake, causing the oil to ripple and splash slightly against the rim. [Shot 2] At 00:02.500, the camera cuts to a close-up, panning right to reveal an adjacent deep-frying station. A younger man with muscular forearms, wearing a gray t-shirt with rolled-up sleeves and a heavy blue apron, stands in the center frame. He grips the red rubber-coated handle of a wire fryer basket loaded with heavily breaded raw chicken pieces. He firmly lowers the metal basket into a rectangular stainless-steel vat of deep, shimmering golden oil. The surface of the oil immediately erupts into a vigorous, rolling boil around the submerged chicken, illuminated by focused, warm halogen task lighting from above. The man leans forward slightly, his shoulders tense as he watches the intense frying process intently.\noverall_soundscape: A constant, low-frequency hum of commercial kitchen ventilation fans provides a steady room tone. The sequence opens with the sharp, loud crackling and popping of hot oil in a shallow pan, accompanied by the subtle, scraping metallic friction of cast iron shifting against steel burner grates. At the transition, this high-pitched sizzle is instantly replaced by the deep, roaring, and vigorous bubbling of a commercial deep fryer, punctuated by the distinct metallic clatter of the wire basket locking into the steel vat.\nnon_diegetic_music: N/A"
       },
       {
-        "id": "P05_ocean_retriever",
-        "title": "Golden Retriever in Ocean Surf",
-        "category": "Fluid Physics & Fur",
-        "difficulty": "Hard",
+        "id": "L05_surfing_to_station",
+        "title": "Ocean Wave Carving → Train Station Departures",
+        "category": "Fluid Physics & Multi-Shot Cut",
+        "difficulty": "Extreme",
         "language": "EN",
         "seed": 105,
         "seconds": 10.0,
+        "source_index": 1774,
+        "source_lineno": 6731,
+        "source_clip_id": "OafjGKhAlu4.31",
+        "source_duration_s": 9.789,
+        "has_dialogue": false,
+        "has_multishot": true,
         "visual_focus": [
-          "Backlit water spray droplets",
-          "Wet fur strand coherence",
-          "Breaking shallow wave foam",
-          "Animal gait stability"
+          "Backlit turquoise wave & spray droplets",
+          "Hard cut to railway hall",
+          "Amber LED 'DEPARTURES' text"
         ],
         "audio_focus": [
-          "Rolling ocean surf roar",
-          "Energetic water splashes",
-          "Playful dog barks"
+          "Roaring ocean surf & board swoosh",
+          "Abrupt cut to echoing PA chime & footsteps"
         ],
-        "rubric": "Evaluate whether fast-moving water splashes stay crisp instead of smearing into grey fog, and whether dog anatomy holds across strides.",
-        "prompt": "A golden retriever sprinting joyfully through shallow turquoise ocean surf at sunset, spraying sparkling backlit water droplets into the warm air while letting out playful barks over the rolling crash of waves."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 6731, dur=9.789s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, wide tracking shot following a young, athletic man with sun-bleached blonde hair, wearing a skin-tight black neoprene wetsuit. He stands in a low, dynamic crouch on a glossy yellow surfboard, carving aggressively down the face of a massive, shimmering turquoise wave. The bright midday sun casts stark, gleaming highlights over the chaotic white foam crashing behind him. In the distant background, a dense crowd of tiny spectators dots a golden sandy beach, clustered around vibrant red and blue beach umbrellas. The camera holds its lateral tracking motion, keeping the surfer dead center as he abruptly shifts his weight to his back foot, sending a high, sweeping spray of water into the air. [Shot 2] At 00:02.800, the camera cuts to a low-angle shot inside a cavernous railway station hall lined with towering wrought-iron columns. High in the center of the frame, a dual-horn black metallic public address speaker is mounted next to a massive digital display board glowing with amber LED text that reads \"DEPARTURES\". In the slightly out-of-focus background below, a constant stream of travelers in thick winter coats drags rolling suitcases across a polished grey stone floor. The camera slowly tilts up toward the speaker horn as a small red indicator light on its base suddenly switches on, while a nearby grey pigeon abruptly takes flight from a steel beam in response.\noverall_soundscape: The soundscape begins with the loud, roaring crash of an ocean wave and the pronounced, rhythmic swoosh of the surfboard slicing through water, underscored by faint, distant cheers from the beach crowd. The moment the visual cuts, the audio abruptly shifts into the cavernous, echoing ambiance of a large transit hall. A sharp, distinct double electronic chime rings out, followed immediately by the booming, muffled voice of a male PA announcer that dominates the foreground. Beneath the announcement, the heavy, rhythmic clack of hard suitcase wheels and sharp, overlapping footsteps echoing on stone tiles are clearly heard.\nnon_diegetic_music: N/A"
       },
       {
-        "id": "P06_wok_flames_kitchen",
-        "title": "High-Flame Wok Stir-Fry",
-        "category": "Fire, Smoke & Particles",
-        "difficulty": "Extreme",
+        "id": "L06_rain_driving_night",
+        "title": "Driving Through Heavy Rain",
+        "category": "Night / Rain & Reflections",
+        "difficulty": "Hard",
         "language": "EN",
         "seed": 106,
         "seconds": 10.0,
+        "source_index": 4311,
+        "source_lineno": 4305,
+        "source_clip_id": "WjXBzAwikXY.39",
+        "source_duration_s": 9.54,
+        "has_dialogue": false,
+        "has_multishot": true,
         "visual_focus": [
-          "Licking orange flames & sparks",
-          "Tossed food trajectories",
-          "Rising steam & smoke plumes",
-          "Metallic specular highlights"
+          "Wet glass reflections & wiper arcs",
+          "Raindrop streaks in low light",
+          "Interior/exterior exposure"
         ],
         "audio_focus": [
-          "High-energy oil sizzling",
-          "Gas burner roar",
-          "Crisp metal spatula-on-wok clanks"
+          "Steady rain drumming on car roof",
+          "Rhythmic wiper squeak & engine hum"
         ],
-        "rubric": "Extreme stress test for 8-step distillation: high-frequency fire/sparks and crisp sizzling audio easily collapse or smear under aggressive step reduction.",
-        "prompt": "Inside a bustling open restaurant kitchen, a chef expertly tosses colorful sliced vegetables and noodles in a seasoned carbon-steel wok over roaring orange flames, sending glowing sparks and fragrant steam upward with loud sizzling and rhythmic metallic clanks."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 4305, dur=9.54s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium over-the-shoulder shot from the back seat, the camera holds a static shot looking toward the front windshield. An adult man with short dark hair, wearing a black leather jacket, sits in the front driver's seat, his hands firmly gripping a black steering wheel. He steers slightly to the left, driving down the road. Heavy rain pelts the windshield, while the rubber wiper blades rhythmically sweep the glass clear. The dim car interior is periodically illuminated by the warm, passing glow of orange streetlights washing across the driver's shoulders, revealing the textured dark gray fabric of the seats. [Shot 2] At 00:02.800, the camera cuts to a wide exterior tracking shot, moving forward alongside the vehicle. The dark gray sedan from Shot 1 drives rapidly down a slick, wet asphalt road. Thick sheets of rain fall steadily, illuminated by a cool blue nighttime ambient moonlight. Glowing red taillights reflect vividly on the flooded surface of the road as the rear tires kick up a pronounced splash of water into the air, the vehicle pushing forward through the downpour.\noverall_soundscape: A muffled, steady rumble of a car engine is clearly heard in the foreground, accompanied by the continuous drumming of rain hitting a metal roof. Inside the cabin, the rhythmic, rubbery squeak and swish of windshield wipers establish a steady beat. Following the visual cut, the soundscape shifts immediately to the loud, aggressive splashing and hissing of wet tires rolling over slick asphalt, cutting sharply through the intense exterior downpour.\nnon_diegetic_music: A slow-tempo ambient synthesizer drone, layered with a subtle, sustained rhythmic bass pulse underneath, featuring no melodic changes and maintaining an even volume."
       },
       {
-        "id": "P07_two_person_dialogue",
-        "title": "Jazz Lounge Two-Person Dialogue",
-        "category": "Multi-Speaker Dialogue",
-        "difficulty": "Extreme",
-        "language": "EN",
+        "id": "L07_chinese_rain_city",
+        "title": "Chinese Rainy Night Street Tracking",
+        "category": "Chinese Speech & Neon Night",
+        "difficulty": "Hard",
+        "language": "ZH",
         "seed": 107,
         "seconds": 10.0,
+        "source_index": 1560,
+        "source_lineno": 1561,
+        "source_clip_id": "qxycLdFMcLU.510",
+        "source_duration_s": 8.671,
+        "has_dialogue": true,
+        "has_multishot": false,
         "visual_focus": [
-          "Dual-subject identity lock",
-          "Eye contact & gaze shifts",
-          "Natural turn-taking expressions",
-          "Warm moody tungsten lighting"
+          "Night neon reflections & damp hair",
+          "Backward tracking motion stability",
+          "Facial expression"
         ],
         "audio_focus": [
-          "Two distinct voices taking turns",
-          "Soft natural laughter",
-          "Subtle background upright bass & jazz drums"
+          "Mandarin/Chinese speech clarity",
+          "City rain ambience & street noise"
         ],
-        "rubric": "Verify that neither speaker's face drifts, only the active speaker's lips move during turn-taking, and dialogue stays intelligible over jazz.",
-        "prompt": "A medium two-shot across a warm candlelit table in a cozy jazz lounge: a man in round glasses smiles and asks a brief question, and the woman across from him laughs softly before answering, while quiet upright bass and brushed drums play in the background."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 1561, dur=8.671s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium tracking shot moving backward to keep pace with the subject. An adult Asian man in his early 30s with short, damp black hair walks steadily forward through a bustling city street at night. He wears a dark charcoal wool trench coat over a black turtleneck. He is positioned in the center of the frame, walking directly toward the camera. The background is a deeply layered, wet urban avenue densely packed with glowing vertical neon signs displaying vibrant pink, cyan, and yellow text, including clear verbatim signs reading \"夜市\" and \"RAMEN\". Numerous pedestrians holding transparent and black umbrellas blur slightly in the midground and background, navigating the crowded, rain-slicked pavement that clearly mirrors the overhead neon lights. Steady rainfall is visible throughout the frame, catching the strong directional backlight from the colorful storefronts. An adult male off-screen speaker with a deep, reflective voice (S1) narrates as a voice-over, <d>[Chinese] 城市的雨，仿佛永远不会停歇。</d> while the on-screen man's lips remain completely closed. The man briefly lowers his head, raising his right hand to firmly grip the lapel of his heavy coat to shield his neck against the chill, his eyes fixed intensely forward as a passing vehicle's bright white headlights temporarily sweep across his face.\noverall_soundscape: A constant, loud patter of rain striking wet pavement and umbrellas dominates the ambient background, accompanied by the low, continuous murmur of a bustling city crowd. Distinct, wet splashing footsteps are clearly heard in the foreground with each step the man takes, followed by the pronounced rustle of heavy wool fabric when he adjusts his coat collar, culminating in the sharp, distant hiss of a vehicle's tires rolling across the slick asphalt.\nnon_diegetic_music: Slow, atmospheric synthesizer drone with a steady, rhythmic low-frequency bass pulse, sustaining a moody tension without any sudden dynamic swells."
       },
       {
-        "id": "P08_steam_train_snow",
-        "title": "Alpine Steam Train in Snowfall",
-        "category": "Vehicle & Particles",
-        "difficulty": "Hard",
+        "id": "L08_two_shot_dialogue",
+        "title": "Foggy Cobblestone Street Dialogue",
+        "category": "Multi-Person Dialogue & Cut",
+        "difficulty": "Extreme",
         "language": "EN",
         "seed": 108,
         "seconds": 10.0,
+        "source_index": 2758,
+        "source_lineno": 2759,
+        "source_clip_id": "ViQ2gvkn36Q.22",
+        "source_duration_s": 9.68,
+        "has_dialogue": true,
+        "has_multishot": true,
         "visual_focus": [
-          "Rigid locomotive geometry & wheels",
-          "Dense falling snowflakes",
-          "Volumetric white steam plumes",
-          "Tracking camera parallax"
+          "Foggy amber streetlamp atmosphere",
+          "Multi-person embrace & identity stability",
+          "2-shot continuity"
         ],
         "audio_focus": [
-          "Rhythmic metallic rail clatter",
-          "Pressurized steam chugging",
-          "Deep resonant brass whistle"
+          "Dialogue intelligibility & lip-sync",
+          "Crowd ambient murmur & cobblestone foley"
         ],
-        "rubric": "Check wheel/boiler rigidity during fast tracking motion and verify snow particles do not strobe; listen for clean low-frequency whistle.",
-        "prompt": "A dramatic cinematic tracking shot of a vintage black steam locomotive thundering across a curved stone viaduct through heavy falling snow in pine-covered mountains, billowing thick white steam plumes while blowing a deep resonant brass whistle over rhythmic rail clatter."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 2759, dur=9.68s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium wide shot, the camera executes a slow Arc Shot to the right. In the center of a foggy cobblestone street illuminated by the warm amber glow of a wrought-iron streetlamp, a young man in a heavy charcoal wool overcoat tightly hugs a young woman in a beige trench coat and a burgundy velvet cloche hat. The young man buries his face in her shoulder while she gently clutches the back of his coat. In the slightly out-of-focus background, a dense crowd of pedestrians in vintage overcoats stand around them, their silhouettes fading into the evening mist as some crane their necks to watch. [Shot 2] At 00:02.800, the camera cuts to a medium close-up, holding a Static Shot. An elderly on-screen man with a weathered face, a thick white beard, and a brown corduroy jacket (S1) steps forward from the edge of the crowd into sharp focus. Furrowing his prominent brows, he gestures toward the young man from Shot 1 with a worn hand, leaning in slightly as he asks in a firm, raspy voice, <d>[English] Where exactly have you been these past few weeks?</d>\noverall_soundscape: A continuous low murmur from the background crowd blends with the faint ambient whistle of wind and the distant clatter of footsteps on cobblestones. The distinct rustle of heavy wool fabric is audible as the couple embraces in the foreground. This is immediately followed by the pronounced, raspy spoken words of the elderly man, dominating the foreground audio.\nnon_diegetic_music: Solo cello, slow tempo, playing a sustained and melancholic melody underneath the ambient noise, no percussion."
       },
       {
-        "id": "P09_macro_watchmaker",
-        "title": "Macro Mechanical Watch Assembly",
-        "category": "Macro Detail & Micro-Audio",
-        "difficulty": "Medium",
+        "id": "L09_fluffy_dog_stairs",
+        "title": "Fluffy Brown Dog Descending Wooden Stairs",
+        "category": "Animal Fur & Gait",
+        "difficulty": "Hard",
         "language": "EN",
         "seed": 109,
         "seconds": 10.0,
+        "source_index": 1874,
+        "source_lineno": 1875,
+        "source_clip_id": "AYHDngVS9f8.18",
+        "source_duration_s": 9.39,
+        "has_dialogue": true,
+        "has_multishot": true,
         "visual_focus": [
-          "Micro-gear teeth sharpness",
-          "Brushed brass & steel reflections",
-          "Shallow macro focus plane",
-          "Steady tweezers motion"
+          "Fluffy fur strand coherence",
+          "Four-legged stair descent anatomy",
+          "Polished wood reflections"
         ],
         "audio_focus": [
-          "Delicate rhythmic watch ticking",
-          "Subtle metallic contact click",
-          "Ultra-clean quiet studio noise floor"
+          "Soft paw taps on wood",
+          "Natural room acoustics & dog/owner audio"
         ],
-        "rubric": "Ideal sharpness & audio cleanliness probe: gear teeth immediately reveal blurriness, and quiet ambience exposes any audio distortion or hiss.",
-        "prompt": "An extreme macro close-up under a warm desk lamp of a watchmaker's fine brass tweezers delicately lowering a tiny ruby-jeweled gear into an intricate mechanical wristwatch movement as golden balance wheels oscillate with crisp rhythmic ticking."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 1875, dur=9.39s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium shot, a tracking shot follows the movement of a small, fluffy brown dog with floppy ears. The dog is carefully walking down a flight of polished wooden indoor stairs. A crumpled white paper towel rests comically flat across the bridge of its black nose. Sunlight from an off-screen window casts warm, diagonal beams across the steps, highlighting the dog's textured fur. The dog's head bobs slightly with each step, intentionally keeping the paper towel balanced as it makes its descent. [Shot 2] At 00:02.500, the camera cuts to a wide shot, where a pan left follows the same brown dog from Shot 1 as it frantically runs in excited circles on a textured beige living room rug. The paper towel is now missing. On a low oak coffee table in the background sits a vintage silver radio with a glowing red indicator light. The static-laced voice of an adult male off-screen speaker (S1) emanates from the radio, asking loudly, <d>[English] Hey buddy, are you running around again?</d> while the dog's mouth remains completely still throughout. The dog briefly pauses its frantic sprinting, its ears perking up toward the electronic sound source, before continuing its rapid laps around the furniture.\noverall_soundscape: Light, rhythmic clicking of dog claws tapping against wooden steps dominates the foreground, accompanied by the subtle rustling of a paper towel. This is followed by the rapid, muffled thudding of paws sprinting across a carpeted floor. Heavy canine panting is clearly heard, layered with the crackling, lo-fi electronic static of a radio speaker cutting through the ambient room tone.\nnon_diegetic_music: A fast-tempo acoustic guitar melody featuring rapid fingerpicking and light pizzicato strings, maintaining a constant dynamic level with no swell."
       },
       {
-        "id": "P10_chinese_peking_opera",
-        "title": "Peking Opera Silk Sleeves (ZH)",
-        "category": "Multilingual & Singing",
+        "id": "L10_motorcycle_highway",
+        "title": "Highway Motorcycle Speed & Doppler Pass",
+        "category": "Vehicles & Mechanical Motion",
         "difficulty": "Hard",
-        "language": "ZH",
+        "language": "EN",
         "seed": 110,
         "seconds": 10.0,
+        "source_index": 3796,
+        "source_lineno": 3797,
+        "source_clip_id": "BWUxZJM62Zw.20",
+        "source_duration_s": 9.519,
+        "has_dialogue": false,
+        "has_multishot": true,
         "visual_focus": [
-          "Ornate headdress & painted makeup",
-          "Flowing white water-sleeve cloth physics",
-          "Warm stage spotlight contrast"
+          "High-speed road parallax & chrome reflections",
+          "Passing car trajectory",
+          "2-shot helmet/highway cut"
         ],
         "audio_focus": [
-          "Expressive Peking opera vocal timbre",
-          "Traditional Jinghu fiddle & woodblock percussion",
-          "Clean Chinese pronunciation"
+          "Heavy motorcycle engine roar",
+          "Wind rush & sharp Doppler car pass swoosh"
         ],
-        "rubric": "Tests native Chinese prompt comprehension, intricate costume/makeup stability during spin, cloth dynamics, and traditional vocal fidelity.",
-        "prompt": "古典木质戏台暖色聚光灯下，一位身着精致刺绣戏服的京剧青衣演员轻甩洁白水袖优雅转身，眼神灵动，清亮婉转的唱腔伴随悠扬的京胡与清脆的板鼓声回荡在剧场中。"
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 3797, dur=9.519s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium tracking shot from the left side, following a vintage silver cafe racer motorcycle at high speed along a coastal highway. The rider, an adult of average build wearing a matte black full-face helmet with a dark tinted visor, a distressed brown leather jacket, and dark indigo denim jeans, sits with a forward-leaning posture. The smooth gray asphalt occupies the foreground, while a low stone barrier and the deep blue ocean form the background. Warm, directional golden-hour sunlight streams from the right, casting long, fast-moving shadows across the road and flashing intermittent lens flares across the lens. The rider shifts their weight slightly, their black leather-gloved hands maintaining a firm grip on the handlebars. A dark blue sedan zooms past in the opposite background lane, becoming a brief, horizontal blur. [Shot 2] At 00:03.100, the camera cuts to a low-angle tracking shot positioned slightly ahead and to the left of the motorcycle's spinning front wheel. The camera maintains this relative framing as the thick, textured rubber tire rolls rapidly over the blurred, painted white dashed lines of the highway. The rider's upper body and helmet loom in the upper right frame against a clear, gradient orange-and-blue evening sky. The rider's right hand twists slightly to adjust the throttle, catching a bright gleam of sunlight on the chrome side-mirror. A sleek white sports car streaks past in the adjacent left lane, its aerodynamic shape briefly reflecting the warm ambient light before swiftly exiting the left edge of the frame.\noverall_soundscape: A loud, continuous, rhythmic thrumming of a heavy motorcycle engine dominates the foreground, accompanied by the high-pitched, steady rushing sound of fierce wind resistance. The distinct, fast-paced swoosh of a car passing by with a sharp Doppler effect cuts through the engine noise, followed moments later by a second, slightly deeper whoosh as another vehicle streaks past in the opposite lane. The low, textured hum of rubber tires rolling rapidly over coarse asphalt maintains a constant, aggressive baseline throughout.\nnon_diegetic_music: A pulsing, bass-heavy electronic synth track, moderate tempo, featuring driving percussion that adds a sleek, modern sense of forward momentum."
       },
       {
-        "id": "P11_eagle_alpine_drone",
-        "title": "Soaring Eagle Over Alpine Peaks",
-        "category": "Aerial Parallax & Nature",
-        "difficulty": "Easy",
+        "id": "L11_mixer_craft_macro",
+        "title": "Stand Mixer Dough Kneading → Mist Spray",
+        "category": "Macro Texture & Foley",
+        "difficulty": "Medium",
         "language": "EN",
         "seed": 111,
         "seconds": 10.0,
+        "source_index": 4988,
+        "source_lineno": 4949,
+        "source_clip_id": "9fbD9Zyp1Qk.10",
+        "source_duration_s": 9.53,
+        "has_dialogue": false,
+        "has_multishot": true,
         "visual_focus": [
-          "Grand 3D aerial camera sweep",
-          "Feather & wingtip silhouette",
-          "Sunlit snow peaks & cloud sea"
+          "Rotating dough hook & sticky dough physics",
+          "Backlit floating water mist droplets",
+          "Steel bowl reflections"
         ],
         "audio_focus": [
-          "Smooth rushing alpine wind",
-          "Distant piercing eagle cry",
-          "Dynamic stereo spatial depth"
+          "Rhythmic mixer hum & dough slap",
+          "Crisp spray trigger click & fine mist hiss"
         ],
-        "rubric": "Baseline global coherence test: mountain ridges should exhibit smooth parallax without warping, and wind sound should stay smooth.",
-        "prompt": "A sweeping cinematic drone shot gliding alongside a golden eagle soaring effortlessly above sunlit snow-capped alpine ridges and a drifting sea of clouds, accompanied by crisp rushing mountain wind and a distant piercing eagle cry."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 4949, dur=9.53s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, close-up shot, the camera pushes in slowly on a large stainless steel stand mixer bowl sitting on a dark granite countertop. Inside the gleaming bowl, a heavy silver dough hook steadily rotates, kneading a thick, sticky mound of beige dough. Fine white flour dust coats the upper inner rim of the metal bowl. The scene is illuminated by warm, soft overhead kitchen lighting that catches the polished curve of the steel. [Shot 2] At 00:02.500, the camera cuts to a tight close-up of a baker's hands, wearing snug black nitrile gloves, holding a clear plastic spray bottle with a white trigger nozzle. The camera holds a static shot as the hands firmly squeeze the trigger, releasing a fine, brightly illuminated mist of water that sprays downward. The mist settles gently onto the textured surface of the beige dough from Shot 1, now shaped into a scored sourdough loaf resting on a rustic, flour-dusted wooden cutting board. A soft, warm backlight from the left glows through the suspended water droplets, emphasizing the floating moisture in the air.\noverall_soundscape: A low, rhythmic mechanical hum and the loud, repetitive, sticky slapping sound of heavy dough hitting the inner sides of a metal bowl dominate the foreground. At the cut, this is sharply replaced by the crisp, distinct plastic click-and-squeak of a spray bottle trigger being repeatedly squeezed, followed immediately by the soft, airy hiss of a fine liquid mist spraying out into the air.\nnon_diegetic_music: N/A"
       },
       {
-        "id": "P12_chalkboard_writing",
-        "title": "Handwriting Text on Chalkboard",
-        "category": "Text Rendering & Contact Foley",
-        "difficulty": "Extreme",
+        "id": "L12_music_producer_piano",
+        "title": "Home Studio Beatmaking & Piano",
+        "category": "Musical Transients & Studio",
+        "difficulty": "Medium",
         "language": "EN",
         "seed": 112,
         "seconds": 10.0,
+        "source_index": 2910,
+        "source_lineno": 2911,
+        "source_clip_id": "Ocq3NeudsVk.69",
+        "source_duration_s": 9.54,
+        "has_dialogue": false,
+        "has_multishot": false,
         "visual_focus": [
-          "Legible stroke-by-stroke text ('E = mc^2', 'MAGI-2')",
-          "Hand-to-chalk contact accuracy",
-          "Floating chalk dust in sunbeam"
+          "Hand/finger dexterity on keys/gear",
+          "Dim studio lighting stability",
+          "Close-up face & beard detail"
         ],
         "audio_focus": [
-          "Crisp dry chalk scraping rhythm",
-          "Synchronized pauses between strokes",
-          "Quiet classroom room tone"
+          "Clean piano harmonic attack/decay",
+          "Voice + musical beat separation"
         ],
-        "rubric": "Hardest structural precision test: evaluate text legibility, stroke persistence (no vanishing letters), and chalk-on-slate audio sync.",
-        "prompt": "An over-the-shoulder close-up of a professor's hand steadily writing the clear white chalk text 'MAGI-2' and 'E = mc^2' across a dark green classroom chalkboard, tiny chalk dust motes drifting through a sunbeam as crisp dry chalk scraping sounds align with each stroke."
+        "rubric": "Held-out official MAGI-2 structured long prompt (line 2911, dur=9.54s). Verify temporal coherence, zero flicker/ghosting, shot-cut accuracy, and A/V sync.",
+        "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, medium close-up, the camera slowly pushes in on the subject. A young adult male on-screen music producer (S1) in his mid-twenties, featuring short curly brown hair, a neatly trimmed beard, and wearing a thick black cotton hoodie with a thin silver neck chain, sits squarely in the center of the frame. He is positioned in a modern, dimly lit home recording studio where deep purple and neon cyan LED lights wash over textured gray acoustic foam panels on the background wall. Resting on a solid oak desk in the foreground is a sleek black MIDI keyboard controller, positioned right in front of a glowing silver laptop that displays a vibrant, multi-track digital audio workstation interface. The producer firmly presses the white plastic keys of the MIDI keyboard with his right hand, demonstrating a rhythmic musical pattern. Simultaneously, he turns his head toward the lens and raises his left hand, gesturing enthusiastically toward the laptop screen with open fingers. He speaks continually to the camera, his lips moving rapidly as he explains how to use the beat, his eyebrows raising in an animated, expressive manner while the cool, bluish light from the computer monitor reflects brightly across his face.\noverall_soundscape: Loud, clear electronic piano chords resonate in the foreground, perfectly synchronized with the audible plastic clatter of MIDI keyboard keys being struck. A distinct, energetic male voice speaks continuously over the instrumental melody, accompanied by the faint, steady hum of computer cooling fans in the ambient background.\nnon_diegetic_music: N/A"
       }
     ]
   },
   "runs": [
     {
-      "run_id": "baseline_8s_bf16",
-      "label": "Naive 8-step (BF16 · Zero-Shot)",
-      "role": "baseline",
-      "mode": "bf16",
-      "checkpoint_step": null,
-      "notes": "Un-distilled 8-step MAGI-2-Dev standard BF16 zero-shot baseline (10s@720p, 4-NPU Ulysses=4 DLO)",
-      "updated_at": "2026-12-29T18:37:46.780375+00:00",
-      "init_seconds": 21.86,
-      "params": {
-        "infer_steps": 8,
-        "seconds": 10.0,
-        "resolution": "1280x720",
-        "aspect_ratio": "16:9",
-        "video_shift": 7.0,
-        "audio_shift": 3.0,
-        "video_decoder": "turbo",
-        "generate_audio": true
-      },
-      "summary": {
-        "completed_prompts": 4,
-        "total_prompts": 4,
-        "mean_wall_seconds": 846.41
-      },
-      "aggregate": {
-        "num_evaluated": 4,
-        "mean_wall_seconds": 846.41,
-        "mean_sharpness": 39.273,
-        "mean_motion": 8.18,
-        "mean_audio_rms": 0.035,
-        "mean_audio_hf8k": 0.007,
-        "mean_pixel_psnr_vs_ref": 19.468,
-        "mean_audio_cosine_vs_ref": 0.752
-      },
-      "items": {
-        "P01_lipsync_cafe": {
-          "prompt_id": "P01_lipsync_cafe",
-          "video_url": "assets/runs/baseline_8s_bf16/P01_lipsync_cafe.mp4",
-          "grid_url": "assets/runs/baseline_8s_bf16/P01_lipsync_cafe_grid.png",
-          "wall_seconds": 849.33,
-          "peak_hbm_gib": 40.13,
-          "video_sharpness_laplacian": 25.33,
-          "video_temporal_motion": 2.921,
-          "audio_stats": {
-            "rms": 0.0272,
-            "peak": 0.21472,
-            "hf_energy_ratio_8k": 0.0019,
-            "spectral_centroid_hz": 2316.35
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 20.47,
-            "pixel_mae": 18.82
-          },
-          "vs_ref_audio": {
-            "cosine": 0.6729,
-            "rel_l2": 0.741
-          }
-        },
-        "P03_basketball_dribble": {
-          "prompt_id": "P03_basketball_dribble",
-          "video_url": "assets/runs/baseline_8s_bf16/P03_basketball_dribble.mp4",
-          "grid_url": "assets/runs/baseline_8s_bf16/P03_basketball_dribble_grid.png",
-          "wall_seconds": 841.97,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 21.24,
-          "video_temporal_motion": 13.598,
-          "audio_stats": {
-            "rms": 0.01928,
-            "peak": 0.18988,
-            "hf_energy_ratio_8k": 0.00071,
-            "spectral_centroid_hz": 2231.04
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 19.78,
-            "pixel_mae": 17.7
-          },
-          "vs_ref_audio": {
-            "cosine": 0.6781,
-            "rel_l2": 0.7573
-          }
-        },
-        "P06_wok_flames_kitchen": {
-          "prompt_id": "P06_wok_flames_kitchen",
-          "video_url": "assets/runs/baseline_8s_bf16/P06_wok_flames_kitchen.mp4",
-          "grid_url": "assets/runs/baseline_8s_bf16/P06_wok_flames_kitchen_grid.png",
-          "wall_seconds": 847.07,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 40.55,
-          "video_temporal_motion": 9.065,
-          "audio_stats": {
-            "rms": 0.01913,
-            "peak": 0.20139,
-            "hf_energy_ratio_8k": 0.02442,
-            "spectral_centroid_hz": 4031.82
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 20.01,
-            "pixel_mae": 17.31
-          },
-          "vs_ref_audio": {
-            "cosine": 0.8181,
-            "rel_l2": 0.5947
-          }
-        },
-        "P10_chinese_peking_opera": {
-          "prompt_id": "P10_chinese_peking_opera",
-          "video_url": "assets/runs/baseline_8s_bf16/P10_chinese_peking_opera.mp4",
-          "grid_url": "assets/runs/baseline_8s_bf16/P10_chinese_peking_opera_grid.png",
-          "wall_seconds": 847.27,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 69.97,
-          "video_temporal_motion": 7.136,
-          "audio_stats": {
-            "rms": 0.07619,
-            "peak": 0.37766,
-            "hf_energy_ratio_8k": 0.00014,
-            "spectral_centroid_hz": 2284.0
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 17.61,
-            "pixel_mae": 17.64
-          },
-          "vs_ref_audio": {
-            "cosine": 0.8378,
-            "rel_l2": 0.5874
-          }
-        }
-      }
-    },
-    {
-      "run_id": "student_step0150_8s_bf16",
-      "label": "Student Step 150 (8-step BF16)",
-      "role": "student",
-      "mode": "bf16",
-      "checkpoint_step": 150,
-      "notes": "Route B1 Step 150 (pre-collapse checkpoint) 8-step lossless BF16 on 4 NPUs",
-      "updated_at": "2026-12-29T20:43:56.450383+00:00",
-      "init_seconds": 21.05,
-      "params": {
-        "infer_steps": 8,
-        "seconds": 10.0,
-        "resolution": "1280x720",
-        "aspect_ratio": "16:9",
-        "video_shift": 7.0,
-        "audio_shift": 3.0,
-        "video_decoder": "turbo",
-        "generate_audio": true
-      },
-      "summary": {
-        "completed_prompts": 1,
-        "total_prompts": 1,
-        "mean_wall_seconds": 889.65
-      },
-      "aggregate": {
-        "num_evaluated": 1,
-        "mean_wall_seconds": 889.65,
-        "mean_sharpness": 17.51,
-        "mean_motion": 1.757,
-        "mean_audio_rms": 0.022,
-        "mean_audio_hf8k": 0.0,
-        "mean_pixel_psnr_vs_ref": 16.81,
-        "mean_audio_cosine_vs_ref": 0.42
-      },
-      "items": {
-        "P01_lipsync_cafe": {
-          "prompt_id": "P01_lipsync_cafe",
-          "video_url": "assets/runs/student_step0150_8s_bf16/P01_lipsync_cafe.mp4",
-          "grid_url": "assets/runs/student_step0150_8s_bf16/P01_lipsync_cafe_grid.png",
-          "wall_seconds": 889.65,
-          "peak_hbm_gib": 40.13,
-          "video_sharpness_laplacian": 17.51,
-          "video_temporal_motion": 1.757,
-          "audio_stats": {
-            "rms": 0.02161,
-            "peak": 0.23633,
-            "hf_energy_ratio_8k": 0.00049,
-            "spectral_centroid_hz": 1832.05
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 16.81,
-            "pixel_mae": 29.1
-          },
-          "vs_ref_audio": {
-            "cosine": 0.4196,
-            "rel_l2": 0.9112
-          }
-        }
-      }
-    },
-    {
-      "run_id": "student_step0175_8s_bf16",
-      "label": "Student Step 175 (8-step BF16)",
-      "role": "student",
-      "mode": "bf16",
-      "checkpoint_step": 175,
-      "notes": "Route B1 Step 175 (pre-collapse checkpoint) 8-step lossless BF16 on 4 NPUs",
-      "updated_at": "2026-12-29T20:28:08.976446+00:00",
-      "init_seconds": 21.55,
-      "params": {
-        "infer_steps": 8,
-        "seconds": 10.0,
-        "resolution": "1280x720",
-        "aspect_ratio": "16:9",
-        "video_shift": 7.0,
-        "audio_shift": 3.0,
-        "video_decoder": "turbo",
-        "generate_audio": true
-      },
-      "summary": {
-        "completed_prompts": 1,
-        "total_prompts": 1,
-        "mean_wall_seconds": 850.48
-      },
-      "aggregate": {
-        "num_evaluated": 1,
-        "mean_wall_seconds": 850.48,
-        "mean_sharpness": 11.79,
-        "mean_motion": 0.857,
-        "mean_audio_rms": 0.093,
-        "mean_audio_hf8k": 0.0,
-        "mean_pixel_psnr_vs_ref": 6.69,
-        "mean_audio_cosine_vs_ref": 0.528
-      },
-      "items": {
-        "P01_lipsync_cafe": {
-          "prompt_id": "P01_lipsync_cafe",
-          "video_url": "assets/runs/student_step0175_8s_bf16/P01_lipsync_cafe.mp4",
-          "grid_url": "assets/runs/student_step0175_8s_bf16/P01_lipsync_cafe_grid.png",
-          "wall_seconds": 850.48,
-          "peak_hbm_gib": 40.13,
-          "video_sharpness_laplacian": 11.79,
-          "video_temporal_motion": 0.857,
-          "audio_stats": {
-            "rms": 0.09275,
-            "peak": 0.68399,
-            "hf_energy_ratio_8k": 9e-05,
-            "spectral_centroid_hz": 1180.27
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 6.69,
-            "pixel_mae": 108.16
-          },
-          "vs_ref_audio": {
-            "cosine": 0.5285,
-            "rel_l2": 1.8271
-          }
-        }
-      }
-    },
-    {
-      "run_id": "student_step0200_8s_bf16",
-      "label": "Student Step 200 (8-step BF16)",
-      "role": "student",
-      "mode": "bf16",
-      "checkpoint_step": 200,
-      "notes": "Route B1 DMD2+PDMD 8-step Student LoRA Step 200 (zero-copy lossless BF16 overlay merge, 10s@720p, 4-NPU Ulysses=4 DLO)",
-      "updated_at": "2026-12-29T19:37:24.589481+00:00",
-      "init_seconds": 21.29,
-      "params": {
-        "infer_steps": 8,
-        "seconds": 10.0,
-        "resolution": "1280x720",
-        "aspect_ratio": "16:9",
-        "video_shift": 7.0,
-        "audio_shift": 3.0,
-        "video_decoder": "turbo",
-        "generate_audio": true
-      },
-      "summary": {
-        "completed_prompts": 4,
-        "total_prompts": 4,
-        "mean_wall_seconds": 849.94
-      },
-      "aggregate": {
-        "num_evaluated": 4,
-        "mean_wall_seconds": 849.942,
-        "mean_sharpness": 0.0,
-        "mean_motion": 0.0,
-        "mean_audio_rms": 0.015,
-        "mean_audio_hf8k": 0.002,
-        "mean_pixel_psnr_vs_ref": 3.035,
-        "mean_audio_cosine_vs_ref": 0.08
-      },
-      "items": {
-        "P01_lipsync_cafe": {
-          "prompt_id": "P01_lipsync_cafe",
-          "video_url": "assets/runs/student_step0200_8s_bf16/P01_lipsync_cafe.mp4",
-          "grid_url": "assets/runs/student_step0200_8s_bf16/P01_lipsync_cafe_grid.png",
-          "wall_seconds": 856.69,
-          "peak_hbm_gib": 40.13,
-          "video_sharpness_laplacian": 0.0,
-          "video_temporal_motion": 0.0,
-          "audio_stats": {
-            "rms": 8e-05,
-            "peak": 0.00327,
-            "hf_energy_ratio_8k": 0.002,
-            "spectral_centroid_hz": 5162.84
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 3.83,
-            "pixel_mae": 156.24
-          },
-          "vs_ref_audio": {
-            "cosine": -0.008,
-            "rel_l2": 1.0
-          }
-        },
-        "P03_basketball_dribble": {
-          "prompt_id": "P03_basketball_dribble",
-          "video_url": "assets/runs/student_step0200_8s_bf16/P03_basketball_dribble.mp4",
-          "grid_url": "assets/runs/student_step0200_8s_bf16/P03_basketball_dribble_grid.png",
-          "wall_seconds": 846.49,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 0.0,
-          "video_temporal_motion": 0.0,
-          "audio_stats": {
-            "rms": 8e-05,
-            "peak": 0.00339,
-            "hf_energy_ratio_8k": 0.00208,
-            "spectral_centroid_hz": 4995.25
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 3.49,
-            "pixel_mae": 161.52
-          },
-          "vs_ref_audio": {
-            "cosine": -0.0278,
-            "rel_l2": 1.0001
-          }
-        },
-        "P06_wok_flames_kitchen": {
-          "prompt_id": "P06_wok_flames_kitchen",
-          "video_url": "assets/runs/student_step0200_8s_bf16/P06_wok_flames_kitchen.mp4",
-          "grid_url": "assets/runs/student_step0200_8s_bf16/P06_wok_flames_kitchen_grid.png",
-          "wall_seconds": 848.24,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 0.0,
-          "video_temporal_motion": 0.0,
-          "audio_stats": {
-            "rms": 7e-05,
-            "peak": 0.00323,
-            "hf_energy_ratio_8k": 0.00306,
-            "spectral_centroid_hz": 5441.17
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 3.17,
-            "pixel_mae": 168.64
-          },
-          "vs_ref_audio": {
-            "cosine": -0.0305,
-            "rel_l2": 1.0001
-          }
-        },
-        "P10_chinese_peking_opera": {
-          "prompt_id": "P10_chinese_peking_opera",
-          "video_url": "assets/runs/student_step0200_8s_bf16/P10_chinese_peking_opera.mp4",
-          "grid_url": "assets/runs/student_step0200_8s_bf16/P10_chinese_peking_opera_grid.png",
-          "wall_seconds": 848.35,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 0.0,
-          "video_temporal_motion": 0.0,
-          "audio_stats": {
-            "rms": 0.05958,
-            "peak": 0.66592,
-            "hf_energy_ratio_8k": 0.00052,
-            "spectral_centroid_hz": 2620.21
-          },
-          "vs_ref_pixel": {
-            "pixel_psnr": 1.65,
-            "pixel_mae": 203.41
-          },
-          "vs_ref_audio": {
-            "cosine": 0.3858,
-            "rel_l2": 1.0217
-          }
-        }
-      }
-    },
-    {
-      "run_id": "teacher_16s_bf16",
-      "label": "Teacher 16-step (BF16 · 10s@720p)",
+      "run_id": "official_teacher_long_16s_bf16",
+      "label": "Official MAGI-2 Teacher 16-step (Long Prompt BF16)",
       "role": "teacher",
       "mode": "bf16",
       "checkpoint_step": null,
-      "notes": "Official 16-step MAGI-2-Dev standard BF16 reference (10s@720p, 4-NPU Ulysses=4 DLO)",
-      "updated_at": "2026-12-29T20:06:53.386661+00:00",
-      "init_seconds": 22.76,
+      "notes": "Official release MAGI-2 16-step lossless BF16 on held-out structured long prompts (10s@720p, 4 NPUs)",
+      "updated_at": "2026-12-30T03:16:17.582374+00:00",
+      "init_seconds": 56.87,
       "params": {
         "infer_steps": 16,
         "seconds": 10.0,
@@ -701,98 +378,35 @@
         "generate_audio": true
       },
       "summary": {
-        "completed_prompts": 5,
-        "total_prompts": 12,
-        "mean_wall_seconds": 1734.04
+        "completed_prompts": 1,
+        "total_prompts": 4,
+        "mean_wall_seconds": 1825.49
       },
       "aggregate": {
-        "num_evaluated": 4,
-        "mean_wall_seconds": 1742.055,
-        "mean_sharpness": 111.088,
-        "mean_motion": 14.093,
-        "mean_audio_rms": 0.042,
-        "mean_audio_hf8k": 0.004,
+        "num_evaluated": 1,
+        "mean_wall_seconds": 1825.49,
+        "mean_sharpness": 137.65,
+        "mean_motion": 2.471,
+        "mean_audio_rms": 0.093,
+        "mean_audio_hf8k": 0.0,
         "mean_pixel_psnr_vs_ref": null,
         "mean_audio_cosine_vs_ref": null
       },
       "items": {
-        "P01_lipsync_cafe": {
-          "prompt_id": "P01_lipsync_cafe",
-          "video_url": "assets/runs/teacher_16s_bf16/P01_lipsync_cafe.mp4",
-          "grid_url": "assets/runs/teacher_16s_bf16/P01_lipsync_cafe_grid.png",
-          "wall_seconds": 1748.87,
-          "peak_hbm_gib": 40.13,
-          "video_sharpness_laplacian": 55.1,
-          "video_temporal_motion": 6.205,
+        "L01_lipsync_journalist": {
+          "prompt_id": "L01_lipsync_journalist",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L01_lipsync_journalist.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L01_lipsync_journalist_grid.png",
+          "wall_seconds": 1825.49,
+          "peak_hbm_gib": 40.18,
+          "video_sharpness_laplacian": 137.65,
+          "video_temporal_motion": 2.471,
           "audio_stats": {
-            "rms": 0.04321,
-            "peak": 0.32968,
-            "hf_energy_ratio_8k": 0.00122,
-            "spectral_centroid_hz": 2141.74
+            "rms": 0.09292,
+            "peak": 0.78616,
+            "hf_energy_ratio_8k": 0.00045,
+            "spectral_centroid_hz": 1649.48
           },
-          "vs_ref_pixel": null,
-          "vs_ref_audio": null
-        },
-        "P03_basketball_dribble": {
-          "prompt_id": "P03_basketball_dribble",
-          "video_url": "assets/runs/teacher_16s_bf16/P03_basketball_dribble.mp4",
-          "grid_url": "assets/runs/teacher_16s_bf16/P03_basketball_dribble_grid.png",
-          "wall_seconds": 1741.68,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 61.28,
-          "video_temporal_motion": 21.791,
-          "audio_stats": {
-            "rms": 0.0224,
-            "peak": 0.3194,
-            "hf_energy_ratio_8k": 0.00098,
-            "spectral_centroid_hz": 2386.58
-          },
-          "vs_ref_pixel": null,
-          "vs_ref_audio": null
-        },
-        "P06_wok_flames_kitchen": {
-          "prompt_id": "P06_wok_flames_kitchen",
-          "video_url": "assets/runs/teacher_16s_bf16/P06_wok_flames_kitchen.mp4",
-          "grid_url": "assets/runs/teacher_16s_bf16/P06_wok_flames_kitchen_grid.png",
-          "wall_seconds": 1738.81,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 104.6,
-          "video_temporal_motion": 15.108,
-          "audio_stats": {
-            "rms": 0.02871,
-            "peak": 0.30112,
-            "hf_energy_ratio_8k": 0.0153,
-            "spectral_centroid_hz": 3685.28
-          },
-          "vs_ref_pixel": null,
-          "vs_ref_audio": null
-        },
-        "P10_chinese_peking_opera": {
-          "prompt_id": "P10_chinese_peking_opera",
-          "video_url": "assets/runs/teacher_16s_bf16/P10_chinese_peking_opera.mp4",
-          "grid_url": "assets/runs/teacher_16s_bf16/P10_chinese_peking_opera_grid.png",
-          "wall_seconds": 1738.86,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": 223.37,
-          "video_temporal_motion": 13.267,
-          "audio_stats": {
-            "rms": 0.07224,
-            "peak": 0.40164,
-            "hf_energy_ratio_8k": 0.0002,
-            "spectral_centroid_hz": 2149.67
-          },
-          "vs_ref_pixel": null,
-          "vs_ref_audio": null
-        },
-        "P02_acoustic_guitar": {
-          "prompt_id": "P02_acoustic_guitar",
-          "video_url": "assets/runs/teacher_16s_bf16/P02_acoustic_guitar.mp4",
-          "grid_url": null,
-          "wall_seconds": 1701.97,
-          "peak_hbm_gib": 40.14,
-          "video_sharpness_laplacian": null,
-          "video_temporal_motion": null,
-          "audio_stats": null,
           "vs_ref_pixel": null,
           "vs_ref_audio": null
         }

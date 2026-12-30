@@ -464,7 +464,8 @@
       border-radius: 9px;
       color: var(--text);
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.6;
+      white-space: pre-wrap;
     }
     .prompt-rubric {
       margin-top: 6px;
@@ -550,13 +551,13 @@
       <div class="brand">
         <div class="brand-mark">M2</div>
         <span class="brand-title">MAGI-2 Eval</span>
-        <span class="brand-tag">482B · LightX2V</span>
+        <span class="brand-tag">Official Long Prompts · 10s@720p</span>
       </div>
 
       <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="phase0">Phase-0 实测</button>
-        <button class="tab-btn" data-tab="compare">12 场景对比</button>
+        <button class="tab-btn active" data-tab="compare">12 场景对比</button>
         <button class="tab-btn" data-tab="training">蒸馏曲线</button>
+        <button class="tab-btn" data-tab="phase0">Phase-0 探针</button>
       </nav>
 
       <div class="status-pill" id="header-status">
@@ -567,8 +568,56 @@
   </header>
 
   <main class="wrap">
-    <!-- TAB 1: PHASE-0 VIDEO A/B -->
-    <section class="tab-panel active" id="tab-phase0">
+    <!-- TAB 1: 12 SCENARIOS A/B COMPARISON (Default Active) -->
+    <section class="tab-panel active" id="tab-compare">
+      <div id="compare-notice"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <select id="cmp-run-a"></select>
+          <span style="color:var(--text-3);font-weight:700">vs</span>
+          <select id="cmp-run-b"></select>
+        </div>
+        <div class="toolbar-left">
+          <div class="pill-row" id="diff-pills" style="margin-bottom:0">
+            <button class="pill active" data-diff="ALL">全部 (12)</button>
+            <button class="pill" data-diff="Medium">Medium</button>
+            <button class="pill" data-diff="Hard">Hard</button>
+            <button class="pill" data-diff="Extreme">Extreme</button>
+          </div>
+          <input type="search" id="cmp-search" placeholder="搜索场景…" style="width:160px" />
+        </div>
+      </div>
+
+      <div class="scenario-grid" id="scenario-grid"></div>
+    </section>
+
+    <!-- TAB 2: DISTILLATION TRAINING TELEMETRY -->
+    <section class="tab-panel" id="tab-training">
+      <div class="metrics-strip" id="train-kpis"></div>
+
+      <div class="charts-2">
+        <div class="chart-card">
+          <h3>Critic Loss (Video / Audio)</h3>
+          <div class="chart-wrap"><canvas id="chart-critic-loss"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Student Dist (Video / Audio)</h3>
+          <div class="chart-wrap"><canvas id="chart-student-dist"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Score Gap (Video / Audio)</h3>
+          <div class="chart-wrap"><canvas id="chart-student-gap"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Latent Std & PDMD Keep</h3>
+          <div class="chart-wrap"><canvas id="chart-student-stab"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHASE-0 VIDEO A/B -->
+    <section class="tab-panel" id="tab-phase0">
       <div class="card">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -660,55 +709,6 @@
         <div class="chart-card">
           <h3>Probe C2 · 16 步速度漂移曲线</h3>
           <div class="chart-wrap"><canvas id="chart-probe-c2"></canvas></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: 12 SCENARIOS A/B COMPARISON -->
-    <section class="tab-panel" id="tab-compare">
-      <div id="compare-notice"></div>
-
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <select id="cmp-run-a"></select>
-          <span style="color:var(--text-3);font-weight:700">vs</span>
-          <select id="cmp-run-b"></select>
-        </div>
-        <div class="toolbar-left">
-          <div class="pill-row" id="diff-pills" style="margin-bottom:0">
-            <button class="pill active" data-diff="ALL">全部 (12)</button>
-            <button class="pill" data-diff="Easy">Easy</button>
-            <button class="pill" data-diff="Medium">Medium</button>
-            <button class="pill" data-diff="Hard">Hard</button>
-            <button class="pill" data-diff="Extreme">Extreme</button>
-          </div>
-          <input type="search" id="cmp-search" placeholder="搜索场景…" style="width:160px" />
-        </div>
-      </div>
-
-      <div class="scenario-grid" id="scenario-grid"></div>
-    </section>
-
-    <!-- TAB 3: DISTILLATION TRAINING TELEMETRY -->
-    <section class="tab-panel" id="tab-training">
-      <div class="metrics-strip" id="train-kpis"></div>
-
-      <div class="charts-2">
-        <div class="chart-card">
-          <h3>Critic Loss (Video / Audio)</h3>
-          <div class="chart-wrap"><canvas id="chart-critic-loss"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>Student Dist (Video / Audio)</h3>
-          <div class="chart-wrap"><canvas id="chart-student-dist"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>Score Gap (Video / Audio)</h3>
-          <div class="chart-wrap"><canvas id="chart-student-gap"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>Latent Std & PDMD Keep</h3>
-          <div class="chart-wrap"><canvas id="chart-student-stab"></canvas></div>
         </div>
       </div>
     </section>
@@ -957,19 +957,31 @@
       if (runs.length === 0) {
         notice.innerHTML = `
           <div class="notice">
-            <span><strong>12 场景批量对比管线已就绪</strong> · 待 8 卡训练空闲后运行 <code>run_compare.sh</code> 即可自动填充左右对比视频</span>
-            <span class="tag">BF16 / MXFP8 / Mixed</span>
+            <span><strong>12 场景 Official 长 Prompt 基准已就绪</strong> · 视频生成完成后将自动展示在此</span>
+            <span class="tag">10s @ 720p · BF16</span>
           </div>
         `;
-        selA.innerHTML = `<option value="">Teacher 16-step（待跑）</option>`;
+        selA.innerHTML = `<option value="">Official Teacher 16-step（待跑）</option>`;
         selB.innerHTML = `<option value="">Student 8-step（待跑）</option>`;
+      } else if (runs.length === 1) {
+        const readyCount = Object.values(runs[0].items || {}).filter(x => x.video_url).length;
+        notice.innerHTML = `
+          <div class="notice">
+            <span><strong>${esc(runs[0].label)}</strong> · 已生成 <strong>${readyCount} / ${prompts.length}</strong> 条 10s@720p 新视频（其余场景与 8-step 对比模型持续补齐中）</span>
+            <span class="tag">Official MAGI-2 · Long Prompts</span>
+          </div>
+        `;
+        selA.innerHTML = `<option value="${esc(runs[0].run_id)}">${esc(runs[0].label)}</option>`;
+        selB.innerHTML = `<option value="">Student / 8-step（待对比）</option><option value="${esc(runs[0].run_id)}">${esc(runs[0].label)}</option>`;
+        selA.value = runs[0].run_id;
+        selB.value = "";
       } else {
         notice.innerHTML = "";
         const opts = runs.map(r => `<option value="${esc(r.run_id)}">${esc(r.label)}</option>`).join("");
         selA.innerHTML = opts;
         selB.innerHTML = opts;
         selA.value = (runs.find(r => r.role === "teacher") || runs[0]).run_id;
-        selB.value = (runs.find(r => r.role === "student") || runs[Math.min(1, runs.length - 1)]).run_id;
+        selB.value = (runs.find(r => r.role === "student") || runs.find(r => r.run_id !== selA.value) || runs[0]).run_id;
       }
 
       function renderGrid() {
@@ -977,10 +989,16 @@
         const rB = runs.find(r => r.run_id === selB.value) || null;
         const q = searchEl.value.trim().toLowerCase();
 
-        const list = prompts.filter(p =>
-          (curDiff === "ALL" || p.difficulty === curDiff) &&
-          (!q || `${p.id} ${p.title} ${p.category} ${p.prompt}`.toLowerCase().includes(q))
-        );
+        const list = prompts
+          .filter(p =>
+            (curDiff === "ALL" || p.difficulty === curDiff) &&
+            (!q || `${p.id} ${p.title} ${p.category} ${p.prompt}`.toLowerCase().includes(q))
+          )
+          .sort((a, b) => {
+            const ha = Boolean(rA?.items?.[a.id]?.video_url || rB?.items?.[a.id]?.video_url) ? 0 : 1;
+            const hb = Boolean(rA?.items?.[b.id]?.video_url || rB?.items?.[b.id]?.video_url) ? 0 : 1;
+            return ha - hb;
+          });
 
         const grid = document.getElementById("scenario-grid");
         grid.innerHTML = list.map(p => {
@@ -992,40 +1010,57 @@
           if (!hasVid) {
             mediaHtml = `
               <div class="empty-pair">
-                <div class="empty-slot"><strong>Teacher · 16 步</strong><span>待生成</span></div>
-                <div class="empty-slot"><strong>Student · 8 步</strong><span>待生成</span></div>
+                <div class="empty-slot"><strong>${esc(rA ? rA.label : "Official Teacher · 16 步")}</strong><span>待生成</span></div>
+                <div class="empty-slot"><strong>${esc(rB ? rB.label : "Student · 8 步")}</strong><span>待生成</span></div>
               </div>
             `;
           } else {
-            const mkSlot = (side, run, item) => `
-              <div class="vid-box ${side === "A" ? "audio-active" : ""}" data-cslot="${esc(p.id)}-${side}">
-                <div class="vid-head">
-                  <span>${esc(run ? run.label : side)}</span>
-                  <span class="tag">${item?.wall_seconds ? fmt(item.wall_seconds, 1, "s") : "—"}</span>
+            const mkSlot = (side, run, item) => {
+              if (!run || !item?.video_url) {
+                return `
+                  <div class="vid-box">
+                    <div class="vid-head">
+                      <span>${esc(run ? run.label : (side === "B" ? "Student / 8-step（待对比）" : "Teacher"))}</span>
+                      <span class="tag">待生成</span>
+                    </div>
+                    <div class="vid-canvas" style="background:#fafbfd">
+                      <span style="color:#94a3b8;font-size:12.5px">等待对比模型生成</span>
+                    </div>
+                    <div class="vid-foot"><span>—</span></div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="vid-box ${side === "A" ? "audio-active" : ""}" data-cslot="${esc(p.id)}-${side}">
+                  <div class="vid-head">
+                    <span>${esc(run.label)}</span>
+                    <span class="tag">${run.params?.infer_steps ?? 16} 步 · ${item.wall_seconds ? fmt(item.wall_seconds, 0, "s") : "—"}</span>
+                  </div>
+                  <div class="vid-canvas">
+                    <video data-cvid="${esc(p.id)}-${side}" src="${esc(item.video_url)}" controls playsinline loop preload="metadata" ${side === "B" && itA?.video_url ? "muted" : ""}></video>
+                    ${item.grid_url ? `<img data-cgrid="${esc(p.id)}-${side}" src="${esc(item.grid_url)}" style="display:none" alt="Grid" />` : ""}
+                  </div>
+                  <div class="vid-foot">
+                    <span>清晰度 <strong>${fmt(item.video_sharpness_laplacian, 1)}</strong></span>
+                    <span>运动 <strong>${fmt(item.video_temporal_motion, 2)}</strong></span>
+                    <span>音频 RMS <strong>${fmt(item.audio_stats?.rms, 3)}</strong></span>
+                    ${item.vs_ref_pixel ? `<span>PSNR <strong>${fmt(item.vs_ref_pixel.pixel_psnr, 1, " dB")}</strong></span>` : ""}
+                    ${item.vs_ref_audio ? `<span>音频余弦 <strong>${fmt(item.vs_ref_audio.cosine, 2)}</strong></span>` : ""}
+                  </div>
                 </div>
-                <div class="vid-canvas">
-                  ${item?.video_url
-                    ? `<video data-cvid="${esc(p.id)}-${side}" src="${esc(item.video_url)}" playsinline loop preload="metadata" ${side === "B" ? "muted" : ""}></video>`
-                    : `<span style="color:#94a3b8;font-size:12px">暂无视频</span>`}
-                  ${item?.grid_url ? `<img data-cgrid="${esc(p.id)}-${side}" src="${esc(item.grid_url)}" style="display:none" alt="Grid" />` : ""}
-                </div>
-                <div class="vid-foot">
-                  <span>清晰度 <strong>${fmt(item?.video_sharpness_laplacian, 1)}</strong></span>
-                  <span>运动 <strong>${fmt(item?.video_temporal_motion, 2)}</strong></span>
-                  ${item?.vs_ref_pixel ? `<span>PSNR <strong>${fmt(item.vs_ref_pixel.pixel_psnr, 1, " dB")}</strong></span>` : ""}
-                  ${item?.vs_ref_audio ? `<span>音频余弦 <strong>${fmt(item.vs_ref_audio.cosine, 2)}</strong></span>` : ""}
-                </div>
-              </div>
-            `;
+              `;
+            };
             mediaHtml = `
               <div class="ab-stage">${mkSlot("A", rA, itA)}${mkSlot("B", rB, itB)}</div>
               <div class="sync-bar" data-csync="${esc(p.id)}" style="margin-top:0">
-                <button class="btn primary" data-act="play">▶ 同步播放</button>
+                <button class="btn primary" data-act="play">▶ ${itA?.video_url && itB?.video_url ? "同步播放" : "播放"}</button>
                 <button class="btn" data-act="restart">↺</button>
-                <button class="btn on" data-act="audioA">🔊 听 A</button>
-                <button class="btn" data-act="audioB">🔊 听 B</button>
-                <button class="btn" data-act="mute">🔇</button>
-                <button class="btn" data-act="grid">拼图</button>
+                ${itA?.video_url && itB?.video_url ? `
+                  <button class="btn on" data-act="audioA">🔊 听 A</button>
+                  <button class="btn" data-act="audioB">🔊 听 B</button>
+                  <button class="btn" data-act="mute">🔇</button>
+                ` : ""}
+                <button class="btn" data-act="grid">关键帧拼图</button>
               </div>
             `;
           }

@@ -15,9 +15,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+
+
+def _sanitize_text(text: str) -> str:
+    """Strip internal container names or host filesystem paths before public export."""
+    if not text:
+        return ""
+    s = re.sub(r",?\s*\bzijun-[A-Za-z0-9_.-]+\b", "", text)
+    s = re.sub(r"/(?:mnt/share|data1)/[^\s,;)\"']+", "", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" ,")
+    return s
 
 
 PHASE0_LABELS = {
@@ -203,10 +214,16 @@ def collect_training_telemetry(metrics_jsonl: Path | None) -> dict | None:
     }
 
 
-def collect_eval_runs(runs_dir: Path, docs_dir: Path, max_asset_mb: float = 25.0) -> list[dict]:
+def collect_eval_runs(
+    runs_dir: Path,
+    docs_dir: Path,
+    allowed_prompt_ids: set[str] | None = None,
+    max_asset_mb: float = 25.0,
+) -> list[dict]:
     if not runs_dir.is_dir():
         return []
     out_runs = []
+    active_run_ids: set[str] = set()
     for sub in sorted(runs_dir.iterdir()):
         if not sub.is_dir():
             continue
@@ -218,9 +235,18 @@ def collect_eval_runs(runs_dir: Path, docs_dir: Path, max_asset_mb: float = 25.0
         metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.is_file() else {}
         run_id = meta.get("run_id", sub.name)
 
+        raw_prompts = meta.get("prompts", {})
+        if allowed_prompt_ids is not None:
+            matched_prompts = {pid: pinfo for pid, pinfo in raw_prompts.items() if pid in allowed_prompt_ids}
+            if not matched_prompts:
+                continue
+        else:
+            matched_prompts = raw_prompts
+
+        active_run_ids.add(run_id)
         assets_run_dir = docs_dir / "assets" / "runs" / run_id
         items: dict[str, dict] = {}
-        for pid, pinfo in meta.get("prompts", {}).items():
+        for pid, pinfo in matched_prompts.items():
             # Prefer compact web_videos/<pid>.mp4 if available, otherwise videos/<pid>.mp4
             web_mp4 = sub / "web_videos" / f"{pid}.mp4"
             raw_mp4 = sub / "videos" / f"{pid}.mp4"
@@ -253,11 +279,11 @@ def collect_eval_runs(runs_dir: Path, docs_dir: Path, max_asset_mb: float = 25.0
         out_runs.append(
             {
                 "run_id": run_id,
-                "label": meta.get("label", run_id),
+                "label": _sanitize_text(meta.get("label", run_id)),
                 "role": meta.get("role", "candidate"),
                 "mode": meta.get("mode", "bf16"),
                 "checkpoint_step": meta.get("checkpoint_step"),
-                "notes": meta.get("notes", ""),
+                "notes": _sanitize_text(meta.get("notes", "")),
                 "updated_at": meta.get("updated_at"),
                 "init_seconds": meta.get("init_seconds"),
                 "params": meta.get("params", {}),
@@ -266,13 +292,24 @@ def collect_eval_runs(runs_dir: Path, docs_dir: Path, max_asset_mb: float = 25.0
                 "items": items,
             }
         )
+
+    # Remove stale legacy run asset folders from docs/assets/runs/
+    assets_runs_root = docs_dir / "assets" / "runs"
+    if assets_runs_root.is_dir():
+        for child in assets_runs_root.iterdir():
+            if child.is_dir() and child.name not in active_run_ids:
+                shutil.rmtree(child)
+
     return out_runs
 
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
+    default_prompts = repo_root / "prompts" / "benchmark_12_long.json"
+    if not default_prompts.is_file():
+        default_prompts = repo_root / "prompts" / "benchmark_12.json"
     parser = argparse.ArgumentParser(description="Build docs/data/dashboard_data.json for GitHub Pages.")
-    parser.add_argument("--prompts-json", type=Path, default=repo_root / "prompts" / "benchmark_12.json")
+    parser.add_argument("--prompts-json", type=Path, default=default_prompts)
     parser.add_argument("--runs-dir", type=Path, default=repo_root / "runs")
     parser.add_argument("--docs-dir", type=Path, default=repo_root / "docs")
     default_distill = repo_root.parent / "magi2_distill"
@@ -291,7 +328,8 @@ def main() -> int:
     args = parser.parse_args()
 
     suite = json.loads(args.prompts_json.read_text(encoding="utf-8"))
-    eval_runs = collect_eval_runs(args.runs_dir, args.docs_dir)
+    allowed_prompt_ids = {p["id"] for p in suite.get("prompts", [])}
+    eval_runs = collect_eval_runs(args.runs_dir, args.docs_dir, allowed_prompt_ids=allowed_prompt_ids)
     phase0 = collect_phase0(args.phase0_dir if args.phase0_dir.is_dir() else None, args.docs_dir)
     training = collect_training_telemetry(args.train_metrics_jsonl if args.train_metrics_jsonl.is_file() else None)
 

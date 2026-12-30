@@ -13,9 +13,9 @@ MSG="${1:-Update MAGI-2 evaluation dashboard data}"
 python3 "${REPO_DIR}/pipeline/build_dashboard_data.py"
 
 # Safety scan: ensure no token or private path leaked into docs/
-if grep -rnE "ghp_[A-Za-z0-9_]+|/mnt/share/|/data1/" docs/ >/dev/null 2>&1; then
+if grep -rnE "ghp_[A-Za-z0-9_]+|zijun-|/mnt/share/|/data1/" docs/ >/dev/null 2>&1; then
   echo "ERROR: Potential secret or internal path detected inside docs/! Aborting push." >&2
-  grep -rnE "ghp_[A-Za-z0-9_]+|/mnt/share/|/data1/" docs/ >&2
+  grep -rnE "ghp_[A-Za-z0-9_]+|zijun-|/mnt/share/|/data1/" docs/ >&2
   exit 1
 fi
 
