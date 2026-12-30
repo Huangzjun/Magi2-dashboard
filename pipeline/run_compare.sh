@@ -49,6 +49,7 @@ DLO_RESIDENT_LAYERS="${DLO_RESIDENT_LAYERS:-5}"
 DLO_CACHE_GIB="${DLO_CACHE_GIB:-16}"
 PIN_CPU_MEMORY="${PIN_CPU_MEMORY:-1}"
 MAGI2_MHC_FUSION="${MAGI2_MHC_FUSION:-0}"
+DISABLE_MC2="${DISABLE_MC2:-1}"
 
 RUN_ID=""
 LABEL=""
@@ -196,6 +197,10 @@ if [[ "${ENGINE}" == "vllm_omni" ]]; then
   if [[ "${PIN_CPU_MEMORY}" == "1" ]]; then
     VLLM_PIN_ARG="--pin-cpu-memory"
   fi
+  VLLM_MC2_ARG=""
+  if [[ "${DISABLE_MC2}" == "1" ]]; then
+    VLLM_MC2_ARG="--disable-mc2"
+  fi
   INFER_CMD="set -euo pipefail
 MINDIESD_OPS=/usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd/ops/vendors
 if [ -d \"\${MINDIESD_OPS}/aie_ascendc\" ]; then
@@ -233,6 +238,7 @@ torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
   --dlo-resident-layers '${DLO_RESIDENT_LAYERS}' \
   --dlo-cache-gib '${DLO_CACHE_GIB}' \
   ${VLLM_PIN_ARG} \
+  ${VLLM_MC2_ARG} \
   ${EXTRA_ARGS}"
 else
   INFER_CMD="set -euo pipefail

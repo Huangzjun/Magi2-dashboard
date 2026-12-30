@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:21:39.563758+00:00",
+  "generated_at": "2026-12-30T16:17:26.016410+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -364,9 +364,9 @@
       "role": "teacher",
       "mode": "bf16",
       "checkpoint_step": null,
-      "notes": "Official release MAGI-2 16-step lossless BF16 on all 12 held-out structured long prompts (10s@720p, 4 NPUs mindiesd 3.4.1)",
-      "updated_at": "2026-12-30T07:58:01.685444+00:00",
-      "init_seconds": 53.13,
+      "notes": "",
+      "updated_at": "2026-12-30T16:13:14.597773+00:00",
+      "init_seconds": 24.89,
       "params": {
         "infer_steps": 16,
         "seconds": 10.0,
@@ -378,17 +378,17 @@
         "generate_audio": true
       },
       "summary": {
-        "completed_prompts": 6,
+        "completed_prompts": 12,
         "total_prompts": 12,
-        "mean_wall_seconds": 1548.38
+        "mean_wall_seconds": 1243.11
       },
       "aggregate": {
-        "num_evaluated": 6,
-        "mean_wall_seconds": 1548.382,
-        "mean_sharpness": 235.813,
-        "mean_motion": 11.519,
-        "mean_audio_rms": 0.059,
-        "mean_audio_hf8k": 0.002,
+        "num_evaluated": 12,
+        "mean_wall_seconds": 1243.111,
+        "mean_sharpness": 196.038,
+        "mean_motion": 10.327,
+        "mean_audio_rms": 0.061,
+        "mean_audio_hf8k": 0.004,
         "mean_pixel_psnr_vs_ref": null,
         "mean_audio_cosine_vs_ref": null
       },
@@ -491,6 +491,108 @@
             "peak": 0.42978,
             "hf_energy_ratio_8k": 0.00096,
             "spectral_centroid_hz": 1816.96
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L06_rain_driving_night": {
+          "prompt_id": "L06_rain_driving_night",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L06_rain_driving_night.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L06_rain_driving_night_grid.png",
+          "wall_seconds": 1259.04,
+          "peak_hbm_gib": 62.77,
+          "video_sharpness_laplacian": 100.07,
+          "video_temporal_motion": 5.677,
+          "audio_stats": {
+            "rms": 0.0447,
+            "peak": 0.30304,
+            "hf_energy_ratio_8k": 0.00101,
+            "spectral_centroid_hz": 2181.03
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L08_two_shot_dialogue": {
+          "prompt_id": "L08_two_shot_dialogue",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L08_two_shot_dialogue.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L08_two_shot_dialogue_grid.png",
+          "wall_seconds": 905.96,
+          "peak_hbm_gib": 62.92,
+          "video_sharpness_laplacian": 34.83,
+          "video_temporal_motion": 5.414,
+          "audio_stats": {
+            "rms": 0.05106,
+            "peak": 0.63654,
+            "hf_energy_ratio_8k": 0.00026,
+            "spectral_centroid_hz": 1431.1
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L09_fluffy_dog_stairs": {
+          "prompt_id": "L09_fluffy_dog_stairs",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L09_fluffy_dog_stairs.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L09_fluffy_dog_stairs_grid.png",
+          "wall_seconds": 871.17,
+          "peak_hbm_gib": 63.07,
+          "video_sharpness_laplacian": 78.75,
+          "video_temporal_motion": 17.599,
+          "audio_stats": {
+            "rms": 0.07916,
+            "peak": 0.85535,
+            "hf_energy_ratio_8k": 6e-05,
+            "spectral_centroid_hz": 1273.8
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L10_motorcycle_highway": {
+          "prompt_id": "L10_motorcycle_highway",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L10_motorcycle_highway.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L10_motorcycle_highway_grid.png",
+          "wall_seconds": 864.11,
+          "peak_hbm_gib": 63.22,
+          "video_sharpness_laplacian": 292.44,
+          "video_temporal_motion": 9.153,
+          "audio_stats": {
+            "rms": 0.05127,
+            "peak": 0.45081,
+            "hf_energy_ratio_8k": 0.00021,
+            "spectral_centroid_hz": 1362.23
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L11_mixer_craft_macro": {
+          "prompt_id": "L11_mixer_craft_macro",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L11_mixer_craft_macro.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L11_mixer_craft_macro_grid.png",
+          "wall_seconds": 860.95,
+          "peak_hbm_gib": 63.36,
+          "video_sharpness_laplacian": 145.71,
+          "video_temporal_motion": 10.858,
+          "audio_stats": {
+            "rms": 0.02712,
+            "peak": 0.78372,
+            "hf_energy_ratio_8k": 0.03083,
+            "spectral_centroid_hz": 4542.22
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L12_music_producer_piano": {
+          "prompt_id": "L12_music_producer_piano",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L12_music_producer_piano.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L12_music_producer_piano_grid.png",
+          "wall_seconds": 865.81,
+          "peak_hbm_gib": 63.51,
+          "video_sharpness_laplacian": 285.78,
+          "video_temporal_motion": 6.111,
+          "audio_stats": {
+            "rms": 0.12991,
+            "peak": 0.9313,
+            "hf_energy_ratio_8k": 0.0046,
+            "spectral_centroid_hz": 3011.03
           },
           "vs_ref_pixel": null,
           "vs_ref_audio": null
