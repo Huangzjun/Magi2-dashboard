@@ -33,18 +33,22 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 CONTAINER="${LIGHTX2V_CONTAINER:-zijun-lightx2v}"
-VLLM_CONTAINER="${VLLM_CONTAINER:-magi2-zijun}"
-METRICS_CONTAINER="${METRICS_CONTAINER:-magi2-zijun}"
+VLLM_CONTAINER="${VLLM_CONTAINER:-zijun-magi2-omni}"
+METRICS_CONTAINER="${METRICS_CONTAINER:-zijun-magi2-omni}"
 SRC_DIR="${LIGHTX2V_SRC_DIR:-/workspace/src/LightX2V-magi2-s19}"
-VLLM_SRC_DIR="${VLLM_SRC_DIR:-/mnt/share/z00893943/magi2/vllm-omni-sm2}"
-BASE_MODEL="${BASE_MODEL:-/data1/weight/magi2/MAGI-2-Dev}"
+VLLM_SRC_DIR="${VLLM_SRC_DIR:-}"
+BASE_MODEL="${BASE_MODEL:-/mnt/share/weight/MAGI-2}"
 MERGE_CACHE_ROOT="${MERGE_CACHE_ROOT:-/mnt/share/h00944024/magi2_eval_dashboard/merged_cache}"
-PROMPTS_JSON="${PROMPTS_JSON:-${REPO_DIR}/prompts/benchmark_12.json}"
+PROMPTS_JSON="${PROMPTS_JSON:-${REPO_DIR}/prompts/benchmark_12_long.json}"
 MASTER_PORT="${MASTER_PORT:-29820}"
 NPROC="${NPROC:-8}"
 VISIBLE_DEVICES="${ASCEND_RT_VISIBLE_DEVICES:-}"
 ENGINE="${ENGINE:-auto}"
 MOE_CHUNK_ROWS="${MOE_CHUNK_ROWS:-32768}"
+DLO_RESIDENT_LAYERS="${DLO_RESIDENT_LAYERS:-5}"
+DLO_CACHE_GIB="${DLO_CACHE_GIB:-16}"
+PIN_CPU_MEMORY="${PIN_CPU_MEMORY:-1}"
+MAGI2_MHC_FUSION="${MAGI2_MHC_FUSION:-0}"
 
 RUN_ID=""
 LABEL=""
@@ -188,13 +192,26 @@ if [[ -n "${NOTES}" ]]; then EXTRA_ARGS+=" --notes '${NOTES}'"; fi
 if [[ "${SKIP_EXISTING}" == "1" ]]; then EXTRA_ARGS+=" --skip-existing"; fi
 
 if [[ "${ENGINE}" == "vllm_omni" ]]; then
+  VLLM_PIN_ARG=""
+  if [[ "${PIN_CPU_MEMORY}" == "1" ]]; then
+    VLLM_PIN_ARG="--pin-cpu-memory"
+  fi
   INFER_CMD="set -euo pipefail
-export PYTHONPATH='${VLLM_SRC_DIR}':\"\${PYTHONPATH:-}\"
+MINDIESD_OPS=/usr/local/python3.12.13/lib/python3.12/site-packages/mindiesd/ops/vendors
+if [ -d \"\${MINDIESD_OPS}/aie_ascendc\" ]; then
+  export ASCEND_CUSTOM_OPP_PATH=\"\${MINDIESD_OPS}/customize_transformer:\${MINDIESD_OPS}/aie_ascendc:\${MINDIESD_OPS}/customize:\${ASCEND_CUSTOM_OPP_PATH:-}\"
+  export LD_LIBRARY_PATH=\"\${MINDIESD_OPS}/customize_transformer/op_api/lib:\${MINDIESD_OPS}/aie_ascendc/op_api/lib:\${LD_LIBRARY_PATH:-}\"
+fi
+if [ -n '${VLLM_SRC_DIR}' ]; then
+  export PYTHONPATH='${VLLM_SRC_DIR}':\"\${PYTHONPATH:-}\"
+fi
 export PYTHONDONTWRITEBYTECODE=1
 export HF_HUB_OFFLINE=1
 export HCCL_NPU_SOCKET_PORT_RANGE=auto
 export HCCL_ALGO='allgather:mesh'
 export GLOO_SOCKET_IFNAME=lo
+export MAGI2_MHC_FUSION='${MAGI2_MHC_FUSION}'
+export MAGI2_BASE_MHC_FUSION='${MAGI2_MHC_FUSION}'
 if [ -n '${VISIBLE_DEVICES}' ]; then
   export ASCEND_RT_VISIBLE_DEVICES='${VISIBLE_DEVICES}'
 fi
@@ -213,6 +230,9 @@ torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
   --video-shift '${VIDEO_SHIFT}' \
   --audio-shift '${AUDIO_SHIFT}' \
   --moe-chunk-rows '${MOE_CHUNK_ROWS}' \
+  --dlo-resident-layers '${DLO_RESIDENT_LAYERS}' \
+  --dlo-cache-gib '${DLO_CACHE_GIB}' \
+  ${VLLM_PIN_ARG} \
   ${EXTRA_ARGS}"
 else
   INFER_CMD="set -euo pipefail

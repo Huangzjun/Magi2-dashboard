@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import inspect
 import json
 import os
 import time
@@ -26,15 +27,28 @@ import torch.distributed as dist
 from vllm.config import set_current_vllm_config
 from vllm_omni.diffusion.data import DiffusionParallelConfig, OmniDiffusionConfig
 from vllm_omni.diffusion.forward_context import set_forward_context
-from vllm_omni.diffusion.models.magi2.base_prompt import prepare_prompt
-from vllm_omni.diffusion.models.magi2.configuration_magi2_base import (
-    MAGI2_BASE_GENERATION_CONFIG,
-)
-from vllm_omni.diffusion.models.magi2.pipeline_magi2_base import _RequestMedia
-from vllm_omni.diffusion.models.magi2.sampler_magi2_base import (
-    Magi2EulerSchedule,
-    latent_lengths,
-)
+try:
+    from vllm_omni.diffusion.models.magi2.configuration import (
+        MAGI2_GENERATION_CONFIG as MAGI2_BASE_GENERATION_CONFIG,
+    )
+    from vllm_omni.diffusion.models.magi2.pipeline import _RequestMedia
+    from vllm_omni.diffusion.models.magi2.prompt import prepare_prompt
+    from vllm_omni.diffusion.models.magi2.sampler import (
+        Magi2EulerSchedule,
+        latent_lengths,
+    )
+    _PIPELINE_CLASS_NAME = "Magi2VideoPipeline"
+except ImportError:
+    from vllm_omni.diffusion.models.magi2.base_prompt import prepare_prompt
+    from vllm_omni.diffusion.models.magi2.configuration_magi2_base import (
+        MAGI2_BASE_GENERATION_CONFIG,
+    )
+    from vllm_omni.diffusion.models.magi2.pipeline_magi2_base import _RequestMedia
+    from vllm_omni.diffusion.models.magi2.sampler_magi2_base import (
+        Magi2EulerSchedule,
+        latent_lengths,
+    )
+    _PIPELINE_CLASS_NAME = "Magi2BasePipeline"
 from vllm_omni.diffusion.utils.media_utils import mux_video_audio_bytes
 from vllm_omni.diffusion.worker.diffusion_worker import DiffusionWorker
 
@@ -58,6 +72,10 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--video-shift", type=float, default=7.0)
     p.add_argument("--audio-shift", type=float, default=3.0)
     p.add_argument("--moe-chunk-rows", type=int, default=32768)
+    p.add_argument("--dlo-resident-layers", type=int, default=0)
+    p.add_argument("--dlo-cache-gib", type=int, default=0)
+    p.add_argument("--pin-cpu-memory", action="store_true")
+    p.add_argument("--disable-mc2", action="store_true", help="Disable MC2 npu_matmul_all_to_all (keep local_moe_ffn_bf16)")
     p.add_argument("--prompt-ids", default="")
     p.add_argument("--skip-existing", action="store_true")
     p.add_argument("--notes", default="")
@@ -126,6 +144,19 @@ def main() -> int:
     world_size = int(os.environ.get("WORLD_SIZE", "1"))
     is_main = rank == 0
 
+    if args.disable_mc2 or world_size <= 4:
+        try:
+            import mindiesd.layers.mhmoe.fused_ops as _mh_ops
+
+            _orig_get_npu_op = _mh_ops._get_npu_op
+            _mh_ops._get_npu_op = (
+                lambda name: None
+                if name in ("npu_matmul_all_to_all", "npu_all_to_all_matmul")
+                else _orig_get_npu_op(name)
+            )
+        except Exception:
+            pass
+
     suite = json.loads(Path(args.prompts_json).read_text(encoding="utf-8"))
     prompts = list(suite["prompts"])
     if args.prompt_ids.strip():
@@ -149,18 +180,25 @@ def main() -> int:
         vae_patch_parallel_size=world_size,
         vae_parallel_mode="tile",
     )
+    custom_args = {}
+    if args.dlo_cache_gib > 0:
+        custom_args["magi2_dlo_cache_gib"] = int(args.dlo_cache_gib)
+    if args.moe_chunk_rows > 0:
+        custom_args["magi2_moe_chunk_rows"] = int(args.moe_chunk_rows)
+
     od_config = OmniDiffusionConfig(
         model=args.model_path,
-        model_class_name="Magi2BasePipeline",
+        model_class_name=_PIPELINE_CLASS_NAME,
         num_gpus=world_size,
         parallel_config=parallel_config,
         enable_distributed_layerwise_offload=True,
         dlo_use_allgather=False,
-        dlo_resident_layers=0,
-        pin_cpu_memory=False,
+        dlo_resident_layers=int(args.dlo_resident_layers),
+        pin_cpu_memory=bool(args.pin_cpu_memory),
         enforce_eager=True,
         dtype=torch.bfloat16,
         vae_use_tiling=True,
+        custom_pipeline_args=custom_args or None,
     )
 
     t_init0 = time.perf_counter()
@@ -182,8 +220,10 @@ def main() -> int:
         dist.barrier()
     init_seconds = round(time.perf_counter() - t_init0, 2)
     if is_main:
+        mhmoe_cnt = sum(1 for m in pipeline.transformer.modules() if getattr(m, "use_mhmoe", False))
         print(
-            f"[vllm_eval] Ready in {init_seconds}s (world={world_size}, DLO=True, BF16) | "
+            f"[vllm_eval] Ready in {init_seconds}s (world={world_size}, DLO=True, resident={args.dlo_resident_layers}, "
+            f"pin={args.pin_cpu_memory}, cache_gib={args.dlo_cache_gib}, mhmoe_layers={mhmoe_cnt}, BF16) | "
             f"run_id={args.run_id} | prompts={len(prompts)} | steps={args.infer_steps} | sec={args.seconds}",
             flush=True,
         )
@@ -273,9 +313,10 @@ def main() -> int:
                 if dist.is_initialized():
                     dist.barrier()
 
-            sequence, video, audio, _ = pipeline._prepare_denoise(
-                conditions, grid=grid, audio_len=audio_len, seed=seed, steps=args.infer_steps
-            )
+            prep_kwargs = dict(grid=grid, audio_len=audio_len, seed=seed)
+            if "steps" in inspect.signature(pipeline._prepare_denoise).parameters:
+                prep_kwargs["steps"] = args.infer_steps
+            sequence, video, audio, _ = pipeline._prepare_denoise(conditions, **prep_kwargs)
             schedule = Magi2EulerSchedule.create(args.infer_steps, args.video_shift, args.audio_shift, video.device)
 
             if is_main:

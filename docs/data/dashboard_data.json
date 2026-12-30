@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:37:30.712889+00:00",
+  "generated_at": "2026-12-30T04:49:30.561462+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -364,9 +364,9 @@
       "role": "teacher",
       "mode": "bf16",
       "checkpoint_step": null,
-      "notes": "Official release MAGI-2 16-step lossless BF16 on held-out structured long prompts (10s@720p, 4 NPUs)",
-      "updated_at": "2026-12-30T03:16:17.582374+00:00",
-      "init_seconds": 56.87,
+      "notes": "Official release MAGI-2 16-step lossless BF16 on held-out structured long prompts (10s@720p, 4 NPUs mindiesd 3.4.1)",
+      "updated_at": "2026-12-30T04:49:08.298009+00:00",
+      "init_seconds": 87.03,
       "params": {
         "infer_steps": 16,
         "seconds": 10.0,
@@ -378,17 +378,17 @@
         "generate_audio": true
       },
       "summary": {
-        "completed_prompts": 1,
+        "completed_prompts": 4,
         "total_prompts": 4,
-        "mean_wall_seconds": 1825.49
+        "mean_wall_seconds": 1577.1
       },
       "aggregate": {
-        "num_evaluated": 1,
-        "mean_wall_seconds": 1825.49,
-        "mean_sharpness": 137.65,
-        "mean_motion": 2.471,
-        "mean_audio_rms": 0.093,
-        "mean_audio_hf8k": 0.0,
+        "num_evaluated": 4,
+        "mean_wall_seconds": 1577.095,
+        "mean_sharpness": 209.673,
+        "mean_motion": 11.024,
+        "mean_audio_rms": 0.058,
+        "mean_audio_hf8k": 0.002,
         "mean_pixel_psnr_vs_ref": null,
         "mean_audio_cosine_vs_ref": null
       },
@@ -406,6 +406,57 @@
             "peak": 0.78616,
             "hf_energy_ratio_8k": 0.00045,
             "spectral_centroid_hz": 1649.48
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L03_baseball_action": {
+          "prompt_id": "L03_baseball_action",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L03_baseball_action.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L03_baseball_action_grid.png",
+          "wall_seconds": 1501.31,
+          "peak_hbm_gib": 64.96,
+          "video_sharpness_laplacian": 226.06,
+          "video_temporal_motion": 7.767,
+          "audio_stats": {
+            "rms": 0.0283,
+            "peak": 0.66699,
+            "hf_energy_ratio_8k": 0.00075,
+            "spectral_centroid_hz": 1967.28
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L04_frying_kitchen": {
+          "prompt_id": "L04_frying_kitchen",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L04_frying_kitchen.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L04_frying_kitchen_grid.png",
+          "wall_seconds": 1489.27,
+          "peak_hbm_gib": 65.02,
+          "video_sharpness_laplacian": 250.49,
+          "video_temporal_motion": 15.596,
+          "audio_stats": {
+            "rms": 0.0218,
+            "peak": 0.23438,
+            "hf_energy_ratio_8k": 0.00719,
+            "spectral_centroid_hz": 3173.69
+          },
+          "vs_ref_pixel": null,
+          "vs_ref_audio": null
+        },
+        "L07_chinese_rain_city": {
+          "prompt_id": "L07_chinese_rain_city",
+          "video_url": "assets/runs/official_teacher_long_16s_bf16/L07_chinese_rain_city.mp4",
+          "grid_url": "assets/runs/official_teacher_long_16s_bf16/L07_chinese_rain_city_grid.png",
+          "wall_seconds": 1492.31,
+          "peak_hbm_gib": 65.06,
+          "video_sharpness_laplacian": 224.49,
+          "video_temporal_motion": 18.26,
+          "audio_stats": {
+            "rms": 0.08914,
+            "peak": 0.9317,
+            "hf_energy_ratio_8k": 0.00077,
+            "spectral_centroid_hz": 1715.86
           },
           "vs_ref_pixel": null,
           "vs_ref_audio": null
