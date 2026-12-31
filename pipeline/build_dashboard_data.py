@@ -200,8 +200,8 @@ def collect_training_telemetry(metrics_jsonl: Path | None) -> dict | None:
     peaks = [r["hbm_peak_gib"] for r in records if isinstance(r.get("hbm_peak_gib"), (int, float))]
 
     return {
-        "run_name": "MAGI-2 Route B1 · 8-Step Asymmetric DMD2 (W8A16 MoE + BF16 Dense LoRA)",
-        "target_steps": 2000,
+        "run_name": "MAGI-2 Official Route B1 v2 · 8-Step Asymmetric DMD2 (Native JSON Prompts)",
+        "target_steps": 1000,
         "latest_step": max((r["step"] or 0) for r in records),
         "critic_steps": len(critic_rows),
         "student_steps": len(student_rows),
@@ -333,7 +333,7 @@ def main() -> int:
     parser.add_argument(
         "--train-metrics-jsonl",
         type=Path,
-        default=default_distill / "run_b1_8npu_w8a16" / "metrics.jsonl",
+        default=default_distill / "run_b1_v2_official_8npu_w8a16" / "metrics.jsonl",
         help="Optional distillation metrics.jsonl file.",
     )
     args = parser.parse_args()
