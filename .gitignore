@@ -2,6 +2,8 @@
 /runs/
 /merged_cache/
 /text_cache_12/
+/text_cache_12_magi2/
+/runtime/
 *.log
 __pycache__/
 *.pyc

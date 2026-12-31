@@ -1,0 +1,199 @@
+{
+  "global_layer": {
+    "context": "Vehicle Travel Video, nighttime heavy rain driving sequence",
+    "description": "A 10-second two-segment sequence cuts cleanly from a static back-seat interior view of a driver steering through heavy rain to a wide exterior tracking shot following his dark gray sedan speeding down a flooded asphalt road at night. Motivated amber streetlights and cool blue moonlight, open shadow detail, deep depth of field, and smooth exterior tracking preserve wiper arcs, taillight reflections, and tire water spray.",
+    "aesthetics": {
+      "style": "natural documentary nighttime cinematography",
+      "contrast": "Moderate night contrast with open dark-area detail, glowing red taillights, and passing warm orange streetlight highlights.",
+      "saturation": "Restrained nighttime saturation balancing cool blue moonlight, wet charcoal asphalt, warm amber cabin sweeps, and crimson taillight reflections.",
+      "color_scheme": "Cool midnight blue and wet charcoal accented by warm orange streetlights and vivid red taillight reflections.",
+      "mood_atmosphere": "moody, immersive, and steady"
+    },
+    "audio_baseline": {
+      "ambience": "Muffled steady car engine rumble, continuous rain drumming on the metal roof, and a slow-tempo ambient synthesizer drone layered with a subtle sustained rhythmic bass pulse at constant even volume.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Dark gray four-door sedan with dark gray textured fabric interior seats, black steering wheel, rubber windshield wipers, and glowing red taillights.",
+        "shape_and_color": "Modern dark gray metallic sedan body with matte black interior cabin trim and bright red rear taillights.",
+        "texture": "Rain-beaded metallic paint, textured dark gray fabric upholstery, and glossy wet glass.",
+        "relative_size": "enclosing foreground cabin in <scene 1>; large vehicle filling center midground in <scene 2>",
+        "position": "Interior cabin framing <subject 1> in <scene 1>; traveling rapidly forward along the slick asphalt road in <scene 2>.",
+        "orientation": "Heading forward down the wet nighttime road."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Dim nighttime car cabin periodically washed by warm orange overhead streetlights with soft ambient fill and stable exposure.",
+      "direction": "Intermittent warm overhead-front passing streetlights sweeping across the windshield and <subject 1>'s shoulders.",
+      "shadows": "Soft dark interior shadows with readable seat fabric and leather jacket detail.",
+      "source_consistency": "Warm passing streetlights maintain steady cadence in <scene 1>, shifting to cool blue nighttime moonlight and glowing red taillights in <scene 2>."
+    },
+    "environment_baseline": {
+      "background_setting": "<scene 1>: Dim interior cabin of <object 1> viewed from the back seat looking forward through a rain-pelted windshield onto a dark wet roadway lined with warm orange streetlights. <scene 2>: Flooded slick black asphalt road under thick falling sheets of rain and cool blue nighttime moonlight with dark roadside trees passing in motion."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Adult man with short dark hair wearing a black leather jacket, seated calmly in the driver's seat gripping the black steering wheel.",
+        "position": "Seated in the front-left driver's seat of <object 1> in <scene 1>.",
+        "orientation": "Rear-three-quarter view facing forward toward the windshield.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "thirties",
+          "facial_features": "Short dark hair and focused partial side profile facing the road.",
+          "clothing": "Fitted black leather jacket with subtle sheen.",
+          "appearance_details": "Both hands firmly positioned on the black steering wheel."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "clean two-shot coverage pairing a static interior back-seat view with a smooth forward exterior tracking shot",
+      "default_depth_of_field": "Deep depth of field keeping driver, steering wheel, sweeping wipers, and wet road reflections readable.",
+      "lens_focal_length": "35mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.0",
+          "segment_description": "In a static medium over-the-shoulder shot from the back seat inside <scene 1>, <subject 1> grips the steering wheel of <object 1> and steers gently left while rubber wipers sweep heavy rain clear during event 1. Warm orange streetlight beams wash rhythmically across his leather shoulders and dark gray seat fabric through the clean cut.",
+          "active_background": "<scene 1> rain-pelted front windshield looking onto a dark road illuminated periodically by passing orange streetlights.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 1>'s shoulders, hands on the wheel, and the sweeping wiper blades on the windshield readable.",
+            "camera_position": "Relative to <subject 1>, the camera sits Rear-Right, at Medium range and Eye-level height, looking at <subject 1> from the rear-right at a 25-degree angle.",
+            "composition": "Framed over-the-shoulder from the back seat with <subject 1> in left-center foreground and the rain-streaked windshield spanning the upper center.",
+            "camera_movement": {
+              "type": "static",
+              "direction": "fixed",
+              "intensity": "steady"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Windshield wipers sweep heavy raindrops clear in steady rhythmic arcs while the steering wheel turns slightly left.",
+              "motion_detail": "Wiper blades complete three rhythmic back-and-forth sweeps across the glass while passing amber light moves smoothly across the cabin.",
+              "visible_condition": "Raindrops bead and streak rapidly across the glass between each clean wiper sweep."
+            },
+            "spatial_position": {
+              "location": "enclosing foreground interior cabin",
+              "relative_size": "fills entire frame",
+              "orientation": "moving forward along road"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "left-center foreground in driver's seat",
+              "relative_size": "back of head, shoulders, and hands fill left-center third",
+              "orientation": "facing forward toward windshield"
+            },
+            "action": {
+              "primary_action": "Gripping the steering wheel firmly and steering gently left through heavy rain",
+              "body_configuration": "Seated upright in the driver's seat, both hands holding the steering wheel rim steadily.",
+              "motion_detail": "Rotates steering wheel smoothly a few degrees left between 00:01.0 and 00:03.2, holding controlled course through 00:04.0.",
+              "interaction": "Both hands maintain continuous firm grip on the black steering wheel of <object 1>.",
+              "facial_expression": "Calm attentive road focus in partial profile."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:00.5-00:03.8",
+            "trigger": "Heavy rain pelts the windshield of <object 1> as the wiper blades cycle rhythmically.",
+            "effect_outcome": "Each rubber sweep clears a curved transparent arc across the glass accompanied by a steady rubbery squeak and swish.",
+            "physics": "Blade contact pushes sheets of rainwater outward toward the glass edges."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:00.8",
+              "sound_description": "Rhythmic rubbery squeak and swish of windshield wipers sweeping wet glass.",
+              "visual_sync": "Synchronized with the wiper blade sweeps across the windshield of <object 1>."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.0-00:10.0",
+          "segment_description": "Cutting to a wide exterior tracking shot in <scene 2>, <object 1> drives rapidly forward through thick sheets of nighttime rain under cool blue moonlight while glowing red taillights reflect vividly on the flooded asphalt. In event 2, the spinning rear tires throw a continuous pronounced spray of water into the air as the sedan speeds steadily ahead through the ending.",
+          "active_background": "<scene 2> flooded black asphalt roadway, thick falling rain streaks, and dark roadside trees streaming backward in steady tracking parallax.",
+          "lighting_delta": "Cool blue nighttime ambient moonlight illuminates falling rain sheets while vivid red taillight glow reflects across the flooded asphalt.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <object 1>, glowing red taillights, wet road reflections, and rear tire spray clearly defined.",
+            "camera_position": "Relative to <object 1>, the camera sits Rear-Left, at Wide range and Low-angle height, looking at <object 1> from the rear-left at a 35-degree angle.",
+            "composition": "Wide exterior tracking shot with <object 1> traveling briskly forward across center frame and vibrant crimson reflections stretching across the lower wet road.",
+            "camera_movement": {
+              "type": "truck",
+              "direction": "forward alongside vehicle",
+              "intensity": "moderate"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Speeds steadily forward through the flooded roadway, trailing thick rear tire spray and vivid red road reflections.",
+              "motion_detail": "Travels briskly forward with spinning wheels and measurable background parallax from 00:04.0 through 00:10.0.",
+              "visible_condition": "Dark gray metallic exterior drenched in glistening rain with bright red taillights glowing steadily."
+            },
+            "spatial_position": {
+              "location": "center midground on wet roadway",
+              "relative_size": "large within center frame",
+              "orientation": "rear-three-quarter angle driving forward toward screen-right"
+            }
+          }
+        ],
+        "alive_subjects": [],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:04.2-00:10.0",
+            "trigger": "The rapidly spinning rear tires of <object 1> roll continuously across the flooded asphalt road.",
+            "effect_outcome": "A pronounced continuous plume of water spray rises behind the rear wheels while loud wet tire splashing and hissing cut through the downpour.",
+            "physics": "Tire tread displacement ejects standing road water backward and upward into a dense mist trail."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [
+            {
+              "timestamp_range": "00:04.0-00:10.0",
+              "ambience": "Loud aggressive exterior splashing and hissing of wet tires rolling over flooded asphalt cutting sharply through heavy outdoor downpour, over the steady slow-tempo synth drone and bass pulse."
+            }
+          ],
+          "special_audio_events": []
+        }
+      }
+    ]
+  }
+}

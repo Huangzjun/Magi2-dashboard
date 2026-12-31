@@ -218,12 +218,14 @@ def collect_eval_runs(
     runs_dir: Path,
     docs_dir: Path,
     allowed_prompt_ids: set[str] | None = None,
+    excluded_run_ids: set[str] | None = None,
     max_asset_mb: float = 25.0,
 ) -> list[dict]:
     if not runs_dir.is_dir():
         return []
     out_runs = []
     active_run_ids: set[str] = set()
+    excluded_run_ids = excluded_run_ids or set()
     for sub in sorted(runs_dir.iterdir()):
         if not sub.is_dir():
             continue
@@ -234,6 +236,8 @@ def collect_eval_runs(
         metrics_path = sub / "metrics.json"
         metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.is_file() else {}
         run_id = meta.get("run_id", sub.name)
+        if run_id in excluded_run_ids or sub.name in excluded_run_ids:
+            continue
 
         raw_prompts = meta.get("prompts", {})
         if allowed_prompt_ids is not None:
@@ -305,13 +309,20 @@ def collect_eval_runs(
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    default_prompts = repo_root / "prompts" / "benchmark_12_long.json"
+    default_prompts = repo_root / "prompts" / "benchmark_12_magi2.json"
+    if not default_prompts.is_file():
+        default_prompts = repo_root / "prompts" / "benchmark_12_long.json"
     if not default_prompts.is_file():
         default_prompts = repo_root / "prompts" / "benchmark_12.json"
     parser = argparse.ArgumentParser(description="Build docs/data/dashboard_data.json for GitHub Pages.")
     parser.add_argument("--prompts-json", type=Path, default=default_prompts)
     parser.add_argument("--runs-dir", type=Path, default=repo_root / "runs")
     parser.add_argument("--docs-dir", type=Path, default=repo_root / "docs")
+    parser.add_argument(
+        "--exclude-runs",
+        default="official_teacher_long_16s_bf16",
+        help="Comma-separated run_ids to exclude from the public dashboard.",
+    )
     default_distill = repo_root.parent / "magi2_distill"
     parser.add_argument(
         "--phase0-dir",
@@ -329,7 +340,13 @@ def main() -> int:
 
     suite = json.loads(args.prompts_json.read_text(encoding="utf-8"))
     allowed_prompt_ids = {p["id"] for p in suite.get("prompts", [])}
-    eval_runs = collect_eval_runs(args.runs_dir, args.docs_dir, allowed_prompt_ids=allowed_prompt_ids)
+    excluded_run_ids = {x.strip() for x in args.exclude_runs.split(",") if x.strip()}
+    eval_runs = collect_eval_runs(
+        args.runs_dir,
+        args.docs_dir,
+        allowed_prompt_ids=allowed_prompt_ids,
+        excluded_run_ids=excluded_run_ids,
+    )
     phase0 = collect_phase0(args.phase0_dir if args.phase0_dir.is_dir() else None, args.docs_dir)
     training = collect_training_telemetry(args.train_metrics_jsonl if args.train_metrics_jsonl.is_file() else None)
 

@@ -463,9 +463,12 @@
       background: var(--bg);
       border-radius: 9px;
       color: var(--text);
-      font-size: 12.5px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.55;
       white-space: pre-wrap;
+      max-height: 360px;
+      overflow: auto;
+      word-break: break-word;
     }
     .prompt-rubric {
       margin-top: 6px;
@@ -551,7 +554,7 @@
       <div class="brand">
         <div class="brand-mark">M2</div>
         <span class="brand-title">MAGI-2 Eval</span>
-        <span class="brand-tag">Official Long Prompts · 10s@720p</span>
+        <span class="brand-tag">Official MAGI-2 JSON Prompts · 10s@720p</span>
       </div>
 
       <nav class="tabs" role="tablist">
@@ -957,7 +960,7 @@
       if (runs.length === 0) {
         notice.innerHTML = `
           <div class="notice">
-            <span><strong>12 场景 Official 长 Prompt 基准已就绪</strong> · 视频生成完成后将自动展示在此</span>
+            <span><strong>12 场景 Official MAGI-2 JSON Prompt 基准已就绪</strong> · 视频生成完成后将自动展示在此</span>
             <span class="tag">10s @ 720p · BF16</span>
           </div>
         `;
@@ -967,8 +970,8 @@
         const readyCount = Object.values(runs[0].items || {}).filter(x => x.video_url).length;
         notice.innerHTML = `
           <div class="notice">
-            <span><strong>${esc(runs[0].label)}</strong> · 已生成 <strong>${readyCount} / ${prompts.length}</strong> 条 10s@720p 新视频（其余场景与 8-step 对比模型持续补齐中）</span>
-            <span class="tag">Official MAGI-2 · Long Prompts</span>
+            <span><strong>${esc(runs[0].label)}</strong> · 已生成 <strong>${readyCount} / ${prompts.length}</strong> 条 10s@720p 新视频（基于 MAGI-2 官方 JSON Caption 格式）</span>
+            <span class="tag">Official MAGI-2 · Native JSON Prompts</span>
           </div>
         `;
         selA.innerHTML = `<option value="${esc(runs[0].run_id)}">${esc(runs[0].label)}</option>`;
@@ -1065,6 +1068,14 @@
             `;
           }
 
+          let promptDisplay = p.prompt || "";
+          try {
+            const parsed = JSON.parse(promptDisplay);
+            const desc = parsed?.global_layer?.description;
+            const pretty = JSON.stringify(parsed, null, 2);
+            promptDisplay = desc ? `摘要：${desc}\n\n${pretty}` : pretty;
+          } catch (_) {}
+
           return `
             <article class="scenario-card ${hasVid ? "has-video" : ""}">
               <div class="scenario-head">
@@ -1085,7 +1096,7 @@
                   <span>Prompt 与评测要点</span>
                   <span style="font-size:11px;color:var(--text-3)">${esc(p.language)} · seed ${p.seed} ▾</span>
                 </summary>
-                <div class="prompt-body">${esc(p.prompt)}</div>
+                <div class="prompt-body">${esc(promptDisplay)}</div>
                 <div class="prompt-rubric">重点检查：${esc(p.rubric)}</div>
               </details>
             </article>

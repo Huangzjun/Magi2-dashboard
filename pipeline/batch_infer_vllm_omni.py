@@ -58,7 +58,7 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--model-path", required=True)
     p.add_argument("--prompts-json", required=True)
     p.add_argument("--output-dir", required=True)
-    p.add_argument("--text-cache-dir", default="/mnt/share/h00944024/magi2_eval_dashboard/text_cache_12")
+    p.add_argument("--text-cache-dir", default="/mnt/share/h00944024/magi2_eval_dashboard/text_cache_12_magi2")
     p.add_argument("--run-id", required=True)
     p.add_argument("--label", default="")
     p.add_argument("--role", default="candidate", choices=["teacher", "student", "baseline", "candidate"])
@@ -251,6 +251,7 @@ def main() -> int:
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "world_size": world_size,
             "init_seconds": init_seconds,
+            "prompts_json": Path(args.prompts_json).name,
             "params": {
                 "infer_steps": args.infer_steps,
                 "seconds": args.seconds,
@@ -296,18 +297,29 @@ def main() -> int:
             t0 = time.perf_counter()
 
             cache_pt = text_cache_dir / f"{pid}.pt"
+            conditions = None
             if cache_pt.is_file():
                 cached = torch.load(cache_pt, map_location="cpu", weights_only=False)
-                conditions = {
-                    "text": cached["text"],
-                    "audio_parents": [],
-                    "first_frame": None,
-                    "ref_audios": [],
-                    "ref_images": [],
-                    "ref_videos": [],
-                }
-            else:
-                conditions = pipeline._shared_conditions(prepare_prompt(item["prompt"]), _RequestMedia(), args.width, args.height)
+                if cached.get("prompt") == item["prompt"] and isinstance(cached.get("text"), torch.Tensor):
+                    conditions = {
+                        "text": cached["text"],
+                        "audio_parents": [],
+                        "first_frame": None,
+                        "ref_audios": [],
+                        "ref_images": [],
+                        "ref_videos": [],
+                    }
+                    if is_main:
+                        print(f"[vllm_eval] ({idx}/{len(prompts)}) Loaded verified text cache for {pid} ({cache_pt.name})", flush=True)
+            if conditions is None:
+                rendered_prompt = prepare_prompt(item["prompt"])
+                if is_main:
+                    print(
+                        f"[vllm_eval] ({idx}/{len(prompts)}) Encoding {pid} via Qwen3.5-27B "
+                        f"(raw={len(item['prompt'])} chars -> rendered={len(rendered_prompt)} chars)",
+                        flush=True,
+                    )
+                conditions = pipeline._shared_conditions(rendered_prompt, _RequestMedia(), args.width, args.height)
                 if is_main and isinstance(conditions.get("text"), torch.Tensor):
                     torch.save({"prompt": item["prompt"], "text": conditions["text"].detach().cpu()}, cache_pt)
                 if dist.is_initialized():

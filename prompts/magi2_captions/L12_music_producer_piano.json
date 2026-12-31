@@ -1,0 +1,170 @@
+{
+  "global_layer": {
+    "context": "Music Production Video, home studio beatmaking tutorial",
+    "description": "A 10-second single continuous slow push-in captures a young male music producer seated in a dimly lit neon-accented home recording studio, playing rhythmic chords on a black MIDI keyboard with his right hand while gesturing toward his glowing DAW laptop and speaking enthusiastically to the camera. Motivated purple and cyan studio LEDs plus cool monitor fill, moderate depth of field, and clear hand framing keep his expression and keyboard playing sharp.",
+    "aesthetics": {
+      "style": "natural documentary creator studio cinematography",
+      "contrast": "Moderate dim-studio contrast with open shadow detail on black clothing and protected bright highlights from the laptop screen.",
+      "saturation": "Controlled modern studio saturation with rich purple and cyan wall accents and natural skin tones.",
+      "color_scheme": "Dim charcoal acoustic panels washed in deep purple and neon cyan LEDs paired with cool blue-white monitor glow and warm oak desk tones.",
+      "mood_atmosphere": "energetic, creative, and expressive"
+    },
+    "audio_baseline": {
+      "ambience": "Faint steady hum of computer cooling fans in a quiet treated studio room, layered with resonant electronic piano chords and an energetic continuous male tutorial explanation.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Sleek black MIDI keyboard controller with crisp white and black plastic piano keys resting on the solid oak desk.",
+        "shape_and_color": "Compact matte black MIDI controller with white and black keybed and subtle indicator LEDs.",
+        "texture": "Matte black chassis and smooth glossy plastic keys.",
+        "relative_size": "medium across lower foreground",
+        "position": "Resting horizontally on the solid oak desk directly in front of <subject 1>.",
+        "orientation": "Aligned parallel to the desk edge facing <subject 1>."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Glowing silver open laptop displaying a vibrant colorful multi-track digital audio workstation interface.",
+        "shape_and_color": "Brushed silver aluminum laptop with luminous multi-colored timeline screen.",
+        "texture": "Anodized metallic chassis and glowing bright glass display.",
+        "relative_size": "medium in lower-left foreground behind <object 1>",
+        "position": "Positioned on the oak desk right behind <object 1> slightly toward screen-left.",
+        "orientation": "Angled toward <subject 1> and partially visible to camera."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Cool bluish key glow from <object 2>'s monitor combined with deep purple and neon cyan studio accent LEDs and stable exposure.",
+      "direction": "Front-low cool monitor key light reflecting across <subject 1>'s face, backed by purple and cyan wall wash.",
+      "shadows": "Soft open studio shadows retaining clear facial beard and hoodie texture.",
+      "source_consistency": "Laptop screen light and purple-cyan background LEDs remain steady throughout the take."
+    },
+    "environment_baseline": {
+      "background_setting": "Modern dimly lit home recording studio with solid oak desk in the foreground and textured gray acoustic foam panels washed in deep purple and neon cyan LED lighting along the back wall."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Young adult male music producer in his mid-twenties with short curly brown hair and a neatly trimmed beard, wearing a thick black cotton hoodie with a thin silver neck chain, presenting with animated enthusiasm.",
+        "position": "Seated squarely behind the oak desk in the center of the frame.",
+        "orientation": "Facing forward toward the desk and turning toward the camera.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "mid-twenties",
+          "facial_features": "Short curly brown hair, neatly trimmed beard, expressive raised eyebrows, animated speaking mouth.",
+          "clothing": "Thick black cotton hoodie with a thin silver chain resting over the chest.",
+          "appearance_details": "Cool bluish monitor light gleaming softly across his cheekbones."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "slow stabilized push-in inside a home studio",
+      "default_depth_of_field": "Moderate depth of field keeping <subject 1>, his hands on <object 1>, and <object 2> crisp while acoustic foam panels softly blur.",
+      "lens_focal_length": "50mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:10.0",
+          "segment_description": "In a slow-pushing medium close-up with moderate depth of field, <subject 1> plays a rhythmic chord pattern on <object 1> with his right hand during event 1 while turning toward the camera, gesturing enthusiastically toward <object 2> with his open left hand, and explaining the beat continuously. Clear electronic piano chords and plastic key clatter synchronize with his strokes through a settled final chord hold.",
+          "active_background": "Textured gray acoustic foam panels glowing steadily under deep purple and neon cyan LED wash.",
+          "camera_delta": {
+            "focus": "Moderate depth of field keeps <subject 1>'s animated face, right hand on <object 1>, and gesturing left hand sharply readable.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front, at Close-up range and Eye-level height, looking at <subject 1> from the front at a 0-degree angle.",
+            "composition": "Centered medium close-up framing <subject 1> squarely above <object 1> with <object 2> glowing in lower-left foreground.",
+            "camera_movement": {
+              "type": "dolly",
+              "direction": "forward",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "White plastic keys depress cleanly in rhythmic chord bursts under <subject 1>'s right hand.",
+              "motion_detail": "Keys travel crisply down and rebound on each rhythmic beat from 00:00.5 to 00:08.8, holding a final chord through 00:10.0."
+            },
+            "spatial_position": {
+              "location": "lower center foreground on oak desk",
+              "relative_size": "medium across lower frame",
+              "orientation": "horizontal facing <subject 1>"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Displays a luminous multi-track DAW timeline glowing steadily onto <subject 1>'s face.",
+              "motion_detail": "Remains firmly seated on the oak desk with steady glowing interface colors."
+            },
+            "spatial_position": {
+              "location": "lower-left foreground behind <object 1>",
+              "relative_size": "medium within lower left",
+              "orientation": "angled toward <subject 1>"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center foreground behind oak desk",
+              "relative_size": "head, torso, and hands fill central frame",
+              "orientation": "facing camera directly"
+            },
+            "action": {
+              "primary_action": "Pressing rhythmic chords on <object 1> with his right hand while gesturing toward <object 2> and speaking enthusiastically to the camera",
+              "body_configuration": "Seated upright behind the oak desk, right forearm positioned over <object 1>, left hand raised beside <object 2>.",
+              "motion_detail": "Right hand strikes three clear rhythmic chord phrases between 00:00.5 and 00:08.8 and holds a settled final chord through 00:10.0; left hand opens toward <object 2> with animated explanatory gestures while lips move rapidly throughout.",
+              "interaction": "Right fingers press firmly onto the white keys of <object 1> while left hand gestures clearly toward <object 2>.",
+              "facial_expression": "Animated enthusiastic expression with raised eyebrows, engaging eye contact, and rapid lively speech motion."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:00.5-00:09.2",
+            "trigger": "<subject 1> firmly presses rhythmic chord patterns on the white plastic keys of <object 1>.",
+            "effect_outcome": "Loud resonant electronic piano chords and crisp plastic key clatter sound in sync with his finger strokes while he explains the beat enthusiastically.",
+            "physics": "Key depression triggers mechanical plastic click and immediate synthesized chord onset."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:00.6",
+              "sound_description": "Resonant electronic piano chord attack paired with crisp plastic clatter of MIDI keys.",
+              "visual_sync": "Matches <subject 1>'s right hand pressing the first chord on <object 1>."
+            },
+            {
+              "timestamp": "00:04.5",
+              "sound_description": "Second bright electronic piano chord phrase with tactile plastic key clicks.",
+              "visual_sync": "Matches <subject 1>'s rhythmic chord progression on <object 1>."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

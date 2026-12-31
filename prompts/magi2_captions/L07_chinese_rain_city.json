@@ -1,0 +1,204 @@
+{
+  "global_layer": {
+    "context": "Urban Night Cinema, rainy neon street backward tracking",
+    "description": "A 10-second single continuous backward tracking shot follows an adult Asian man walking steadily toward the camera along a crowded neon-lit city street in steady rain while a deep Chinese off-screen voice-over narrates. Motivated pink, cyan, and yellow storefront neon signs including 夜市 and RAMEN, open night shadow detail, moderate depth of field, and smooth backward tracking preserve his closed-lip stoic expression and sweeping headlight reflections.",
+    "aesthetics": {
+      "style": "naturalistic urban night cinematography",
+      "contrast": "Moderate nocturnal contrast with readable dark wool texture, bright protected neon signage, and shimmering wet pavement reflections.",
+      "saturation": "Controlled rich neon accents in pink, cyan, and yellow balanced against neutral skin tones and dark charcoal clothing.",
+      "color_scheme": "Wet charcoal and midnight blue street tones illuminated by vibrant pink, cyan, and yellow storefront neon signs.",
+      "mood_atmosphere": "reflective, moody, and atmospheric"
+    },
+    "audio_baseline": {
+      "ambience": "Constant loud patter of rain striking wet pavement and umbrellas, low continuous murmur of a bustling city crowd, and a slow atmospheric synthesizer drone with a steady rhythmic low-frequency bass pulse at even volume.",
+      "dialogue": {
+        "language": "Chinese",
+        "speaker_tags": [
+          "Narrator"
+        ]
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Tall glowing vertical neon storefront sign mounted along the left avenue facade displaying vibrant pink and yellow illuminated Chinese characters reading 夜市.",
+        "shape_and_color": "Vertical rectangular neon sign box glowing bright pink and warm yellow against the wet dark building facade.",
+        "texture": "Luminous neon glass tubing and rain-streaked metal housing.",
+        "relative_size": "medium vertical landmark in left midground",
+        "position": "Mounted along the left storefront facade in the midground behind <subject 1>.",
+        "orientation": "Front-facing clearly toward the street and camera."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Glowing vertical neon shop sign mounted on the right avenue facade displaying crisp cyan illuminated letters reading RAMEN.",
+        "shape_and_color": "Vertical neon storefront sign glowing bright cyan-blue along the right side of the street.",
+        "texture": "Luminous neon tube lettering with wet glossy metal backing.",
+        "relative_size": "medium vertical landmark in right midground",
+        "position": "Mounted along the right storefront facade in the midground behind <subject 1>.",
+        "orientation": "Front-facing clearly toward the street and camera."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Motivated colorful neon storefront lights providing strong directional rim backlight with soft ambient street fill and stable exposure.",
+      "direction": "Multi-directional storefront neon backlight and side glow catching rain streaks and wet hair.",
+      "shadows": "Open nocturnal shadows retaining clear facial contours and dark charcoal wool coat detail.",
+      "source_consistency": "Steady overhead neon signs hold constant luminance while a passing vehicle casts one brief white headlight sweep across <subject 1>'s face near the end."
+    },
+    "environment_baseline": {
+      "background_setting": "Deeply layered bustling rainy urban avenue at night packed with glowing pink, cyan, and yellow vertical neon signs including <object 1> and <object 2>, rain-slicked pavement mirroring neon colors, and blurred pedestrians carrying transparent and black umbrellas."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Adult Asian man in his early thirties with short damp black hair wearing a dark charcoal wool trench coat over a black turtleneck, walking with quiet stoic intensity.",
+        "position": "Centered on the wet urban pavement walking directly toward the camera.",
+        "orientation": "Facing straight ahead toward the camera.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "East Asian",
+          "age_group": "early thirties",
+          "facial_features": "Damp skin, focused dark eyes fixed forward, completely closed composed lips.",
+          "clothing": "Heavy dark charcoal wool trench coat over a fitted black turtleneck.",
+          "appearance_details": "Short damp black hair catching cyan and pink neon edge highlights."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "smooth stabilized backward tracking shot matching walking pace",
+      "default_depth_of_field": "Moderate depth of field keeping <subject 1> sharp and <object 1> and <object 2> clearly legible while distant pedestrians soften.",
+      "lens_focal_length": "50mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:10.0",
+          "segment_description": "In a backward tracking medium shot with moderate depth of field, <subject 1> walks steadily forward with lips completely closed along the neon-lit avenue past <object 1> displaying 夜市 and <object 2> displaying RAMEN (both readable from 00:00.0 to 00:10.0) while Narrator delivers a Chinese voice-over. In event 1, <subject 1> briefly lowers his head and grips his heavy coat lapel with his right hand as passing white vehicle headlights sweep cleanly across his face.",
+          "active_background": "Crowded rain-slicked neon city avenue with glowing reflections, falling rain backlit by storefronts, and blurred umbrella-carrying pedestrians receding smoothly.",
+          "lighting_delta": "A passing vehicle's bright white headlights sweep smoothly across <subject 1>'s face from 00:07.2 to 00:09.0 before returning to steady neon ambient lighting.",
+          "camera_delta": {
+            "focus": "Moderate depth of field keeps <subject 1>'s face, right hand on his lapel, and midground signs <object 1> and <object 2> cleanly readable.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front, at Medium range and Eye-level height, looking at <subject 1> from the front at a 0-degree angle.",
+            "composition": "Centered backward tracking with <subject 1> framed mid-chest up in center foreground and vertical neon signs <object 1> and <object 2> flanking left and right.",
+            "camera_movement": {
+              "type": "dolly",
+              "direction": "backward",
+              "intensity": "moderate"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Glows steadily in pink and yellow neon while receding smoothly in tracking parallax.",
+              "motion_detail": "Drifts gradually backward on screen-left at constant walking pace, remaining readable throughout."
+            },
+            "spatial_position": {
+              "location": "midground screen-left above storefronts",
+              "relative_size": "medium vertical sign",
+              "orientation": "front-facing toward camera"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Glows steadily in bright cyan neon while receding smoothly in tracking parallax.",
+              "motion_detail": "Drifts gradually backward on screen-right at constant walking pace, remaining readable throughout."
+            },
+            "spatial_position": {
+              "location": "midground screen-right above storefronts",
+              "relative_size": "medium vertical sign",
+              "orientation": "front-facing toward camera"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center foreground",
+              "relative_size": "upper body fills central frame",
+              "orientation": "facing straight toward camera"
+            },
+            "action": {
+              "primary_action": "Walking steadily forward through steady rain with closed lips and gripping his wool coat lapel with his right hand",
+              "body_configuration": "Upright purposeful walking stride, shoulders squared against the chill, lips continuously closed.",
+              "motion_detail": "Maintains even rhythmic forward steps throughout; lowers chin briefly at 00:04.5, raises right hand to firmly grip and pull his coat lapel close to his neck by 00:05.6, then lifts gaze intensely ahead through 00:10.0.",
+              "interaction": "Right hand establishes a firm continuous grip on his charcoal wool trench coat lapel.",
+              "facial_expression": "Stoic reflective expression with intense forward gaze and completely closed motionless lips."
+            }
+          }
+        ],
+        "text_render": [
+          {
+            "text": "夜市",
+            "timestamp": "00:00.0-00:10.0",
+            "location": "vertical glowing sign <object 1> on left midground storefront",
+            "size": "clearly readable medium vertical neon lettering",
+            "color": "vibrant pink and warm yellow glowing neon",
+            "font": "bold traditional neon signboard Chinese characters",
+            "appearance_details": "Illuminated front-facing neon sign mounted on <object 1> visible through steady rain."
+          },
+          {
+            "text": "RAMEN",
+            "timestamp": "00:00.0-00:10.0",
+            "location": "vertical glowing sign <object 2> on right midground storefront",
+            "size": "clearly readable medium vertical neon lettering",
+            "color": "bright glowing cyan neon",
+            "font": "clean bold uppercase sans-serif neon tubing",
+            "appearance_details": "Illuminated front-facing neon sign mounted on <object 2> visible through steady rain."
+          }
+        ],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:04.5-00:09.2",
+            "trigger": "<subject 1> pulls his coat collar tight against the cold rain while a vehicle passes nearby on the slick road.",
+            "effect_outcome": "Heavy wool fabric rustles audibly, crisp white headlight beams sweep brightly across his face, and wet tire hiss fades into the rain.",
+            "physics": "Directional moving vehicle headlamps cast a brief travelling specular highlight across wet skin and wool."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [
+            {
+              "timestamp": "00:01.2-00:05.8",
+              "speaker": "Narrator",
+              "text": "城市的雨，仿佛永远不会停歇。",
+              "delivery": "deep, reflective, unhurried male off-screen voice-over"
+            }
+          ],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:01.0",
+              "sound_description": "Distinct rhythmic wet splashing footsteps on rain-slicked pavement.",
+              "visual_sync": "Matches <subject 1>'s steady forward walking stride."
+            },
+            {
+              "timestamp": "00:05.0",
+              "sound_description": "Pronounced heavy wool coat fabric rustle.",
+              "visual_sync": "Matches <subject 1>'s right hand gripping and adjusting his trench coat lapel."
+            },
+            {
+              "timestamp": "00:07.6",
+              "sound_description": "Sharp distant hiss of vehicle tires rolling swiftly across wet asphalt.",
+              "visual_sync": "Matches bright white headlights sweeping across <subject 1>'s face."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

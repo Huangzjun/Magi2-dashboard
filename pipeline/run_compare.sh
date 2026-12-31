@@ -39,7 +39,8 @@ SRC_DIR="${LIGHTX2V_SRC_DIR:-/workspace/src/LightX2V-magi2-s19}"
 VLLM_SRC_DIR="${VLLM_SRC_DIR:-}"
 BASE_MODEL="${BASE_MODEL:-/mnt/share/weight/MAGI-2}"
 MERGE_CACHE_ROOT="${MERGE_CACHE_ROOT:-/mnt/share/h00944024/magi2_eval_dashboard/merged_cache}"
-PROMPTS_JSON="${PROMPTS_JSON:-${REPO_DIR}/prompts/benchmark_12_long.json}"
+PROMPTS_JSON="${PROMPTS_JSON:-${REPO_DIR}/prompts/benchmark_12_magi2.json}"
+TEXT_CACHE_DIR="${TEXT_CACHE_DIR:-${REPO_DIR}/text_cache_12_magi2}"
 MASTER_PORT="${MASTER_PORT:-29820}"
 NPROC="${NPROC:-8}"
 VISIBLE_DEVICES="${ASCEND_RT_VISIBLE_DEVICES:-}"
@@ -212,6 +213,8 @@ if [ -n '${VLLM_SRC_DIR}' ]; then
 fi
 export PYTHONDONTWRITEBYTECODE=1
 export HF_HUB_OFFLINE=1
+export VLLM_TARGET_DEVICE=npu
+export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
 export HCCL_NPU_SOCKET_PORT_RANGE=auto
 export HCCL_ALGO='allgather:mesh'
 export GLOO_SOCKET_IFNAME=lo
@@ -221,10 +224,15 @@ if [ -n '${VISIBLE_DEVICES}' ]; then
   export ASCEND_RT_VISIBLE_DEVICES='${VISIBLE_DEVICES}'
 fi
 cd '${OUT_DIR}'
-torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
+NUMA_PREFIX=''
+if command -v numactl >/dev/null 2>&1; then
+  NUMA_PREFIX='numactl --interleave=all'
+fi
+\${NUMA_PREFIX} torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
   '${REPO_DIR}/pipeline/batch_infer_vllm_omni.py' \
   --model-path '${MODEL_PATH}' \
   --prompts-json '${PROMPTS_JSON}' \
+  --text-cache-dir '${TEXT_CACHE_DIR}' \
   --output-dir '${OUT_DIR}' \
   --run-id '${RUN_ID}' \
   --label '${LABEL}' \
@@ -259,7 +267,11 @@ export HCCL_CONNECT_TIMEOUT=1800
 export HCCL_EXEC_TIMEOUT=14400
 export HCCL_NPU_SOCKET_PORT_RANGE=\${HCCL_NPU_SOCKET_PORT_RANGE:-auto}
 cd '${OUT_DIR}'
-torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
+NUMA_PREFIX=''
+if command -v numactl >/dev/null 2>&1; then
+  NUMA_PREFIX='numactl --interleave=all'
+fi
+\${NUMA_PREFIX} torchrun --nproc_per_node='${NPROC}' --master_port='${MASTER_PORT}' \
   '${REPO_DIR}/pipeline/batch_infer_lightx2v.py' \
   --model-path '${MODEL_PATH}' \
   --config-json '${CONFIG_JSON}' \
@@ -303,7 +315,7 @@ fi
 
 if [[ "${SKIP_DASHBOARD}" != "1" ]]; then
   echo "[run_compare] Rebuilding GitHub Pages dashboard data..."
-  python3 "${REPO_DIR}/pipeline/build_dashboard_data.py"
+  python3 "${REPO_DIR}/pipeline/build_dashboard_data.py" --prompts-json "${PROMPTS_JSON}"
 fi
 
 echo "[run_compare] Complete! Run 'bash pipeline/publish_pages.sh' to push updates to GitHub Pages."

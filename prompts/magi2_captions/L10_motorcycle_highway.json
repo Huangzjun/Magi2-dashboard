@@ -1,0 +1,261 @@
+{
+  "global_layer": {
+    "context": "Vehicle Action Video, coastal highway motorcycle speed sequence",
+    "description": "A 10-second two-segment coastal highway sequence opens with a left-side medium tracking shot of a rider speeding on a vintage silver cafe racer motorcycle past an oncoming dark blue sedan, then cuts cleanly to a low-angle front-wheel tracking shot as the rider twists the throttle and a white sports car streaks past on the left. Golden-hour coastal sunlight, deep depth of field, and rapid road parallax keep vehicle geometry and chrome gleams sharp.",
+    "aesthetics": {
+      "style": "naturalistic automotive action cinematography",
+      "contrast": "Moderate warm golden-hour contrast with long crisp road shadows, gleaming chrome accents, and open detail in leather gear.",
+      "saturation": "Restrained vibrant coastal saturation pairing deep ocean blue, warm golden sunlight, silver chrome, and distressed brown leather.",
+      "color_scheme": "Golden-hour amber and gradient orange-blue sky balanced with cool gray asphalt, silver metal, and deep ocean blue.",
+      "mood_atmosphere": "exhilarating, sleek, and high-speed"
+    },
+    "audio_baseline": {
+      "ambience": "Loud continuous rhythmic thrumming of a heavy motorcycle engine, fierce rushing wind, coarse asphalt tire hum, and a pulsing bass-heavy electronic synth track with driving percussion at moderate tempo.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Vintage silver cafe racer motorcycle with gleaming chrome tank, chrome side-mirror, spoked wheels, and thick textured rubber tires.",
+        "shape_and_color": "Sleek low-slung metallic silver motorcycle with black saddle, chrome accents, and dark textured tires.",
+        "texture": "Polished brushed aluminum, reflective chrome mirror, and coarse matte black rubber tires.",
+        "relative_size": "large dominant vehicle in center frame",
+        "position": "Traveling rapidly along the smooth gray coastal highway in center midground.",
+        "orientation": "Profile heading rapidly toward screen-right in segment 1, front-left three-quarter view heading forward in segment 2."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Dark blue four-door sedan traveling briskly in the opposite highway lane.",
+        "shape_and_color": "Low dark navy-blue sedan silhouette with tinted windows.",
+        "texture": "Glossy painted automotive metal.",
+        "relative_size": "medium distant vehicle in background lane",
+        "position": "Off-screen right in opposite background lane before zipping rapidly past toward screen-left.",
+        "orientation": "Facing screen-left in opposite lane."
+      },
+      {
+        "object_id": "<object 3>",
+        "description": "Sleek white aerodynamic sports car overtaking rapidly in the adjacent left highway lane.",
+        "shape_and_color": "Low sculpted glossy white coupe catching warm golden-hour surface reflections.",
+        "texture": "Polished reflective white automotive lacquer.",
+        "relative_size": "medium-to-large passing vehicle on screen-left in segment 2",
+        "position": "Off-screen rear-left in segment 1, streaking past in the left lane during segment 2.",
+        "orientation": "Traveling forward in the same direction along the left lane."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Warm directional golden-hour coastal sunlight with crisp intermittent lens flares and stable exposure.",
+      "direction": "Low warm sunlight streaming from screen-right across the asphalt, leather jacket, and chrome surfaces.",
+      "shadows": "Long fast-moving shadows cast leftward across the gray highway asphalt.",
+      "source_consistency": "Low golden-hour sun and clear orange-to-blue evening sky hold steady across both shots."
+    },
+    "environment_baseline": {
+      "background_setting": "Sunlit coastal asphalt highway with painted white dashed lane lines, a low stone roadside barrier, expansive deep blue ocean beyond, and a clear gradient orange-and-blue evening sky."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Adult motorcycle rider of average build wearing a matte black full-face helmet with dark tinted visor, distressed brown leather jacket, black leather gloves, and dark indigo jeans.",
+        "position": "Seated in a forward-leaning riding tuck astride <object 1>.",
+        "orientation": "Facing forward toward screen-right along the coastal highway.",
+        "visual_attributes": {
+          "gender": "unisex adult",
+          "ethnicity": "",
+          "age_group": "adult",
+          "facial_features": "Covered completely by matte black full-face helmet and dark reflective tinted visor.",
+          "clothing": "Distressed brown leather riding jacket, dark indigo denim jeans, black leather gloves.",
+          "appearance_details": "Hands firmly gripping handlebars with aerodynamic forward posture."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "high-speed parallel highway tracking transitioning from left-side profile to low front-wheel angle",
+      "default_depth_of_field": "Deep depth of field preserving crisp motorcycle geometry, tire texture, and passing vehicle trajectories.",
+      "lens_focal_length": "35mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.5",
+          "segment_description": "In a left-side medium tracking shot with deep focus, <subject 1> leans forward speeding along the coastal highway on <object 1> under warm golden-hour sunlight while <object 2> zooms past in the opposite background lane during event 1. Rapid road and ocean parallax stream past cleanly as <subject 1> shifts weight subtly and holds a steady grip through the cut.",
+          "active_background": "Smooth gray asphalt foreground, low stone coastal barrier, and deep blue ocean streaming rapidly leftward in high-speed parallax.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 1>, <object 1>, and the fast-moving road surface crisp.",
+            "camera_position": "Relative to <subject 1>, the camera sits Left-Profile, at Medium range and Eye-level height, looking at <subject 1> from the left side at a 90-degree angle.",
+            "composition": "Dynamic side tracking centering <subject 1> and <object 1> traveling briskly toward screen-right.",
+            "camera_movement": {
+              "type": "truck",
+              "direction": "right matching motorcycle speed",
+              "intensity": "strong"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Cruises at sustained high speed along the coastal lane with rapidly spinning wheels.",
+              "motion_detail": "Maintains steady forward track with gleaming silver chrome and intermittent sunlight glints from 00:00.0 to 00:04.5."
+            },
+            "spatial_position": {
+              "location": "center midground",
+              "relative_size": "large dominant vehicle",
+              "orientation": "left profile heading screen-right"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:01.8-00:03.2",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Streaks past rapidly in the opposite background lane as a crisp horizontal speed blur.",
+              "motion_detail": "Enters from right background at 00:01.8, flashes behind <object 1>, and exits screen-left by 00:03.2."
+            },
+            "spatial_position": {
+              "location": "opposite background highway lane moving right to left",
+              "relative_size": "medium distant vehicle",
+              "orientation": "heading screen-left"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground astride <object 1>",
+              "relative_size": "full seated rider fills center frame",
+              "orientation": "left profile facing screen-right"
+            },
+            "action": {
+              "primary_action": "Riding <object 1> at high speed with subtle aerodynamic weight shift and firm handlebar grip",
+              "body_configuration": "Forward-leaning cafe-racer tuck, elbows bent, black leather-gloved hands gripping handlebars.",
+              "motion_detail": "Shifts torso subtly forward at 00:01.2 while maintaining steady balanced posture through 00:04.5.",
+              "interaction": "Both gloved hands hold continuous firm control of <object 1>'s handlebars.",
+              "facial_expression": "Concealed behind matte black helmet and tinted visor."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:01.8-00:03.4",
+            "trigger": "<object 2> zooms past <object 1> in the opposite highway lane at high closing speed.",
+            "effect_outcome": "A sharp Doppler passing swoosh slices cleanly across the roaring engine noise while <object 1> tracks steadily forward.",
+            "physics": "High relative velocity produces strong acoustic Doppler pitch drop and rapid motion blur."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:02.4",
+              "sound_description": "Fast sharp Doppler swoosh of a passing car cutting through motorcycle engine roar.",
+              "visual_sync": "Matches <object 2> streaking past behind <object 1>."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.5-00:10.0",
+          "segment_description": "Cutting to a low-angle front-left tracking shot near the spinning front wheel of <object 1>, painted white dashed lines blur rapidly beneath the thick rubber tire while <subject 1> twists the throttle in event 2, flashing sunlight across the chrome side-mirror. Simultaneously, <object 3> streaks past in the adjacent left lane, reflecting warm golden evening light before exiting cleanly off screen-left.",
+          "active_background": "Blurred gray highway asphalt with painted white dashed lines below and a clear gradient orange-and-blue evening sky above.",
+          "camera_delta": {
+            "focus": "Deep focus keeps the spinning front tire of <object 1>, chrome mirror gleam, <subject 1>'s helmet, and passing <object 3> sharply readable.",
+            "camera_position": "Relative to <object 1>, the camera sits Front-Left, at Close-up range and Low-angle height, looking at <object 1> from the front-left at a 35-degree upward angle.",
+            "composition": "Dynamic low-angle tracking anchoring the spinning front wheel in lower center-right, <subject 1>'s helmet in upper right, and the left lane open for <object 3>.",
+            "camera_movement": {
+              "type": "truck",
+              "direction": "forward maintaining fixed offset ahead-left of front wheel",
+              "intensity": "strong"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:04.5-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Front tire spins rapidly over blurred dashed lane lines while the chrome mirror flashes a bright sun glint upon throttle adjustment.",
+              "motion_detail": "Tracks briskly forward at steady low-angle distance from 00:04.5 to 00:10.0."
+            },
+            "spatial_position": {
+              "location": "lower center-right foreground",
+              "relative_size": "dominant front wheel and fork in foreground",
+              "orientation": "front-left three-quarter view heading forward"
+            }
+          },
+          {
+            "object_id": "<object 3>",
+            "timestamp": "00:06.2-00:08.6",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Streaks past rapidly in the adjacent left lane catching warm golden reflections before exiting cleanly.",
+              "motion_detail": "Enters adjacent left lane at 00:06.2, overtakes swiftly beside <object 1>, and clears screen-left edge by 00:08.6."
+            },
+            "spatial_position": {
+              "location": "adjacent left lane sweeping past to screen-left",
+              "relative_size": "medium-to-large during overtake",
+              "orientation": "heading forward alongside then ahead"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:04.5-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "upper right midground against evening sky",
+              "relative_size": "upper torso and helmet fill upper-right third",
+              "orientation": "angled forward toward front-left camera"
+            },
+            "action": {
+              "primary_action": "Twisting the right throttle slightly to maintain brisk highway pace while keeping steady control",
+              "body_configuration": "Forward-leaning riding stance silhouetted cleanly against the orange-and-blue sky.",
+              "motion_detail": "Right gloved hand rolls throttle smoothly at 00:05.6 catching a bright sunlight glint on the chrome mirror, then holds firm through 00:10.0.",
+              "interaction": "Right gloved hand adjusts throttle grip on <object 1>.",
+              "facial_expression": "Concealed behind matte black helmet and tinted visor."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:05.6-00:08.8",
+            "trigger": "<subject 1> twists the throttle as <object 3> streaks past in the adjacent left lane.",
+            "effect_outcome": "Sunlight flashes across the chrome mirror while a second deep Doppler whoosh passes cleanly and <object 1> speeds steadily forward.",
+            "physics": "High-speed aerodynamic wake and relative motion generate a deep passing whoosh."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:07.2",
+              "sound_description": "Second slightly deeper aerodynamic Doppler whoosh as the white sports car streaks past.",
+              "visual_sync": "Matches <object 3> overtaking cleanly in the left lane."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

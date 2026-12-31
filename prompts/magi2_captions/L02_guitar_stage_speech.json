@@ -1,0 +1,179 @@
+{
+  "global_layer": {
+    "context": "Live Music Performance, indie venue stage close-up",
+    "description": "A 10-second single continuous take captures an indie male guitarist addressing an off-screen crowd under a warm overhead spotlight as the camera slowly pushes in. Low-to-moderate contrast, warm true-to-life saturation, motivated stage spotlight with soft shadow detail, moderate depth of field, and smooth forward dolly motion hold his acoustic guitar and gentle closing smile clear as applause swells.",
+    "aesthetics": {
+      "style": "natural documentary cinematography",
+      "contrast": "Moderate stage contrast with soft open shadow detail under the jaw and protected highlights on metal frets.",
+      "saturation": "Warm true-to-life saturation highlighting denim blue, sunburst wood, and warm golden string lights.",
+      "color_scheme": "Warm amber and brick tones balanced with faded denim blue and crisp white t-shirt accents.",
+      "mood_atmosphere": "intimate, appreciative, and warm"
+    },
+    "audio_baseline": {
+      "ambience": "Low indoor venue room tone with the subtle electrical hum of a PA system.",
+      "dialogue": {
+        "language": "English",
+        "speaker_tags": [
+          "<subject 1>"
+        ]
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Scratched sunburst acoustic guitar hanging securely across <subject 1>'s chest on a dark strap.",
+        "shape_and_color": "Classic dreadnought body with warm amber-to-brown sunburst finish and pale wood neck with silver frets.",
+        "texture": "Glossy worn lacquered wood with fine pick scratches and gleaming metallic fret wire.",
+        "relative_size": "medium across the lower center frame",
+        "position": "Strapped across <subject 1>'s torso in the lower center foreground.",
+        "orientation": "Angled diagonally upward toward screen-left."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Black dynamic handheld microphone with a matte metal mesh head and dark grip body.",
+        "shape_and_color": "Matte black tapered microphone body with dark silver spherical grille.",
+        "texture": "Matte textured metal handle and fine steel grille.",
+        "relative_size": "small within frame",
+        "position": "Held firmly in <subject 1>'s right hand near upper chest height.",
+        "orientation": "Pointed upward toward <subject 1>'s lips."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Warm dramatic overhead stage spotlight with soft ambient venue fill and stable exposure.",
+      "direction": "Overhead front-top spotlight illuminating face, shoulders, and guitar frets.",
+      "shadows": "Soft-edged shadows under the jaw and nose with open detail.",
+      "source_consistency": "Overhead spotlight and warm out-of-focus background string lights remain steady throughout."
+    },
+    "environment_baseline": {
+      "background_setting": "Dimly lit intimate indie music venue stage with weathered exposed brick walls and warm glowing out-of-focus string lights draped behind."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Adult male musician in his late twenties with tousled curly brown hair, wearing a faded blue denim jacket over a white t-shirt, radiating relaxed gratitude.",
+        "position": "Standing centered on stage facing the off-screen audience.",
+        "orientation": "Facing forward toward the camera.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "late twenties",
+          "facial_features": "Warm expressive eyes, natural stubble, relaxed friendly mouth.",
+          "clothing": "Faded blue denim jacket over a plain white t-shirt.",
+          "appearance_details": "Tousled curly brown hair catching warm overhead rim light."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "slow stabilized push-in on stage",
+      "default_depth_of_field": "Moderate depth of field keeping <subject 1>, <object 1>, and <object 2> crisp while brick wall and string lights softly blur.",
+      "lens_focal_length": "50mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:10.0",
+          "segment_description": "In a medium close-up with moderate depth of field, <subject 1> shifts his weight with <object 1> strapped across his chest, lifts <object 2> to his lips, and delivers his farewell line during event 1 as crowd applause and whistling surge. He smiles gently, closes his eyes briefly, lowers <object 2>, and holds a calm appreciative expression through the end.",
+          "active_background": "Exposed brick venue wall with glowing warm bokeh string lights remaining steady behind him.",
+          "camera_delta": {
+            "focus": "Moderate depth of field keeps <subject 1>'s face, <object 2>, and the neck of <object 1> sharply readable.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front, at Close-up range and Eye-level height, looking at <subject 1> from the front at a 0-degree angle.",
+            "composition": "Centered medium close-up with <subject 1> occupying the central third and <object 1> anchored across the lower frame.",
+            "camera_movement": {
+              "type": "dolly",
+              "direction": "forward",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Resting steadily across <subject 1>'s chest with subtle body sway.",
+              "motion_detail": "Shifts slightly as <subject 1> leans forward to speak, gleaming along its metal frets, then settles still."
+            },
+            "spatial_position": {
+              "location": "lower center foreground",
+              "relative_size": "medium across lower frame",
+              "orientation": "neck angled upward to screen-left"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Raised close to <subject 1>'s mouth and subsequently lowered away after speaking.",
+              "motion_detail": "Lifts smoothly to lip height by 00:02.0, holds steady during speech until 00:06.2, then lowers smoothly to chest level by 00:08.0."
+            },
+            "spatial_position": {
+              "location": "center foreground near mouth, then lower chest",
+              "relative_size": "small within frame",
+              "orientation": "angled toward <subject 1>'s face"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center foreground",
+              "relative_size": "head and upper torso fill central frame",
+              "orientation": "facing camera"
+            },
+            "action": {
+              "primary_action": "Raising <object 2> to speak a warm thank-you, then lowering it with a gentle closed-eye smile",
+              "body_configuration": "Standing relaxed on stage, left hand resting lightly on the neck of <object 1>, right hand gripping <object 2>.",
+              "motion_detail": "Shoulders relax and torso leans forward slightly between 00:00.5 and 00:02.0; speaks clearly from 00:02.2 to 00:06.0; lowers <object 2> smoothly from 00:06.3 to 00:08.0 while closing eyes briefly and holding a gentle smile through 00:10.0.",
+              "interaction": "Left hand rests lightly on the wooden neck of <object 1> while right hand holds <object 2> firmly throughout.",
+              "facial_expression": "Warm appreciative gaze shifting into a soft genuine smile with a brief peaceful eye closure."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:02.0-00:09.5",
+            "trigger": "<subject 1> leans in, speaks his thank-you into <object 2>, and lowers the microphone.",
+            "effect_outcome": "The off-screen audience erupts into rising overlapping applause, loud whistling, and lively venue chatter while <subject 1> smiles warmly.",
+            "physics": "Microphone handling generates a crisp plastic tap while vocal projection cues crowd acoustic swell."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [
+            {
+              "timestamp": "00:02.2-00:06.0",
+              "speaker": "<subject 1>",
+              "text": "Thank you guys so much, have a great night.",
+              "delivery": "low, warm, sincere, and appreciative stage voice"
+            }
+          ],
+          "ambience_deltas": [
+            {
+              "timestamp_range": "00:06.0-00:10.0",
+              "ambience": "Pronounced rising swell of overlapping crowd applause, loud whistling, and lively venue chatter flooding the auditorium."
+            }
+          ],
+          "special_audio_events": [
+            {
+              "timestamp": "00:01.6",
+              "sound_description": "Soft denim fabric rustle and a distinct plastic tap on the dynamic microphone handle.",
+              "visual_sync": "Matches <subject 1> lifting <object 2> toward his lips."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

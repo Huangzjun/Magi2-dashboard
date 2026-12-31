@@ -1,0 +1,234 @@
+{
+  "global_layer": {
+    "context": "Pet Comedy Video, fluffy dog descending stairs and sprinting",
+    "description": "A 10-second two-segment pet comedy sequence opens with a tracking medium shot of a small fluffy brown dog carefully descending sunlit wooden stairs with a crumpled white paper towel balanced on its nose, then cuts cleanly to a wide panning shot of the same dog sprinting excitedly in circles on a living room rug as a vintage silver radio speaks. Natural warm window light, deep focus, and coherent fur motion keep the dog's gait and alert pause crisp.",
+    "aesthetics": {
+      "style": "natural documentary home cinematography",
+      "contrast": "Low to moderate sunlit indoor contrast with open shadow detail in fluffy brown fur and warm highlights on polished wood.",
+      "saturation": "Restrained natural domestic saturation highlighting warm honey wood, soft brown fur, beige rug, and glowing red radio light.",
+      "color_scheme": "Warm sunlit oak, beige textiles, rich brown fur, crisp white paper towel, and brushed silver accents.",
+      "mood_atmosphere": "playful, lively, and charming"
+    },
+    "audio_baseline": {
+      "ambience": "Fast-tempo acoustic guitar melody with rapid fingerpicking and light pizzicato strings playing at a constant even dynamic level over warm indoor room tone.",
+      "dialogue": {
+        "language": "English",
+        "speaker_tags": [
+          "Radio_Voice"
+        ]
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Crumpled white paper towel folded loosely flat across the bridge of <subject 1>'s black nose.",
+        "shape_and_color": "Small crinkled rectangular white paper sheet.",
+        "texture": "Soft matte embossed absorbent paper.",
+        "relative_size": "small on <subject 1>'s snout",
+        "position": "Balanced flat on top of <subject 1>'s nose in <scene 1>, absent in <scene 2>.",
+        "orientation": "Draped horizontally across the bridge of the snout."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Vintage silver tabletop radio with brushed metallic speaker grille and a small glowing red indicator light.",
+        "shape_and_color": "Compact rectangular brushed silver retro radio with dark dial face and bright red indicator LED.",
+        "texture": "Brushed satin metal casing and perforated metallic speaker grille.",
+        "relative_size": "small-to-medium background prop in <scene 2>",
+        "position": "Off-screen in <scene 1>, resting on a low oak coffee table in the midground background of <scene 2>.",
+        "orientation": "Front-facing toward the living room rug."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Warm natural diagonal sunlight streaming from off-screen windows with gentle indoor bounce fill and stable exposure.",
+      "direction": "Diagonal side-front window sunlight casting warm beams across the wooden steps and fur texture.",
+      "shadows": "Soft natural warm-edged shadows with full open detail across the steps and living room.",
+      "source_consistency": "Natural warm daytime window light holds steady across both the staircase and adjacent living room."
+    },
+    "environment_baseline": {
+      "background_setting": "<scene 1>: Indoor flight of polished honey-brown wooden stairs bathed in diagonal beams of window sunlight with white painted risers and wooden banister. <scene 2>: Sunlit cozy living room with a large textured beige rug, upholstered sofa, and a low oak coffee table holding <object 2> in the background."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Small fluffy brown dog with soft shaggy coat, floppy ears, and shiny black nose, moving with playful agility.",
+        "position": "Positioned mid-staircase descending step by step in <scene 1>.",
+        "orientation": "Facing forward and downward along the wooden steps.",
+        "visual_attributes": {
+          "gender": "",
+          "ethnicity": "",
+          "age_group": "young adult dog",
+          "facial_features": "Bright dark eyes peeking beneath shaggy brow fur, black nose, floppy brown ears.",
+          "clothing": "",
+          "appearance_details": "Dense fluffy warm brown coat moving in coherent fur tufts."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "clean two-shot pet coverage pairing a smooth downward stair track with a lively wide left pan",
+      "default_depth_of_field": "Deep depth of field keeping <subject 1>'s paws, fluffy coat, <object 1>, and <object 2> clearly readable.",
+      "lens_focal_length": "35mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.5",
+          "segment_description": "In a smooth medium tracking shot down <scene 1> with deep focus, <subject 1> carefully descends the sunlit wooden stairs step by step while balancing <object 1> flat on its black nose during event 1. Its head bobs gently with each clicking paw step while <object 1> remains comically balanced through the clean cut.",
+          "active_background": "<scene 1> polished wooden stairs crossed by diagonal warm sunlight beams moving steadily upward in tracking parallax.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 1>'s paws, shaggy fur, and <object 1> on its nose crisp.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front-Right, at Medium range and Eye-level height, looking at <subject 1> from the front-right at a 25-degree angle.",
+            "composition": "Centered medium tracking framing <subject 1>'s complete body and paws stepping down diagonally toward lower left.",
+            "camera_movement": {
+              "type": "dolly",
+              "direction": "downward tracking along stairs",
+              "intensity": "moderate"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Remains balanced flat across <subject 1>'s nose while bobbing softly with each step.",
+              "motion_detail": "Rises and dips gently in sync with <subject 1>'s careful descending gait while remaining securely balanced.",
+              "visible_condition": "Crumpled white paper sheet clearly resting across the black snout."
+            },
+            "spatial_position": {
+              "location": "center foreground atop <subject 1>'s nose",
+              "relative_size": "small",
+              "orientation": "flat across snout"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground stepping down stairs",
+              "relative_size": "complete dog fills about 50 percent of frame height",
+              "orientation": "angled downward toward lower screen-left"
+            },
+            "action": {
+              "primary_action": "Carefully descending four wooden steps while keeping its snout level to balance <object 1>",
+              "body_configuration": "Four-legged careful descending gait with neck held steady and head level.",
+              "motion_detail": "Places front and hind paws deliberately down step by step from 00:00.0 to 00:04.5 with gentle controlled head bobs.",
+              "interaction": "Balances <object 1> steadily atop the bridge of its nose throughout the descent.",
+              "facial_expression": "Focused careful canine concentration with closed mouth."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:00.2-00:04.3",
+            "trigger": "<subject 1> steps carefully down the polished wooden stairs with <object 1> perched on its nose.",
+            "effect_outcome": "Light rhythmic claw clicks tap on wood accompanied by subtle paper rustle while <object 1> stays balanced through the end of the segment.",
+            "physics": "Careful head stabilization counters vertical stair-step acceleration."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:00.6",
+              "sound_description": "Light rhythmic clicking of dog claws tapping polished wooden steps with soft paper towel rustle.",
+              "visual_sync": "Synchronized with <subject 1>'s descending steps."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.5-00:10.0",
+          "segment_description": "Cutting to a wide left-panning shot in <scene 2> with deep focus, <subject 1> sprints excitedly in tight circles on the beige rug with its nose bare while <object 2> glows red on the background coffee table. In event 2, Radio_Voice crackles loudly from <object 2> while <subject 1>'s mouth stays completely still; <subject 1> pauses briefly with ears perked toward <object 2>, then resumes rapid joyful laps through 00:10.0.",
+          "active_background": "<scene 2> sunlit living room with textured beige rug, sofa, and oak coffee table supporting <object 2> in the background.",
+          "camera_delta": {
+            "focus": "Deep focus keeps sprinting <subject 1> in the foreground and glowing <object 2> on the coffee table clearly legible.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front, at Wide range and Eye-level height, looking at <subject 1> from the front at a 10-degree downward angle.",
+            "composition": "Wide living-room framing keeping <subject 1>'s circular sprint path centered with <object 2> anchored in upper center-left background.",
+            "camera_movement": {
+              "type": "pan",
+              "direction": "left following circular sprint",
+              "intensity": "moderate"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:04.5-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Red indicator light glows steadily while emitting static-laced spoken audio.",
+              "motion_detail": "Remains completely stationary on the oak coffee table."
+            },
+            "spatial_position": {
+              "location": "upper center-left background on oak coffee table",
+              "relative_size": "small-to-medium background prop",
+              "orientation": "front-facing toward living room"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:04.5-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center foreground on beige living room rug",
+              "relative_size": "complete dog fills about 35 percent of frame height",
+              "orientation": "circling rapidly counterclockwise, briefly turning head toward <object 2>"
+            },
+            "action": {
+              "primary_action": "Sprinting in excited circles on the rug, pausing briefly with ears perked toward <object 2>, then resuming rapid laps with mouth completely still",
+              "body_configuration": "Energetic agile four-legged sprint posture transitioning to an alert planted pause and back into rapid running.",
+              "motion_detail": "Runs two brisk tight circles from 00:04.5 to 00:07.1, halts briefly at 00:07.2 with floppy ears perking up toward <object 2> until 00:08.1, then darts back into rapid laps through 00:10.0 with mouth continuously closed.",
+              "interaction": "Orients alertly toward the sound emitted from <object 2>.",
+              "facial_expression": "Excited playful eyes, perked alert ears during pause, mouth completely still throughout."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:05.2-00:08.5",
+            "trigger": "Static-laced voice of Radio_Voice projects loudly from <object 2>.",
+            "effect_outcome": "<subject 1> briefly halts its frantic circling and perks its ears toward <object 2> before darting back into joyful laps.",
+            "physics": "Abrupt paw braking compresses the rug fibers slightly during the brief halt."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [
+            {
+              "timestamp": "00:05.2-00:07.6",
+              "speaker": "Radio_Voice",
+              "text": "Hey buddy, are you running around again?",
+              "delivery": "loud friendly adult male voice filtered through crackling lo-fi radio static"
+            }
+          ],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:04.7",
+              "sound_description": "Rapid muffled thudding of dog paws sprinting across carpet paired with lively canine panting.",
+              "visual_sync": "Matches <subject 1> running fast circles on the beige rug."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

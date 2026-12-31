@@ -1,0 +1,230 @@
+{
+  "global_layer": {
+    "context": "Sports Video, sunlit baseball diamond pitch and catch",
+    "description": "A 10-second single continuous take from behind home plate follows a baseball batter casually throwing a baseball forward with his bare right hand while resting his bat on his left shoulder, and a squatting catcher cleanly catching it as the camera executes a slow push-in. Bright natural daylight, deep depth of field, true-to-life saturation, and stable camera movement keep both players and the ball trajectory crisp.",
+    "aesthetics": {
+      "style": "natural documentary sports cinematography",
+      "contrast": "Moderate natural daylight contrast with open shadow detail in the catcher's gear and protected highlights on white uniforms.",
+      "saturation": "Restrained true-to-life daylight saturation with rich green turf, dusty brown infield dirt, and red helmet accents.",
+      "color_scheme": "Natural sunlit stadium palette of green turf, dusty tan dirt, crisp white pinstripes, and glossy red accents.",
+      "mood_atmosphere": "energetic, bright, and casual"
+    },
+    "audio_baseline": {
+      "ambience": "Loud echoing outdoor stadium ambience with distant crowd murmur.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "White leather baseball with neat red stitching held in <subject 1>'s bare right hand.",
+        "shape_and_color": "Small round white sphere with curved red seam stitching.",
+        "texture": "Matte scuffed leather with raised thread seams.",
+        "relative_size": "small within frame",
+        "position": "Gripped in <subject 1>'s bare right hand in the midground right-handed batter's box.",
+        "orientation": "Ready to throw forward toward <subject 2>."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Natural tan wooden baseball bat resting loosely on <subject 1>'s left shoulder.",
+        "shape_and_color": "Tapered blonde-tan hardwood bat with smooth barrel.",
+        "texture": "Satin finished natural wood grain.",
+        "relative_size": "medium relative to <subject 1>",
+        "position": "Resting across <subject 1>'s left shoulder in the midground.",
+        "orientation": "Angled upward and slightly backward over the left shoulder."
+      },
+      {
+        "object_id": "<object 3>",
+        "description": "Worn brown leather catcher's mitt raised in front of <subject 2>'s chest.",
+        "shape_and_color": "Thick curved dark brown leather pocket mitt with laced edges.",
+        "texture": "Supple oiled worn leather with dusty pocket.",
+        "relative_size": "medium in foreground",
+        "position": "Held open at chest height on <subject 2>'s left hand in the center-left foreground.",
+        "orientation": "Open pocket facing straight ahead toward <subject 1>."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Bright direct afternoon sunlight with open sky fill and stable exposure.",
+      "direction": "High side-front sunlight illuminating the diamond, uniforms, and kicking dust.",
+      "shadows": "Crisp yet open natural shadows cast onto the dusty infield dirt and green turf.",
+      "source_consistency": "Steady outdoor daylight remains unchanged across the entire stadium."
+    },
+    "environment_baseline": {
+      "background_setting": "Sunlit dusty baseball diamond with green outfield turf, brown infield dirt around home plate, white chalk batter's box lines, and distant stadium seating."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Young athletic male baseball batter with a clean-shaven face wearing a crisp white and red pinstripe polyester uniform and a glossy red plastic batting helmet.",
+        "position": "Standing in the right-handed batter's box in the center midground.",
+        "orientation": "Facing forward toward home plate and the camera.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "early twenties",
+          "facial_features": "Clean-shaven face, athletic build, focused casual eyes.",
+          "clothing": "Pristine white and red pinstripe polyester baseball uniform with glossy red batting helmet.",
+          "appearance_details": "Bare right throwing hand gripping <object 1> while left hand steadies <object 2>."
+        }
+      },
+      {
+        "subject_id": "<subject 2>",
+        "description": "Stocky male baseball catcher with a weathered face wearing a black padded chest protector, rigid plastic shin guards, and a dark metal catcher's mask.",
+        "position": "Squatting low behind home plate in the lower center-left foreground.",
+        "orientation": "Back partially turned to camera, facing <subject 1> in the midground.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "thirties",
+          "facial_features": "Weathered partial profile visible behind dark metal mask.",
+          "clothing": "Black padded chest protector, dark jersey, rigid black plastic shin guards, and metal mask.",
+          "appearance_details": "Wears <object 3> on left hand ready to receive the throw."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "slow stabilized push-in from behind home plate",
+      "default_depth_of_field": "Deep depth of field keeping <subject 2> in foreground, <object 1> in flight, and <subject 1> in midground simultaneously legible.",
+      "lens_focal_length": "35mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:10.0",
+          "segment_description": "In a sunlit medium wide shot with deep focus from behind home plate, <subject 1> steps his left foot back, winds up his right arm while keeping <object 2> on his left shoulder, and throws <object 1> straight forward in event 1 as <subject 2> shifts and snaps <object 3> shut around it with a sharp leather smack. <subject 1> then lowers <object 2> to his waist, relaxes his shoulders, and tilts his head casually through the closing hold.",
+          "active_background": "Sunlit dusty baseball diamond, green turf, and echoing stadium stands remaining steady as the camera slowly pushes in.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 2>, <object 3>, the flying <object 1>, and <subject 1> sharply readable.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front, at Wide range and Eye-level height, looking at <subject 1> over <subject 2>'s shoulder from the front at a 5-degree angle.",
+            "composition": "Layered foreground-to-midground framing with <subject 2> anchored in lower-left foreground and <subject 1> centered in the midground.",
+            "camera_movement": {
+              "type": "dolly",
+              "direction": "forward",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Thrown from <subject 1>'s right hand across the midground and caught cleanly inside <object 3>.",
+              "motion_detail": "Leaves <subject 1>'s hand at 00:03.2, travels rapidly straight toward foreground along a clean arc, impacts <object 3> at 00:04.3, and remains secured inside the closed mitt.",
+              "visible_condition": "Intact white stitched baseball cleanly seated in the leather pocket of <object 3>."
+            },
+            "spatial_position": {
+              "location": "travels from center midground to lower-left foreground inside <object 3>",
+              "relative_size": "small, growing slightly as it approaches foreground",
+              "orientation": "spinning briskly forward in flight"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Lowered smoothly from <subject 1>'s left shoulder down to waist height after the throw.",
+              "motion_detail": "Rests on shoulder through 00:05.0, then drops smoothly to waist level by 00:07.2 and settles steady."
+            },
+            "spatial_position": {
+              "location": "center midground beside <subject 1>'s left side",
+              "relative_size": "medium relative to <subject 1>",
+              "orientation": "angled diagonally downward at waist level by end"
+            }
+          },
+          {
+            "object_id": "<object 3>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Snaps firmly shut around <object 1> upon impact and absorbs slight backward recoil.",
+              "motion_detail": "Holds open target until 00:04.3, closes tightly on impact with a brief recoil, then settles securely shut."
+            },
+            "spatial_position": {
+              "location": "lower center-left foreground",
+              "relative_size": "medium in foreground",
+              "orientation": "facing <subject 1>"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground",
+              "relative_size": "full body fills roughly 60 percent of frame height",
+              "orientation": "facing camera"
+            },
+            "action": {
+              "primary_action": "Stepping back, throwing <object 1> straight forward with his right arm, and lowering <object 2> casually to his waist",
+              "body_configuration": "Athletic batting stance in right-handed box, left hand steadying <object 2>, right hand gripping <object 1>.",
+              "motion_detail": "Steps left foot back at 00:01.4, winds up right arm briskly, releases <object 1> cleanly at 00:03.2 with open hand follow-through, lowers <object 2> to waist between 00:05.0 and 00:07.2, relaxes shoulders, and tilts head slightly through 00:10.0.",
+              "interaction": "Releases <object 1> cleanly toward <subject 2> while retaining continuous control of <object 2> with his left hand.",
+              "facial_expression": "Focused athletic concentration during throw, relaxing into a casual easygoing tilt."
+            }
+          },
+          {
+            "subject_id": "<subject 2>",
+            "timestamp": "00:00.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "lower center-left foreground",
+              "relative_size": "large crouching silhouette in foreground",
+              "orientation": "back partially to camera, facing <subject 1>"
+            },
+            "action": {
+              "primary_action": "Squatting ready, shifting slightly, and snapping <object 3> shut to catch <object 1>",
+              "body_configuration": "Low balanced catcher's squat with knees bent in shin guards and left arm extended presenting <object 3>.",
+              "motion_detail": "Shifts weight subtly right as <object 1> approaches, snaps <object 3> shut at 00:04.3 absorbing momentum, and holds a settled crouch through 00:10.0.",
+              "interaction": "Establishes full secure catch of <object 1> inside <object 3>.",
+              "facial_expression": "Attentive steady gaze behind the catcher's mask."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:01.4-00:05.2",
+            "trigger": "<subject 1> winds up and throws <object 1> straight forward toward home plate.",
+            "effect_outcome": "<object 1> flies cleanly into <object 3>, <subject 2> snaps the mitt shut with a sharp leather smack, and gear shifts subtly as the stadium crowd roars.",
+            "physics": "Forward ballistic flight transfers momentum into <object 3>, causing a brief backward mitt recoil and slight dust disturbance."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [
+            {
+              "timestamp_range": "00:02.6-00:10.0",
+              "ambience": "Massive roaring stadium crowd cheer erupting after an off-screen heavy ball kick, sustaining energetically across the stadium."
+            }
+          ],
+          "special_audio_events": [
+            {
+              "timestamp": "00:02.5",
+              "sound_description": "Pronounced heavy thud of a ball being kicked off-screen.",
+              "visual_sync": "Occurs during <subject 1>'s wind-up, immediately preceding the stadium roar."
+            },
+            {
+              "timestamp": "00:04.3",
+              "sound_description": "Sharp distinct leather smack as the baseball impacts the catcher's mitt, followed by faint plastic clack of protective gear.",
+              "visual_sync": "Matches the exact frame <object 1> lands inside <object 3>."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

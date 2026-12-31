@@ -1,0 +1,303 @@
+{
+  "global_layer": {
+    "context": "Cooking Video, two-shot commercial kitchen frying study",
+    "description": "A 10-second two-segment sequence cuts cleanly between two commercial kitchen frying stations, moving from pan-searing seasoned chicken over a blue gas flame to submerging breaded chicken in a deep fryer vat. Natural documentary cinematography, moderate contrast, accurate warm food tones, deep focus, and stable camera framing preserve sizzling oil physics and stainless-steel reflections across both shots.",
+    "aesthetics": {
+      "style": "natural documentary cinematography",
+      "contrast": "Low to moderate contrast with open shadow detail and controlled specular highlights on stainless steel.",
+      "saturation": "Restrained true-to-life culinary saturation highlighting golden chicken, vivid red-and-green seasoning, and bright blue gas flames.",
+      "color_scheme": "Cool stainless steel and crisp white chef coat balanced with warm golden frying oil and bright flame accents.",
+      "mood_atmosphere": "energetic, focused, and sensory"
+    },
+    "audio_baseline": {
+      "ambience": "Constant low-frequency hum of commercial kitchen ventilation fans.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Black cast-iron skillet holding two thick golden-brown chicken pieces sizzling in shallow hot oil over a blue gas burner.",
+        "shape_and_color": "Round matte black cast-iron pan containing two golden-brown chicken breasts in shimmering amber oil.",
+        "texture": "Seasoned coarse cast iron with glistening bubbling oil surface.",
+        "relative_size": "medium in lower foreground",
+        "position": "Positioned over the stovetop gas burner in the lower center foreground of <scene 1>.",
+        "orientation": "Handle angled toward <subject 1>'s left hand."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Small stainless-steel prep bowl filled with coarse red and green seasoning blend.",
+        "shape_and_color": "Small silver round metal bowl filled with speckled red and green coarse herbs and spices.",
+        "texture": "Brushed stainless steel rim and coarse granular spice mix.",
+        "relative_size": "small in lower right foreground",
+        "position": "Resting on the stainless steel counter beside the stove in <scene 1>.",
+        "orientation": "Upright and open."
+      },
+      {
+        "object_id": "<object 3>",
+        "description": "Chrome wire deep-fryer basket with a bright red rubber-coated handle loaded with heavily breaded raw chicken pieces.",
+        "shape_and_color": "Rectangular silver wire mesh basket with red insulated grip filled with pale textured breaded chicken.",
+        "texture": "Rigid steel wire mesh, matte red rubber handle, and coarse flour-breaded chicken crust.",
+        "relative_size": "medium within frame",
+        "position": "Off-screen in <scene 1>, held poised directly above <object 4> at the start of <scene 2>.",
+        "orientation": "Horizontal basket aligned with the rectangular vat opening."
+      },
+      {
+        "object_id": "<object 4>",
+        "description": "Rectangular stainless-steel commercial deep fryer vat filled with deep shimmering golden oil.",
+        "shape_and_color": "Polished silver metal fryer well filled with translucent warm golden cooking oil.",
+        "texture": "Brushed steel edges and smooth rippling liquid oil.",
+        "relative_size": "large in lower center frame of <scene 2>",
+        "position": "Built into the adjacent frying station counter in <scene 2>.",
+        "orientation": "Aligned square to the station counter."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Bright overhead commercial fluorescent kitchen panels providing broad even illumination and stable exposure.",
+      "direction": "Overhead diffuse illumination across the stove, stainless steel counters, and food.",
+      "shadows": "Soft minimal shadows with open detail across uniforms and cookware.",
+      "source_consistency": "Fluorescent overhead panels hold steady in <scene 1>, transitioning cleanly to warm focused overhead halogen task light in <scene 2>."
+    },
+    "environment_baseline": {
+      "background_setting": "<scene 1>: Bustling stainless-steel commercial kitchen stovetop station with gas grates, prep counters, and overhead exhaust hood. <scene 2>: Adjacent commercial deep-frying station with stainless-steel backsplash, fryer vats, and warm overhead halogen task lamps."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Middle-aged male cook with short black hair wearing a crisp white chef's coat and a black apron, working with practiced composure.",
+        "position": "Standing behind the gas stovetop in the center foreground of <scene 1>.",
+        "orientation": "Facing slightly downward toward <object 1>.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Hispanic",
+          "age_group": "middle-aged",
+          "facial_features": "Focused dark eyes, short neatly trimmed black hair, calm set jaw.",
+          "clothing": "Crisp white double-breasted chef's coat and black waist apron.",
+          "appearance_details": "Clean steady hands handling skillet and spices."
+        }
+      },
+      {
+        "subject_id": "<subject 2>",
+        "description": "Younger male line cook with muscular forearms wearing a gray t-shirt with rolled-up sleeves and a heavy blue apron.",
+        "position": "Off-screen in <scene 1>, standing centered in front of <object 4> in <scene 2>.",
+        "orientation": "Facing forward and angled downward toward <object 4>.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "mid-twenties",
+          "facial_features": "Focused brow, intent gaze fixed downward on the fryer vat.",
+          "clothing": "Gray cotton t-shirt with rolled-up sleeves and heavy dark blue kitchen apron.",
+          "appearance_details": "Defined muscular forearms gripping the fryer basket handle."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "clean two-shot coverage pairing a static medium close-up with a measured right-panning close-up",
+      "default_depth_of_field": "Deep depth of field keeping hands, seasoning, oil bubbling, and steam clearly readable.",
+      "lens_focal_length": "50mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.0",
+          "segment_description": "In a static medium close-up with deep focus at <scene 1>, <subject 1> holds <object 1> over the blue gas flame, sprinkles red-and-green seasoning from <object 2> over the sizzling chicken, and gives <object 1> a practiced shake in event 1. Hot oil ripples and splashes gently inside the rim while <subject 1> settles the skillet flat on the grate before the clean cut.",
+          "active_background": "<scene 1> stainless-steel commercial stovetop and exhaust hood under bright overhead fluorescent lighting.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 1>'s hands, seasoning grains, and sizzling chicken inside <object 1> crisp.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front-Right, at Close-up range and Eye-level height, looking at <subject 1> from the front-right at a 30-degree angle.",
+            "composition": "Balanced medium close-up centering <subject 1> above <object 1> with <object 2> in lower right foreground.",
+            "camera_movement": {
+              "type": "static",
+              "direction": "fixed",
+              "intensity": "steady"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Chicken receives an even coat of seasoning and hot oil ripples vigorously during a short skillet shake.",
+              "motion_detail": "Shifts horizontally a few centimeters on the grate at 00:02.4, ripples golden oil against the black rim, and settles level by 00:03.5.",
+              "visible_condition": "Two golden-brown chicken pieces speckled with red and green coarse spices in bubbling shallow oil."
+            },
+            "spatial_position": {
+              "location": "lower center foreground over gas flame",
+              "relative_size": "medium in lower foreground",
+              "orientation": "level on stovetop burner"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Holds steady on the counter as <subject 1> pinches seasoning from it.",
+              "motion_detail": "Remains completely stationary on the steel counter."
+            },
+            "spatial_position": {
+              "location": "lower right foreground",
+              "relative_size": "small",
+              "orientation": "upright"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center foreground",
+              "relative_size": "upper torso and both hands fill center frame",
+              "orientation": "angled slightly toward <object 1>"
+            },
+            "action": {
+              "primary_action": "Pinching seasoning from <object 2>, sprinkling it evenly over <object 1>, and giving the skillet one practiced shake",
+              "body_configuration": "Standing square to the range, left hand gripping skillet handle, right hand poised above the pan.",
+              "motion_detail": "Sprinkles seasoning smoothly from 00:00.4 to 00:02.1, shakes <object 1> briskly once at 00:02.4, and holds steady through 00:04.0.",
+              "interaction": "Left hand maintains continuous control of <object 1>'s handle while right fingers release seasoning onto the chicken.",
+              "facial_expression": "Calm concentrated focus directed downward at the pan."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:02.3-00:03.6",
+            "trigger": "<subject 1> shakes <object 1> across the steel gas burner grates.",
+            "effect_outcome": "Hot oil ripples and splashes gently against the inner rim while cast iron scrapes audibly on steel grates and settles flat.",
+            "physics": "Lateral inertia sloshes shallow oil around the browning chicken pieces."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:00.2",
+              "sound_description": "Sharp loud crackling and popping of hot shallow oil frying chicken in cast iron.",
+              "visual_sync": "Continuous with the sizzling pan in <object 1>."
+            },
+            {
+              "timestamp": "00:02.4",
+              "sound_description": "Metallic scraping friction of cast iron shifting against steel burner grates.",
+              "visual_sync": "Matches <subject 1> shaking <object 1>."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.0-00:10.0",
+          "segment_description": "Cutting to a close-up panning right onto <scene 2> under warm overhead halogen task light, <subject 2> grips the red handle of <object 3> and lowers the breaded chicken firmly into <object 4> during event 2. The golden oil immediately erupts into a vigorous rolling boil with rising steam as <subject 2> locks the basket onto the rim and watches intently through the end.",
+          "active_background": "<scene 2> adjacent commercial deep-frying station with stainless-steel backsplash under warm focused halogen task lamps.",
+          "lighting_delta": "Focused warm overhead halogen task lighting illuminates the fryer vat, golden oil bubbles, and rising steam plumes.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 2>'s forearms, <object 3>, and the rolling oil boil inside <object 4> sharply defined.",
+            "camera_position": "Relative to <subject 2>, the camera sits Front-Left, at Close-up range and Eye-level height, looking at <subject 2> from the front-left at a 30-degree angle.",
+            "composition": "Dynamic close-up panning right onto <subject 2> centered above <object 4> with full view of basket immersion.",
+            "camera_movement": {
+              "type": "pan",
+              "direction": "right",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 3>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Lowered smoothly from above the vat into full submersion inside <object 4> and latched securely onto the rear rim.",
+              "motion_detail": "Descends steadily from 00:04.6 to 00:06.2, clicks firmly onto the vat bracket, and remains submerged through 00:10.0.",
+              "visible_condition": "Red rubber handle stays clearly visible above the frothing golden oil while breaded chicken cooks beneath the boiling surface."
+            },
+            "spatial_position": {
+              "location": "center lower foreground inside <object 4>",
+              "relative_size": "medium within frame",
+              "orientation": "submerged level with red handle angled toward front"
+            }
+          },
+          {
+            "object_id": "<object 4>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Transitions from calm shimmering oil to a vigorous rolling boil with steady rising steam.",
+              "motion_detail": "Erupts at 00:05.2 as breaded chicken enters, sustaining dense golden bubbling and coherent upward steam plumes through 00:10.0.",
+              "visible_condition": "Vigorous foaming oil surface brightly lit by warm overhead halogen light."
+            },
+            "spatial_position": {
+              "location": "lower center foreground",
+              "relative_size": "large in lower frame",
+              "orientation": "rectangular vat square to counter"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 2>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground behind <object 4>",
+              "relative_size": "upper body and muscular forearms fill center frame",
+              "orientation": "facing forward and looking down into <object 4>"
+            },
+            "action": {
+              "primary_action": "Firmly lowering <object 3> into <object 4> and leaning forward to monitor the vigorous boil",
+              "body_configuration": "Standing square behind the fryer station, muscular right forearm gripping the red handle of <object 3>, shoulders slightly tense.",
+              "motion_detail": "Lowers <object 3> steadily from 00:04.6 to 00:06.2, locks the basket securely onto the vat rim, releases slightly, and leans forward watching intently through 00:10.0.",
+              "interaction": "Maintains one firm controlled grip on <object 3> until the wire basket locks cleanly onto <object 4>.",
+              "facial_expression": "Intent watchful focus with furrowed brow."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:04.6-00:08.5",
+            "trigger": "<subject 2> lowers <object 3> loaded with breaded chicken into the hot oil of <object 4>.",
+            "effect_outcome": "The wire basket clatters onto the vat bracket and the oil erupts into a deep roaring rolling boil with rising steam while <subject 2> holds a steady watching stance.",
+            "physics": "Rapid moisture vaporization from the cold breading drives intense turbulent bubbling and upward steam convection."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [
+            {
+              "timestamp_range": "00:04.0-00:10.0",
+              "ambience": "Deep roaring vigorous bubbling of a commercial deep fryer replacing the shallow pan sizzle over steady ventilation fan hum."
+            }
+          ],
+          "special_audio_events": [
+            {
+              "timestamp": "00:05.2",
+              "sound_description": "Explosive surging fry roar as breaded chicken hits deep hot oil.",
+              "visual_sync": "Matches <object 3> submerging into <object 4>."
+            },
+            {
+              "timestamp": "00:06.2",
+              "sound_description": "Distinct metallic clatter of the wire basket locking onto the stainless-steel vat rim.",
+              "visual_sync": "Matches <object 3> seating onto <object 4>."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

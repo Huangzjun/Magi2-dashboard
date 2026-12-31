@@ -1,0 +1,256 @@
+{
+  "global_layer": {
+    "context": "Culinary Craft Video, macro dough kneading and mist spray",
+    "description": "A 10-second two-segment culinary macro sequence opens with a slow push-in on a stainless-steel stand mixer bowl kneading thick beige dough, then cuts cleanly to a static tight close-up of black-gloved baker's hands spraying a fine backlit water mist onto the scored sourdough loaf on a wooden board. Warm kitchen lighting, deep macro focus, and tactile audio highlight dough elasticity and floating mist droplets.",
+    "aesthetics": {
+      "style": "natural documentary culinary cinematography",
+      "contrast": "Low to moderate warm kitchen contrast with soft open shadows and glowing backlit mist droplets.",
+      "saturation": "Restrained natural culinary saturation highlighting warm beige dough, brushed silver steel, rustic wood grain, and matte black nitrile gloves.",
+      "color_scheme": "Warm ivory and beige dough tones paired with cool polished stainless steel, dark granite, and honey wood.",
+      "mood_atmosphere": "tactile, artisanal, and calm"
+    },
+    "audio_baseline": {
+      "ambience": "Low rhythmic mechanical hum of an electric stand mixer in a quiet kitchen.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Large gleaming stainless-steel stand mixer bowl with a heavy rotating silver dough hook and fine white flour dust along its upper inner rim.",
+        "shape_and_color": "Deep polished silver metal bowl and curved chrome spiral dough hook dusted with matte white flour.",
+        "texture": "Reflective brushed stainless steel and powdery fine white flour coating.",
+        "relative_size": "dominant in center frame of <scene 1>",
+        "position": "Seated steadily on the dark granite countertop in center foreground of <scene 1>.",
+        "orientation": "Upright open bowl."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Thick elastic beige artisanal sourdough dough, kneaded inside <object 1> in <scene 1> and shaped into a scored round loaf on a flour-dusted wooden board in <scene 2>.",
+        "shape_and_color": "Plump warm beige dough mound with dusted white flour texture.",
+        "texture": "Sticky elastic gluten surface in <scene 1>; rustic flour-dusted scored dough skin in <scene 2>.",
+        "relative_size": "medium-to-large centerpiece in both shots",
+        "position": "Inside <object 1> in <scene 1>; resting centered on a rustic flour-dusted wooden cutting board in the lower foreground of <scene 2>.",
+        "orientation": "Centered upright mound / scored loaf."
+      },
+      {
+        "object_id": "<object 3>",
+        "description": "Clear plastic trigger spray bottle filled with water and fitted with a crisp white trigger nozzle.",
+        "shape_and_color": "Transparent cylindrical bottle holding clear water topped by a white matte plastic spray trigger.",
+        "texture": "Smooth clear plastic and matte white trigger nozzle.",
+        "relative_size": "medium in upper-right foreground of <scene 2>",
+        "position": "Off-screen in <scene 1>, held tilted downward above <object 2> in <scene 2>.",
+        "orientation": "Nozzle angled downward toward the scored top of <object 2>."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Warm soft overhead kitchen lighting with gentle ambient fill and stable exposure.",
+      "direction": "Soft overhead illumination gleaming along the curved steel bowl in <scene 1>.",
+      "shadows": "Soft natural shadows with open texture detail on flour and dough.",
+      "source_consistency": "Warm overhead kitchen light in <scene 1>, adding a soft warm left backlight in <scene 2> that illuminates suspended water mist."
+    },
+    "environment_baseline": {
+      "background_setting": "<scene 1>: Dark speckled granite kitchen countertop supporting <object 1> under soft warm overhead lighting. <scene 2>: Rustic flour-dusted wooden cutting board on a warm bakery workbench with soft golden backlight entering from screen-left."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Baker's hands wearing snug matte black nitrile gloves, operating <object 3> with steady controlled trigger squeezes.",
+        "position": "Off-screen in <scene 1>, entering from upper right above <object 2> in <scene 2>.",
+        "orientation": "Angled downward toward <object 2>.",
+        "visual_attributes": {
+          "gender": "",
+          "ethnicity": "",
+          "age_group": "adult",
+          "facial_features": "",
+          "clothing": "Snug matte black nitrile kitchen gloves over forearms.",
+          "appearance_details": "Clean gloved fingers positioned squarely around the white trigger nozzle of <object 3>."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "clean two-shot macro craft study pairing a slow close-up push-in with a static tight close-up",
+      "default_depth_of_field": "Deep macro focus keeping rotating dough hook, dough texture, trigger nozzle, and mist droplets sharply readable.",
+      "lens_focal_length": "85mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.0",
+          "segment_description": "In a close-up pushing in slowly on <scene 1>, the heavy silver dough hook of <object 1> rotates steadily to knead <object 2> during event 1. Sticky beige dough stretches and slaps rhythmically against the flour-dusted stainless steel inner wall before settling into one continuous turn at the clean cut.",
+          "active_background": "<scene 1> dark granite countertop softly framing the gleaming curve of <object 1>.",
+          "camera_delta": {
+            "focus": "Deep macro focus keeps the rotating dough hook, sticky <object 2>, and flour-dusted bowl rim crisp.",
+            "camera_position": "Relative to <object 1>, the camera sits Front, at Close-up range and High-angle height, looking at <object 1> from the front at a 40-degree downward angle.",
+            "composition": "Centered macro close-up filling the frame with the gleaming rim of <object 1> and churning <object 2>.",
+            "camera_movement": {
+              "type": "dolly",
+              "direction": "forward",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Silver dough hook orbits and rotates continuously while the steel bowl stays anchored firmly.",
+              "motion_detail": "Completes steady rhythmic planetary kneading rotations from 00:00.0 to 00:04.0."
+            },
+            "spatial_position": {
+              "location": "center foreground on granite countertop",
+              "relative_size": "dominant in frame",
+              "orientation": "upright bowl"
+            }
+          },
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Stretches, folds, and slaps rhythmically against the inner wall of <object 1> as gluten develops.",
+              "motion_detail": "Wraps around the rotating hook and slaps audibly against the metal wall in steady cycles through 00:04.0.",
+              "visible_condition": "Thick sticky beige dough mound coated lightly in flour."
+            },
+            "spatial_position": {
+              "location": "inside center of <object 1>",
+              "relative_size": "medium-to-large inside bowl",
+              "orientation": "turning continuously around hook"
+            }
+          }
+        ],
+        "alive_subjects": [],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:00.2-00:03.9",
+            "trigger": "The heavy silver dough hook inside <object 1> rotates continuously through <object 2>.",
+            "effect_outcome": "Elastic dough stretches and slaps rhythmically against the steel wall with loud wet slapping foley.",
+            "physics": "Planetary torque folds sticky dough mass against the curved steel boundary."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:00.6",
+              "sound_description": "Loud repetitive sticky slapping sound of heavy dough hitting the inner stainless-steel bowl wall.",
+              "visual_sync": "Synchronized with <object 2> slapping the side of <object 1>."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.0-00:10.0",
+          "segment_description": "Cutting to a static tight close-up in <scene 2>, <subject 1> holds <object 3> above the scored sourdough loaf <object 2> and firmly squeezes the trigger twice during event 2. A fine brightly backlit mist of water sprays downward and settles gently across the flour-dusted crust while floating droplets glow softly in warm left backlight through 00:10.0.",
+          "active_background": "<scene 2> rustic flour-dusted wooden cutting board illuminated by soft warm golden backlight from screen-left.",
+          "lighting_delta": "Soft warm golden backlight from screen-left illuminates the fine suspended mist cloud and highlights flour texture on <object 2>.",
+          "camera_delta": {
+            "focus": "Deep macro focus keeps <subject 1>'s gloved hands, <object 3>, backlit mist cloud, and the scored surface of <object 2> crisp.",
+            "camera_position": "Relative to <object 2>, the camera sits Front, at Close-up range and Eye-level height, looking at <object 2> from the front at a 15-degree downward angle.",
+            "composition": "Tight static macro framing with <object 2> anchored in lower center and <subject 1> holding <object 3> in upper right.",
+            "camera_movement": {
+              "type": "static",
+              "direction": "fixed",
+              "intensity": "steady"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Scored sourdough loaf surface receives a fine even sheen of water mist droplets.",
+              "motion_detail": "Rests motionless on the wooden cutting board while fine mist settles softly across its scored crust.",
+              "visible_condition": "Flour-dusted scored beige loaf gaining a subtle damp sheen across its upper surface."
+            },
+            "spatial_position": {
+              "location": "lower center foreground on wooden cutting board",
+              "relative_size": "large in lower half of frame",
+              "orientation": "upright round loaf"
+            }
+          },
+          {
+            "object_id": "<object 3>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Trigger depresses cleanly twice, emitting two fine sunlit cones of water mist.",
+              "motion_detail": "Nozzle stays poised steadily above <object 2> while trigger clicks at 00:05.0 and 00:06.8, releasing fine mist plumes that drift gently down and dissipate by 00:09.5."
+            },
+            "spatial_position": {
+              "location": "upper right foreground angled toward center",
+              "relative_size": "medium in upper right",
+              "orientation": "nozzle aimed downward left toward <object 2>"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "upper right foreground",
+              "relative_size": "gloved hands fill upper right third",
+              "orientation": "angled downward toward <object 2>"
+            },
+            "action": {
+              "primary_action": "Holding <object 3> steady and squeezing the white trigger nozzle twice to mist <object 2>",
+              "body_configuration": "Black nitrile-gloved right hand gripping bottle neck with index and middle fingers on trigger.",
+              "motion_detail": "Executes two crisp deliberate trigger pulls at 00:05.0 and 00:06.8, releasing cleanly and holding steady through 00:10.0.",
+              "interaction": "Maintains continuous firm grip on <object 3> throughout the misting.",
+              "facial_expression": ""
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:05.0-00:09.5",
+            "trigger": "<subject 1> firmly squeezes the white trigger nozzle of <object 3> twice.",
+            "effect_outcome": "Crisp trigger clicks release two fine luminous cones of water mist that float briefly in the warm backlight and settle gently onto <object 2>.",
+            "physics": "Pressurized nozzle atomizes water into a coherent slow-settling aerosol mist cloud."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [
+            {
+              "timestamp_range": "00:04.0-00:10.0",
+              "ambience": "Quiet artisanal bakery room tone replacing the stand mixer hum."
+            }
+          ],
+          "special_audio_events": [
+            {
+              "timestamp": "00:05.0",
+              "sound_description": "Crisp plastic click-and-squeak of a spray trigger followed immediately by a soft airy mist hiss.",
+              "visual_sync": "Matches the first trigger squeeze and backlit mist burst from <object 3>."
+            },
+            {
+              "timestamp": "00:06.8",
+              "sound_description": "Second crisp plastic trigger click and fine airy liquid mist hiss.",
+              "visual_sync": "Matches the second trigger squeeze and mist burst over <object 2>."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

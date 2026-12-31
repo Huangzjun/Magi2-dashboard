@@ -1,0 +1,284 @@
+{
+  "global_layer": {
+    "context": "Sports and Transit Contrast, ocean surfing cut to railway hall",
+    "description": "A 10-second two-segment sequence cuts cleanly from a sunlit ocean surfer carving a massive turquoise wave to a low-angle view inside a cavernous railway hall featuring a PA speaker and glowing amber LED sign reading DEPARTURES. Natural documentary cinematography, deep depth of field, and clear camera motion preserve spray physics, legible amber LED text, and the startling flight of a grey pigeon.",
+    "aesthetics": {
+      "style": "natural documentary cinematography",
+      "contrast": "Moderate natural contrast with bright sunlit water highlights in the first shot and open architectural shadow detail in the second shot.",
+      "saturation": "Restrained true-to-life saturation with vivid turquoise water, yellow surfboard, and warm amber LED text against cool grey stone.",
+      "color_scheme": "Turquoise, sunlit white foam, and yellow in the beach shot cutting to cool iron grey, stone, and glowing amber LED accents in the station.",
+      "mood_atmosphere": "exhilarating shifting to cavernous and alert"
+    },
+    "audio_baseline": {
+      "ambience": "Loud roaring crash of ocean waves and rhythmic water slicing with faint distant beach crowd cheers.",
+      "dialogue": {
+        "language": "",
+        "speaker_tags": []
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Glossy bright yellow shortboard surfboard cutting across the face of a turquoise ocean wave.",
+        "shape_and_color": "Sleek pointed yellow surfboard with polished wet deck.",
+        "texture": "Smooth glossy fiberglass coated in gleaming water sheen.",
+        "relative_size": "medium beneath <subject 1>",
+        "position": "Under <subject 1>'s feet in the center of <scene 1>.",
+        "orientation": "Angled diagonally downward along the wave face toward screen-right."
+      },
+      {
+        "object_id": "<object 2>",
+        "description": "Dual-horn black metallic public address speaker mounted high on a wrought-iron column with a small red indicator light on its base.",
+        "shape_and_color": "Matte black double-coned metal PA horn speaker with compact dark housing and small circular indicator lens.",
+        "texture": "Weathered matte painted metal and smooth indicator glass.",
+        "relative_size": "medium in upper center frame of <scene 2>",
+        "position": "Off-screen in <scene 1>, mounted high at center of <scene 2> next to <object 3>.",
+        "orientation": "Dual horns angled outward and slightly downward over the concourse."
+      },
+      {
+        "object_id": "<object 3>",
+        "description": "Massive dark rectangular railway digital display board glowing with crisp amber LED text reading DEPARTURES.",
+        "shape_and_color": "Wide black metal display housing with bright amber-orange LED dot-matrix header text.",
+        "texture": "Matte black metal frame with luminous glass LED panel.",
+        "relative_size": "large in upper center-right of <scene 2>",
+        "position": "Off-screen in <scene 1>, suspended high beside <object 2> in <scene 2>.",
+        "orientation": "Front-facing directly toward the concourse and camera."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Bright midday coastal sunlight casting gleaming highlights across water and foam in <scene 1>, with stable exposure.",
+      "direction": "High overhead midday sun illuminating the wave face and surfer.",
+      "shadows": "Crisp sunlit highlights and open aqua shadows in the curling wave.",
+      "source_consistency": "Steady midday sun in <scene 1>, switching cleanly to diffuse overcast skylight and warm interior fixtures in <scene 2>."
+    },
+    "environment_baseline": {
+      "background_setting": "<scene 1>: Massive shimmering turquoise ocean wave with crashing white foam and a distant golden sandy beach dotted with tiny spectators and red and blue umbrellas. <scene 2>: Cavernous historic railway station hall with towering wrought-iron columns, steel roof beams, polished grey stone floor, and out-of-focus winter travelers rolling suitcases below."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Young athletic male surfer with sun-bleached blonde hair wearing a snug black neoprene wetsuit, carving dynamically on <object 1>.",
+        "position": "Centered on the turquoise wave face in <scene 1>.",
+        "orientation": "Crouched in three-quarter profile riding toward screen-right.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "early twenties",
+          "facial_features": "Sun-tanned focused face with determined eyes.",
+          "clothing": "Skin-tight black full-length neoprene wetsuit.",
+          "appearance_details": "Wet sun-bleached blonde hair swept back by ocean wind."
+        }
+      },
+      {
+        "subject_id": "<subject 2>",
+        "description": "Grey city pigeon with dark wing bars perched on a steel overhead beam near <object 2>.",
+        "position": "Off-screen in <scene 1>, perched on the upper-left steel beam near <object 2> at the start of <scene 2>.",
+        "orientation": "Profile facing toward screen-right.",
+        "visual_attributes": {
+          "gender": "",
+          "ethnicity": "",
+          "age_group": "adult bird",
+          "facial_features": "Small dark eyes and short beak.",
+          "clothing": "",
+          "appearance_details": "Smooth grey plumage with iridescent neck band and dark wing bars."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "clean two-shot contrast pairing a constant lateral water track with a slow low-angle upward tilt",
+      "default_depth_of_field": "Deep depth of field preserving surfer form, wave spray, and crisp DEPARTURES LED lettering.",
+      "lens_focal_length": "35mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.0",
+          "segment_description": "In a wide lateral tracking shot with deep focus across <scene 1>, <subject 1> crouches low on <object 1> carving aggressively down the turquoise wave face and executes a sharp back-foot cutback in event 1. A high sweeping fan of white water spray arcs cleanly into the air while <subject 1> holds balanced momentum across the wave before the clean cut.",
+          "active_background": "<scene 1> crashing white ocean foam behind the wave and distant golden beach lined with red and blue umbrellas moving in steady lateral parallax.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <subject 1>, <object 1>, and the arcing spray sharply defined.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front-Right, at Wide range and Eye-level height, looking at <subject 1> from the front-right at a 35-degree angle.",
+            "composition": "Wide lateral tracking keeping <subject 1> centered as he travels toward screen-right with strong coastal background parallax.",
+            "camera_movement": {
+              "type": "truck",
+              "direction": "right",
+              "intensity": "moderate"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Carves swiftly across the turquoise wave face and pivots sharply on its tail edge.",
+              "motion_detail": "Glides rapidly toward screen-right, banks steeply at 00:01.8 throwing a high spray sheet, and stabilizes cleanly along the lower wave trough by 00:03.6.",
+              "visible_condition": "Glossy yellow board clearly visible beneath <subject 1>'s feet through bright white spray."
+            },
+            "spatial_position": {
+              "location": "center midground on wave face",
+              "relative_size": "medium within frame",
+              "orientation": "angled forward toward screen-right"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:04.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground",
+              "relative_size": "full body fills about 45 percent of frame height",
+              "orientation": "three-quarter profile riding screen-right"
+            },
+            "action": {
+              "primary_action": "Carving rapidly down the wave face on <object 1> and shifting weight hard onto his back foot to throw a high spray",
+              "body_configuration": "Low athletic surf crouch with bent knees, arms extended wide for balance, torso twisted into the turn.",
+              "motion_detail": "Drives fast along the face from 00:00.0 to 00:01.7, snaps weight back onto rear foot at 00:01.8 launching a sweeping spray fan, and recovers balanced crouch through 00:04.0.",
+              "interaction": "Both feet maintain firm planted contact on <object 1> throughout the carve.",
+              "facial_expression": "Focused energetic concentration looking along the wave path."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:01.8-00:03.6",
+            "trigger": "<subject 1> abruptly shifts his weight onto his back foot to carve the rail of <object 1>.",
+            "effect_outcome": "A high coherent fan of white water spray arcs cleanly above the wave crest while <subject 1> holds steady forward speed.",
+            "physics": "Board rail displacement shears surface water upward into one sweeping parabolic spray sheet."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:01.8",
+              "sound_description": "Pronounced rhythmic swoosh and sharp water hiss as the surfboard rail slices through the wave.",
+              "visual_sync": "Aligns with <subject 1>'s sharp back-foot carve and water spray."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.0-00:10.0",
+          "segment_description": "Cutting to a low-angle upward tilt inside <scene 2>, <object 2> hangs beside <object 3>, whose front-facing digital display clearly shows glowing amber LED text reading DEPARTURES from 00:04.0 to 00:10.0. In event 2, the small red indicator light on <object 2> illuminates alongside a double PA chime, causing <subject 2> to burst into flight from the steel beam while travelers roll suitcases below.",
+          "active_background": "<scene 2> towering wrought-iron railway hall columns and out-of-focus winter travelers rolling suitcases across polished grey stone tiles below.",
+          "lighting_delta": "Diffuse cool skylight from high station arches blended with warm interior architectural lamps and bright amber LED glow from <object 3>.",
+          "camera_delta": {
+            "focus": "Deep focus keeps <object 2>, the amber LED text DEPARTURES on <object 3>, and <subject 2> cleanly legible.",
+            "camera_position": "Relative to <object 2>, the camera sits Front, at Medium range and Low-angle height, looking at <object 2> from the front at a 35-degree upward angle.",
+            "composition": "Architectural low-angle framing centering <object 2> beside <object 3> with concourse depth receding below.",
+            "camera_movement": {
+              "type": "tilt",
+              "direction": "up",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 2>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Small red indicator light on its base switches cleanly on at 00:05.6 and glows steadily.",
+              "motion_detail": "Speaker housing remains fixed on the wrought-iron column while its indicator LED illuminates sharply.",
+              "visible_condition": "Black dual-horn speaker intact with a bright glowing red indicator dot active from 00:05.6 through 00:10.0."
+            },
+            "spatial_position": {
+              "location": "upper center foreground",
+              "relative_size": "medium within frame",
+              "orientation": "horns angled outward over the hall"
+            }
+          },
+          {
+            "object_id": "<object 3>",
+            "timestamp": "00:04.0-00:10.0",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Displays crisp steady amber LED lettering reading DEPARTURES throughout the segment.",
+              "motion_detail": "Remains solidly mounted and motionless with clear readable LED typography."
+            },
+            "spatial_position": {
+              "location": "upper center-right midground",
+              "relative_size": "large within upper frame",
+              "orientation": "front-facing directly toward camera"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 2>",
+            "timestamp": "00:04.0-00:09.2",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "upper left steel beam, flying diagonally toward upper right",
+              "relative_size": "small within upper frame",
+              "orientation": "facing screen-right, then climbing upward right"
+            },
+            "action": {
+              "primary_action": "Startling at the PA chime and abruptly taking flight off the steel beam across the upper hall",
+              "body_configuration": "Compact perched posture transitioning to outstretched flapping grey wings.",
+              "motion_detail": "Rests on beam from 00:04.0 to 00:05.8, pushes off cleanly at 00:05.9 with brisk wingbeats, and exits cleanly toward upper screen-right by 00:09.2.",
+              "interaction": "Separates cleanly from the steel beam upon takeoff.",
+              "facial_expression": "Alert avian posture."
+            }
+          }
+        ],
+        "text_render": [
+          {
+            "text": "DEPARTURES",
+            "timestamp": "00:04.0-00:10.0",
+            "location": "upper center-right header of <object 3>",
+            "size": "large bold display lettering clearly legible across the frame",
+            "color": "glowing amber-orange LED against dark matte black display",
+            "font": "clean uppercase sans-serif dot-matrix LED display font",
+            "appearance_details": "Front-facing luminous text mounted solidly on <object 3>, continuously readable throughout the segment."
+          }
+        ],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:05.6-00:09.2",
+            "trigger": "The red indicator light on <object 2> turns on and a sharp double PA chime echoes through the hall.",
+            "effect_outcome": "<subject 2> bursts off the steel beam in brisk flight toward the upper right while booming muffled PA announcements echo over rolling suitcases.",
+            "physics": "Sudden acoustic impulse startles the perched bird into rapid lift-generating wingbeats."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [
+            {
+              "timestamp_range": "00:04.0-00:10.0",
+              "ambience": "Cavernous echoing railway transit hall ambience with heavy rhythmic rolling suitcase wheels, overlapping footsteps on stone tiles, and a booming muffled male PA announcement."
+            }
+          ],
+          "special_audio_events": [
+            {
+              "timestamp": "00:05.6",
+              "sound_description": "Sharp distinct double electronic PA chime ringing across the vaulted hall.",
+              "visual_sync": "Matches the red indicator light illuminating on <object 2>."
+            },
+            {
+              "timestamp": "00:05.9",
+              "sound_description": "Brief fluttering wingbeats echoing lightly overhead.",
+              "visual_sync": "Matches <subject 2> lifting off the steel beam."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

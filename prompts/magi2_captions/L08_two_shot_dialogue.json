@@ -1,0 +1,285 @@
+{
+  "global_layer": {
+    "context": "Period Drama, foggy cobblestone street two-shot dialogue",
+    "description": "A 10-second two-segment period drama sequence opens with a slow right arc shot around a young couple embracing under an amber streetlamp on a foggy cobblestone street, then cuts cleanly to a static medium close-up of an elderly bearded man stepping forward from the watching crowd to ask a stern question. Warm amber practical streetlamp light, open misty shadow detail, and moderate depth of field preserve period wardrobe and facial emotion.",
+    "aesthetics": {
+      "style": "naturalistic period film cinematography",
+      "contrast": "Moderate atmospheric contrast with warm glowing streetlamp highlights and soft open evening mist shadows.",
+      "saturation": "Restrained period-accurate saturation featuring charcoal wool, beige trench coat, burgundy velvet, and warm amber lamp glow.",
+      "color_scheme": "Muted slate evening mist warmed by golden amber streetlamp pools and rich burgundy and brown wardrobe tones.",
+      "mood_atmosphere": "melancholic, tense, and intimate"
+    },
+    "audio_baseline": {
+      "ambience": "Continuous low murmur from the watching crowd, faint ambient wind whistle, distant cobblestone footsteps, and a solo cello playing a sustained melancholic melody at a slow tempo.",
+      "dialogue": {
+        "language": "English",
+        "speaker_tags": [
+          "<subject 3>"
+        ]
+      }
+    },
+    "objects_static": [
+      {
+        "object_id": "<object 1>",
+        "description": "Ornate dark wrought-iron vintage streetlamp glowing with warm amber lantern light in the evening fog.",
+        "shape_and_color": "Tall black cast-iron lamppost topped by a warm glowing amber glass lantern.",
+        "texture": "Textured matte wrought iron and misty warm glowing glass.",
+        "relative_size": "large vertical background landmark",
+        "position": "Standing along the cobblestone curb behind <subject 1> and <subject 2> in the upper midground.",
+        "orientation": "Upright vertical landmark."
+      }
+    ],
+    "video_metadata": {
+      "duration": 10.0,
+      "aspect_ratio": "16:9"
+    },
+    "lighting_baseline": {
+      "conditions": "Warm amber motivated streetlamp light diffused through thick evening fog with gentle cool ambient fill and stable exposure.",
+      "direction": "High warm amber back-side light from <object 1> creating soft rim illumination on wool coats and mist.",
+      "shadows": "Soft atmospheric shadows with open readable detail on faces and period fabrics.",
+      "source_consistency": "Warm amber streetlamp and cool misty evening fill hold steady across both shots."
+    },
+    "environment_baseline": {
+      "background_setting": "Foggy historic cobblestone street at dusk illuminated by <object 1>, flanked by dim stone facades and a gathered crowd of pedestrians in vintage overcoats fading into evening mist."
+    },
+    "alive_subjects_static": [
+      {
+        "subject_id": "<subject 1>",
+        "description": "Young man wearing a heavy charcoal wool overcoat, holding <subject 2> in a tight emotional embrace.",
+        "position": "Centered on the foggy cobblestone street beneath <object 1>.",
+        "orientation": "Angled inward toward <subject 2> with face buried against her shoulder.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "twenties",
+          "facial_features": "Youthful features partially tucked against <subject 2>'s shoulder.",
+          "clothing": "Heavy vintage charcoal wool overcoat.",
+          "appearance_details": "Short neat dark hair illuminated softly by amber lamp glow."
+        }
+      },
+      {
+        "subject_id": "<subject 2>",
+        "description": "Young woman wearing a beige trench coat and a burgundy velvet cloche hat, tenderly embracing <subject 1>.",
+        "position": "Centered beside <subject 1> on the cobblestone street.",
+        "orientation": "Facing <subject 1> in a close three-quarter embrace.",
+        "visual_attributes": {
+          "gender": "female",
+          "ethnicity": "Caucasian",
+          "age_group": "twenties",
+          "facial_features": "Gentle emotional expression with eyes softly closed.",
+          "clothing": "Tailored beige trench coat and fitted burgundy velvet cloche hat.",
+          "appearance_details": "Hands gently clutching the back of <subject 1>'s heavy wool overcoat."
+        }
+      },
+      {
+        "subject_id": "<subject 3>",
+        "description": "Elderly man with a weathered face, prominent brows, and thick white beard, wearing a brown corduroy jacket, stepping out with stern authority.",
+        "position": "At the front edge of the misty crowd in <scene 1>, stepping into center foreground focus in the second segment.",
+        "orientation": "Facing screen-left toward <subject 1> and the camera.",
+        "visual_attributes": {
+          "gender": "male",
+          "ethnicity": "Caucasian",
+          "age_group": "late sixties",
+          "facial_features": "Deeply weathered skin, prominent furrowed eyebrows, thick full white beard.",
+          "clothing": "Textured brown corduroy jacket over a muted wool shirt.",
+          "appearance_details": "Worn weathered gesturing right hand."
+        }
+      },
+      {
+        "subject_id": "<subject 4>",
+        "description": "Dense background crowd of pedestrians dressed in dark vintage overcoats watching quietly from the evening mist.",
+        "position": "Forming a loose semicircle in the misty midground and background behind the couple.",
+        "orientation": "Facing inward toward the center street.",
+        "visual_attributes": {
+          "gender": "mixed",
+          "ethnicity": "Caucasian",
+          "age_group": "adults of varied ages",
+          "facial_features": "Softly blurred faces fading into evening fog.",
+          "clothing": "Dark vintage wool overcoats, scarves, and period hats.",
+          "appearance_details": "Grouped silhouettes craning necks gently to observe."
+        }
+      }
+    ],
+    "camera_cinematography": {
+      "overall_camera_style": "clean two-shot narrative pairing a slow right arc shot with a static medium close-up",
+      "default_depth_of_field": "Moderate depth of field isolating the embracing couple and later <subject 3> sharply against the misty crowd.",
+      "lens_focal_length": "50mm"
+    }
+  },
+  "dynamic_layer": {
+    "timeline_segments": [
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:00.0-00:04.5",
+          "segment_description": "In a medium wide shot executing a slow right arc beneath <object 1>, <subject 1> tightly embraces <subject 2> in the foggy cobblestone street during event 1 while <subject 4> watches quietly from the mist. Heavy wool fabric rustles as <subject 2> gently clutches <subject 1>'s coat and the couple holds a tender still embrace through the clean cut.",
+          "active_background": "Foggy cobblestone street lit by the warm amber glow of <object 1> with <subject 4> standing in softly blurred mist behind.",
+          "camera_delta": {
+            "focus": "Moderate depth of field keeps <subject 1> and <subject 2> sharply defined while <subject 4> softens into the mist.",
+            "camera_position": "Relative to <subject 1>, the camera sits Front-Left, at Medium range and Eye-level height, looking at <subject 1> from the front-left at a 30-degree angle.",
+            "composition": "Centered medium wide framing placing the embracing couple beneath the warm halo of <object 1>.",
+            "camera_movement": {
+              "type": "truck",
+              "direction": "right in a slow smooth arc",
+              "intensity": "subtle"
+            }
+          }
+        },
+        "objects": [
+          {
+            "object_id": "<object 1>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_objects": 1,
+            "dynamic_state": {
+              "state_change": "Emits a steady warm amber lantern halo through drifting evening fog.",
+              "motion_detail": "Shifts slowly in smooth parallax across the upper frame during the right arc."
+            },
+            "spatial_position": {
+              "location": "upper center-right midground",
+              "relative_size": "tall vertical landmark",
+              "orientation": "upright"
+            }
+          }
+        ],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 1>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground",
+              "relative_size": "upper two-thirds of body fill central frame",
+              "orientation": "angled right embracing <subject 2>"
+            },
+            "action": {
+              "primary_action": "Holding <subject 2> tightly with his face buried in her shoulder",
+              "body_configuration": "Standing close with arms wrapped securely around <subject 2>'s shoulders, head tucked down.",
+              "motion_detail": "Tightens his embrace gently during the first two seconds and remains tenderly still through 00:04.5.",
+              "interaction": "Maintains continuous supportive embrace with <subject 2>.",
+              "facial_expression": "Emotionally relieved posture with face buried against her coat shoulder."
+            }
+          },
+          {
+            "subject_id": "<subject 2>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center midground right of <subject 1>",
+              "relative_size": "upper two-thirds of body fill central frame",
+              "orientation": "angled left embracing <subject 1>"
+            },
+            "action": {
+              "primary_action": "Returning <subject 1>'s embrace while gently clutching the back of his charcoal wool coat",
+              "body_configuration": "Standing closely pressed to <subject 1>, both hands resting warmly against his upper back.",
+              "motion_detail": "Fingers softly tighten on the wool fabric from 00:00.6 to 00:02.4, holding steady through 00:04.5.",
+              "interaction": "Both hands rest continuously on the back of <subject 1>'s wool overcoat.",
+              "facial_expression": "Tender, deeply moved expression beneath her burgundy velvet cloche hat."
+            }
+          },
+          {
+            "subject_id": "<subject 4>",
+            "timestamp": "00:00.0-00:04.5",
+            "number_of_subjects": 10,
+            "spatial_position": {
+              "location": "misty background semicircle",
+              "relative_size": "medium distant silhouettes",
+              "orientation": "facing inward toward center"
+            },
+            "action": {
+              "primary_action": "Standing quietly in the evening fog and subtly craning necks to watch the embrace",
+              "body_configuration": "Clustered upright silhouettes bundled in period overcoats.",
+              "motion_detail": "Minimal quiet weight shifts and slight head turns throughout 00:00.0 to 00:04.5.",
+              "interaction": "",
+              "facial_expression": "Quiet curious observation."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 1",
+            "timestamp_range": "00:00.6-00:03.0",
+            "trigger": "<subject 1> and <subject 2> tighten their embrace in heavy wool coats.",
+            "effect_outcome": "Distinct wool fabric rustling sounds in the foreground as the couple holds steady in the warm amber mist.",
+            "physics": "Thick layered wool sleeves and lapels rub audibly during contact."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:01.0",
+              "sound_description": "Distinct rustle of heavy wool overcoats pressing together.",
+              "visual_sync": "Matches <subject 2> clutching the back of <subject 1>'s coat."
+            }
+          ]
+        }
+      },
+      {
+        "segment_basic_info": {
+          "timestamp_range": "00:04.5-00:10.0",
+          "segment_description": "Cutting to a static medium close-up with moderate depth of field, <subject 3> steps forward from the edge of <subject 4> into sharp focus, furrows his prominent brows, gestures toward <subject 1> with a worn hand, and asks his stern question in event 2. He leans slightly forward and holds a firm expectant gaze through the closing frame.",
+          "active_background": "Foggy evening cobblestone street and softly blurred vintage overcoats of <subject 4> bathed in warm amber mist behind <subject 3>.",
+          "camera_delta": {
+            "focus": "Moderate depth of field holds <subject 3>'s weathered face, white beard, and gesturing hand razor sharp.",
+            "camera_position": "Relative to <subject 3>, the camera sits Front-Left, at Close-up range and Eye-level height, looking at <subject 3> from the front-left at a 20-degree angle.",
+            "composition": "Centered static medium close-up with <subject 3> stepping cleanly into the central foreground third.",
+            "camera_movement": {
+              "type": "static",
+              "direction": "fixed",
+              "intensity": "steady"
+            }
+          }
+        },
+        "objects": [],
+        "alive_subjects": [
+          {
+            "subject_id": "<subject 3>",
+            "timestamp": "00:04.5-00:10.0",
+            "number_of_subjects": 1,
+            "spatial_position": {
+              "location": "center foreground",
+              "relative_size": "head, shoulders, and gesturing hand fill central frame",
+              "orientation": "angled slightly screen-left toward <subject 1>"
+            },
+            "action": {
+              "primary_action": "Stepping forward into sharp focus, gesturing toward <subject 1>, and asking a firm question",
+              "body_configuration": "Sturdy upright torso leaning slightly forward, worn right hand raised in a deliberate pointing gesture.",
+              "motion_detail": "Takes one firm step forward from 00:04.5 to 00:05.4, raises his worn hand toward screen-left while speaking clearly from 00:05.6 to 00:08.9, and holds a steady questioning posture through 00:10.0.",
+              "interaction": "Directs his hand gesture and stern gaze straight toward <subject 1> off-screen left.",
+              "facial_expression": "Stern furrowed prominent brows, intense questioning eyes, firm raspy mouth articulation."
+            }
+          }
+        ],
+        "text_render": [],
+        "causal_events": [
+          {
+            "event_id": "event 2",
+            "timestamp_range": "00:04.5-00:09.2",
+            "trigger": "<subject 3> steps out of the crowd and raises his hand to question <subject 1>.",
+            "effect_outcome": "His firm raspy voice dominates the foreground over the muted crowd murmur while he holds a settled confrontational stance.",
+            "physics": "Footstep contacts cobblestone firmly as torso leans forward."
+          }
+        ],
+        "audio": {
+          "dialogue_lines": [
+            {
+              "timestamp": "00:05.6-00:08.9",
+              "speaker": "<subject 3>",
+              "text": "Where exactly have you been these past few weeks?",
+              "delivery": "firm, stern, raspy elderly male voice"
+            }
+          ],
+          "ambience_deltas": [],
+          "special_audio_events": [
+            {
+              "timestamp": "00:04.9",
+              "sound_description": "Firm leather shoe step striking damp cobblestone.",
+              "visual_sync": "Matches <subject 3> stepping forward into focus."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
