@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:52:45.278381+00:00",
+  "generated_at": "2027-01-02T06:56:35.349034+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -1016,6 +1016,319 @@
           "vs_ref_audio": {
             "cosine": 0.5743,
             "rel_l2": 0.8432
+          }
+        }
+      }
+    },
+    {
+      "run_id": "official_student_b2_fold_step0100_ema_8s_bf16",
+      "label": "Official Student B2 Fold16->8 Step 100 EMA (8-step BF16)",
+      "role": "student",
+      "mode": "bf16",
+      "checkpoint_step": 100,
+      "notes": "",
+      "updated_at": "2027-01-02T05:52:33.238812+00:00",
+      "init_seconds": 50.67,
+      "params": {
+        "infer_steps": 8,
+        "seconds": 10.0,
+        "resolution": "1280x720",
+        "aspect_ratio": "16:9",
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "video_decoder": "turbo",
+        "generate_audio": true
+      },
+      "summary": {
+        "completed_prompts": 12,
+        "total_prompts": 12,
+        "mean_wall_seconds": 425.53
+      },
+      "aggregate": {
+        "num_evaluated": 12,
+        "mean_wall_seconds": 425.528,
+        "mean_sharpness": 155.145,
+        "mean_motion": 7.789,
+        "mean_audio_rms": 0.044,
+        "mean_audio_hf8k": 0.004,
+        "mean_pixel_psnr_vs_ref": 19.219,
+        "mean_audio_cosine_vs_ref": 0.668
+      },
+      "items": {
+        "L01_lipsync_journalist": {
+          "prompt_id": "L01_lipsync_journalist",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L01_lipsync_journalist.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L01_lipsync_journalist_grid.png",
+          "wall_seconds": 464.09,
+          "peak_hbm_gib": 62.87,
+          "video_sharpness_laplacian": 131.27,
+          "video_temporal_motion": 2.587,
+          "audio_stats": {
+            "rms": 0.07468,
+            "peak": 0.78781,
+            "hf_energy_ratio_8k": 0.00035,
+            "spectral_centroid_hz": 1735.26
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 22.12,
+            "pixel_mae": 8.46
+          },
+          "vs_ref_audio": {
+            "cosine": 0.4718,
+            "rel_l2": 0.9706
+          }
+        },
+        "L02_guitar_stage_speech": {
+          "prompt_id": "L02_guitar_stage_speech",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L02_guitar_stage_speech.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L02_guitar_stage_speech_grid.png",
+          "wall_seconds": 418.84,
+          "peak_hbm_gib": 63.02,
+          "video_sharpness_laplacian": 224.92,
+          "video_temporal_motion": 5.234,
+          "audio_stats": {
+            "rms": 0.05323,
+            "peak": 0.564,
+            "hf_energy_ratio_8k": 0.00046,
+            "spectral_centroid_hz": 1818.77
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 19.44,
+            "pixel_mae": 13.42
+          },
+          "vs_ref_audio": {
+            "cosine": 0.3409,
+            "rel_l2": 1.0942
+          }
+        },
+        "L03_baseball_action": {
+          "prompt_id": "L03_baseball_action",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L03_baseball_action.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L03_baseball_action_grid.png",
+          "wall_seconds": 423.52,
+          "peak_hbm_gib": 63.22,
+          "video_sharpness_laplacian": 186.15,
+          "video_temporal_motion": 5.271,
+          "audio_stats": {
+            "rms": 0.02405,
+            "peak": 0.9071,
+            "hf_energy_ratio_8k": 0.00038,
+            "spectral_centroid_hz": 1707.69
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 17.34,
+            "pixel_mae": 21.28
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9842,
+            "rel_l2": 0.1834
+          }
+        },
+        "L04_frying_kitchen": {
+          "prompt_id": "L04_frying_kitchen",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L04_frying_kitchen.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L04_frying_kitchen_grid.png",
+          "wall_seconds": 424.91,
+          "peak_hbm_gib": 63.42,
+          "video_sharpness_laplacian": 142.24,
+          "video_temporal_motion": 9.053,
+          "audio_stats": {
+            "rms": 0.02119,
+            "peak": 0.32596,
+            "hf_energy_ratio_8k": 0.01092,
+            "spectral_centroid_hz": 3426.34
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.63,
+            "pixel_mae": 23.88
+          },
+          "vs_ref_audio": {
+            "cosine": 0.4571,
+            "rel_l2": 0.9037
+          }
+        },
+        "L05_surfing_to_station": {
+          "prompt_id": "L05_surfing_to_station",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L05_surfing_to_station.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L05_surfing_to_station_grid.png",
+          "wall_seconds": 423.74,
+          "peak_hbm_gib": 63.55,
+          "video_sharpness_laplacian": 290.84,
+          "video_temporal_motion": 13.05,
+          "audio_stats": {
+            "rms": 0.04401,
+            "peak": 0.64655,
+            "hf_energy_ratio_8k": 0.00082,
+            "spectral_centroid_hz": 1806.39
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.61,
+            "pixel_mae": 21.51
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9086,
+            "rel_l2": 0.4177
+          }
+        },
+        "L06_rain_driving_night": {
+          "prompt_id": "L06_rain_driving_night",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L06_rain_driving_night.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L06_rain_driving_night_grid.png",
+          "wall_seconds": 419.19,
+          "peak_hbm_gib": 63.64,
+          "video_sharpness_laplacian": 94.7,
+          "video_temporal_motion": 4.19,
+          "audio_stats": {
+            "rms": 0.03956,
+            "peak": 0.26578,
+            "hf_energy_ratio_8k": 0.00097,
+            "spectral_centroid_hz": 1951.38
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 22.78,
+            "pixel_mae": 9.51
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9836,
+            "rel_l2": 0.1998
+          }
+        },
+        "L07_chinese_rain_city": {
+          "prompt_id": "L07_chinese_rain_city",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L07_chinese_rain_city.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L07_chinese_rain_city_grid.png",
+          "wall_seconds": 422.02,
+          "peak_hbm_gib": 63.79,
+          "video_sharpness_laplacian": 123.56,
+          "video_temporal_motion": 12.744,
+          "audio_stats": {
+            "rms": 0.08112,
+            "peak": 0.77634,
+            "hf_energy_ratio_8k": 0.00104,
+            "spectral_centroid_hz": 1878.03
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.1,
+            "pixel_mae": 23.85
+          },
+          "vs_ref_audio": {
+            "cosine": 0.4992,
+            "rel_l2": 0.9594
+          }
+        },
+        "L08_two_shot_dialogue": {
+          "prompt_id": "L08_two_shot_dialogue",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L08_two_shot_dialogue.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L08_two_shot_dialogue_grid.png",
+          "wall_seconds": 425.03,
+          "peak_hbm_gib": 63.98,
+          "video_sharpness_laplacian": 32.23,
+          "video_temporal_motion": 3.884,
+          "audio_stats": {
+            "rms": 0.04181,
+            "peak": 0.43533,
+            "hf_energy_ratio_8k": 0.00038,
+            "spectral_centroid_hz": 1666.01
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 25.92,
+            "pixel_mae": 7.71
+          },
+          "vs_ref_audio": {
+            "cosine": 0.5607,
+            "rel_l2": 0.8388
+          }
+        },
+        "L09_fluffy_dog_stairs": {
+          "prompt_id": "L09_fluffy_dog_stairs",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L09_fluffy_dog_stairs.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L09_fluffy_dog_stairs_grid.png",
+          "wall_seconds": 421.55,
+          "peak_hbm_gib": 64.1,
+          "video_sharpness_laplacian": 98.52,
+          "video_temporal_motion": 14.49,
+          "audio_stats": {
+            "rms": 0.06218,
+            "peak": 0.61606,
+            "hf_energy_ratio_8k": 6e-05,
+            "spectral_centroid_hz": 1412.88
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.65,
+            "pixel_mae": 25.63
+          },
+          "vs_ref_audio": {
+            "cosine": 0.3698,
+            "rel_l2": 1.0434
+          }
+        },
+        "L10_motorcycle_highway": {
+          "prompt_id": "L10_motorcycle_highway",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L10_motorcycle_highway.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L10_motorcycle_highway_grid.png",
+          "wall_seconds": 423.69,
+          "peak_hbm_gib": 64.26,
+          "video_sharpness_laplacian": 253.76,
+          "video_temporal_motion": 8.212,
+          "audio_stats": {
+            "rms": 0.04761,
+            "peak": 0.43835,
+            "hf_energy_ratio_8k": 0.00025,
+            "spectral_centroid_hz": 1373.12
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 17.01,
+            "pixel_mae": 19.86
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9737,
+            "rel_l2": 0.2429
+          }
+        },
+        "L11_mixer_craft_macro": {
+          "prompt_id": "L11_mixer_craft_macro",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L11_mixer_craft_macro.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L11_mixer_craft_macro_grid.png",
+          "wall_seconds": 422.01,
+          "peak_hbm_gib": 64.41,
+          "video_sharpness_laplacian": 128.51,
+          "video_temporal_motion": 10.533,
+          "audio_stats": {
+            "rms": 0.02737,
+            "peak": 0.70596,
+            "hf_energy_ratio_8k": 0.0317,
+            "spectral_centroid_hz": 4499.45
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 19.89,
+            "pixel_mae": 14.53
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9065,
+            "rel_l2": 0.4224
+          }
+        },
+        "L12_music_producer_piano": {
+          "prompt_id": "L12_music_producer_piano",
+          "video_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L12_music_producer_piano.mp4",
+          "grid_url": "assets/runs/official_student_b2_fold_step0100_ema_8s_bf16/L12_music_producer_piano_grid.png",
+          "wall_seconds": 417.75,
+          "peak_hbm_gib": 64.5,
+          "video_sharpness_laplacian": 155.04,
+          "video_temporal_motion": 4.215,
+          "audio_stats": {
+            "rms": 0.01507,
+            "peak": 0.12027,
+            "hf_energy_ratio_8k": 4e-05,
+            "spectral_centroid_hz": 1729.3
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 20.14,
+            "pixel_mae": 15.17
+          },
+          "vs_ref_audio": {
+            "cosine": 0.561,
+            "rel_l2": 0.8796
           }
         }
       }
