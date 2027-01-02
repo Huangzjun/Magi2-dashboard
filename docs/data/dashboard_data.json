@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:56:35.349034+00:00",
+  "generated_at": "2027-01-02T11:22:02.537691+00:00",
   "project": {
     "title": "MAGI-2 (482B) Step-Distillation Evaluation Dashboard",
     "subtitle": "LightX2V 8-NPU (SP8+EP8) Inference Comparison · 16-Step Teacher vs 8-Step Student",
@@ -394,6 +394,319 @@
     ]
   },
   "runs": [
+    {
+      "run_id": "official_baseline_magi2_4s_bf16",
+      "label": "Official MAGI-2 Naive 4-step (No LoRA · BF16)",
+      "role": "baseline",
+      "mode": "bf16",
+      "checkpoint_step": null,
+      "notes": "",
+      "updated_at": "2027-01-02T07:51:52.992842+00:00",
+      "init_seconds": 44.57,
+      "params": {
+        "infer_steps": 4,
+        "seconds": 10.0,
+        "resolution": "1280x720",
+        "aspect_ratio": "16:9",
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "video_decoder": "turbo",
+        "generate_audio": true
+      },
+      "summary": {
+        "completed_prompts": 12,
+        "total_prompts": 12,
+        "mean_wall_seconds": 215.04
+      },
+      "aggregate": {
+        "num_evaluated": 12,
+        "mean_wall_seconds": 215.037,
+        "mean_sharpness": 55.091,
+        "mean_motion": 5.045,
+        "mean_audio_rms": 0.033,
+        "mean_audio_hf8k": 0.007,
+        "mean_pixel_psnr_vs_ref": 18.812,
+        "mean_audio_cosine_vs_ref": 0.522
+      },
+      "items": {
+        "L01_lipsync_journalist": {
+          "prompt_id": "L01_lipsync_journalist",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L01_lipsync_journalist.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L01_lipsync_journalist_grid.png",
+          "wall_seconds": 216.62,
+          "peak_hbm_gib": 62.87,
+          "video_sharpness_laplacian": 34.87,
+          "video_temporal_motion": 1.965,
+          "audio_stats": {
+            "rms": 0.08073,
+            "peak": 0.69556,
+            "hf_energy_ratio_8k": 0.00036,
+            "spectral_centroid_hz": 1718.47
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 22.5,
+            "pixel_mae": 9.33
+          },
+          "vs_ref_audio": {
+            "cosine": 0.1739,
+            "rel_l2": 1.2531
+          }
+        },
+        "L02_guitar_stage_speech": {
+          "prompt_id": "L02_guitar_stage_speech",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L02_guitar_stage_speech.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L02_guitar_stage_speech_grid.png",
+          "wall_seconds": 210.69,
+          "peak_hbm_gib": 63.02,
+          "video_sharpness_laplacian": 97.2,
+          "video_temporal_motion": 3.496,
+          "audio_stats": {
+            "rms": 0.03569,
+            "peak": 0.37088,
+            "hf_energy_ratio_8k": 0.00068,
+            "spectral_centroid_hz": 2103.22
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 19.56,
+            "pixel_mae": 15.31
+          },
+          "vs_ref_audio": {
+            "cosine": 0.1916,
+            "rel_l2": 1.0646
+          }
+        },
+        "L03_baseball_action": {
+          "prompt_id": "L03_baseball_action",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L03_baseball_action.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L03_baseball_action_grid.png",
+          "wall_seconds": 213.45,
+          "peak_hbm_gib": 63.22,
+          "video_sharpness_laplacian": 40.93,
+          "video_temporal_motion": 2.122,
+          "audio_stats": {
+            "rms": 0.01739,
+            "peak": 0.83633,
+            "hf_energy_ratio_8k": 0.00045,
+            "spectral_centroid_hz": 1819.36
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 17.03,
+            "pixel_mae": 22.75
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9148,
+            "rel_l2": 0.4685
+          }
+        },
+        "L04_frying_kitchen": {
+          "prompt_id": "L04_frying_kitchen",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L04_frying_kitchen.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L04_frying_kitchen_grid.png",
+          "wall_seconds": 216.5,
+          "peak_hbm_gib": 63.42,
+          "video_sharpness_laplacian": 55.81,
+          "video_temporal_motion": 6.162,
+          "audio_stats": {
+            "rms": 0.01356,
+            "peak": 0.31012,
+            "hf_energy_ratio_8k": 0.01871,
+            "spectral_centroid_hz": 3834.83
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.18,
+            "pixel_mae": 27.5
+          },
+          "vs_ref_audio": {
+            "cosine": 0.4155,
+            "rel_l2": 0.9098
+          }
+        },
+        "L05_surfing_to_station": {
+          "prompt_id": "L05_surfing_to_station",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L05_surfing_to_station.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L05_surfing_to_station_grid.png",
+          "wall_seconds": 215.54,
+          "peak_hbm_gib": 63.55,
+          "video_sharpness_laplacian": 116.89,
+          "video_temporal_motion": 8.458,
+          "audio_stats": {
+            "rms": 0.03597,
+            "peak": 0.51031,
+            "hf_energy_ratio_8k": 0.0016,
+            "spectral_centroid_hz": 2163.78
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.38,
+            "pixel_mae": 23.84
+          },
+          "vs_ref_audio": {
+            "cosine": 0.842,
+            "rel_l2": 0.5475
+          }
+        },
+        "L06_rain_driving_night": {
+          "prompt_id": "L06_rain_driving_night",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L06_rain_driving_night.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L06_rain_driving_night_grid.png",
+          "wall_seconds": 215.08,
+          "peak_hbm_gib": 63.64,
+          "video_sharpness_laplacian": 22.39,
+          "video_temporal_motion": 2.84,
+          "audio_stats": {
+            "rms": 0.02432,
+            "peak": 0.2261,
+            "hf_energy_ratio_8k": 0.00278,
+            "spectral_centroid_hz": 2566.41
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 20.87,
+            "pixel_mae": 13.36
+          },
+          "vs_ref_audio": {
+            "cosine": 0.9248,
+            "rel_l2": 0.5326
+          }
+        },
+        "L07_chinese_rain_city": {
+          "prompt_id": "L07_chinese_rain_city",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L07_chinese_rain_city.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L07_chinese_rain_city_grid.png",
+          "wall_seconds": 214.74,
+          "peak_hbm_gib": 63.79,
+          "video_sharpness_laplacian": 34.47,
+          "video_temporal_motion": 7.391,
+          "audio_stats": {
+            "rms": 0.07534,
+            "peak": 0.88443,
+            "hf_energy_ratio_8k": 0.00056,
+            "spectral_centroid_hz": 1569.11
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.1,
+            "pixel_mae": 27.02
+          },
+          "vs_ref_audio": {
+            "cosine": 0.4647,
+            "rel_l2": 0.9642
+          }
+        },
+        "L08_two_shot_dialogue": {
+          "prompt_id": "L08_two_shot_dialogue",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L08_two_shot_dialogue.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L08_two_shot_dialogue_grid.png",
+          "wall_seconds": 216.19,
+          "peak_hbm_gib": 63.98,
+          "video_sharpness_laplacian": 18.67,
+          "video_temporal_motion": 2.695,
+          "audio_stats": {
+            "rms": 0.02375,
+            "peak": 0.34039,
+            "hf_energy_ratio_8k": 0.00078,
+            "spectral_centroid_hz": 1910.16
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 24.15,
+            "pixel_mae": 10.86
+          },
+          "vs_ref_audio": {
+            "cosine": 0.281,
+            "rel_l2": 0.9664
+          }
+        },
+        "L09_fluffy_dog_stairs": {
+          "prompt_id": "L09_fluffy_dog_stairs",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L09_fluffy_dog_stairs.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L09_fluffy_dog_stairs_grid.png",
+          "wall_seconds": 214.97,
+          "peak_hbm_gib": 64.1,
+          "video_sharpness_laplacian": 86.76,
+          "video_temporal_motion": 9.541,
+          "audio_stats": {
+            "rms": 0.04162,
+            "peak": 0.3685,
+            "hf_energy_ratio_8k": 7e-05,
+            "spectral_centroid_hz": 1828.12
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 16.92,
+            "pixel_mae": 27.36
+          },
+          "vs_ref_audio": {
+            "cosine": 0.1299,
+            "rel_l2": 1.0829
+          }
+        },
+        "L10_motorcycle_highway": {
+          "prompt_id": "L10_motorcycle_highway",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L10_motorcycle_highway.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L10_motorcycle_highway_grid.png",
+          "wall_seconds": 216.08,
+          "peak_hbm_gib": 64.26,
+          "video_sharpness_laplacian": 58.56,
+          "video_temporal_motion": 5.186,
+          "audio_stats": {
+            "rms": 0.02617,
+            "peak": 0.27274,
+            "hf_energy_ratio_8k": 0.0004,
+            "spectral_centroid_hz": 1580.56
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 17.8,
+            "pixel_mae": 20.43
+          },
+          "vs_ref_audio": {
+            "cosine": 0.872,
+            "rel_l2": 0.6218
+          }
+        },
+        "L11_mixer_craft_macro": {
+          "prompt_id": "L11_mixer_craft_macro",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L11_mixer_craft_macro.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L11_mixer_craft_macro_grid.png",
+          "wall_seconds": 215.83,
+          "peak_hbm_gib": 64.41,
+          "video_sharpness_laplacian": 39.66,
+          "video_temporal_motion": 8.531,
+          "audio_stats": {
+            "rms": 0.01826,
+            "peak": 0.58777,
+            "hf_energy_ratio_8k": 0.04311,
+            "spectral_centroid_hz": 4829.44
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 18.67,
+            "pixel_mae": 19.14
+          },
+          "vs_ref_audio": {
+            "cosine": 0.6969,
+            "rel_l2": 0.7244
+          }
+        },
+        "L12_music_producer_piano": {
+          "prompt_id": "L12_music_producer_piano",
+          "video_url": "assets/runs/official_baseline_magi2_4s_bf16/L12_music_producer_piano.mp4",
+          "grid_url": "assets/runs/official_baseline_magi2_4s_bf16/L12_music_producer_piano_grid.png",
+          "wall_seconds": 214.76,
+          "peak_hbm_gib": 64.5,
+          "video_sharpness_laplacian": 54.88,
+          "video_temporal_motion": 2.154,
+          "audio_stats": {
+            "rms": 0.00795,
+            "peak": 0.12933,
+            "hf_energy_ratio_8k": 0.0105,
+            "spectral_centroid_hz": 4330.72
+          },
+          "vs_ref_pixel": {
+            "pixel_psnr": 19.58,
+            "pixel_mae": 16.18
+          },
+          "vs_ref_audio": {
+            "cosine": 0.3593,
+            "rel_l2": 0.9379
+          }
+        }
+      }
+    },
     {
       "run_id": "official_baseline_magi2_8s_bf16",
       "label": "Official MAGI-2 Naive 8-step (No LoRA · BF16)",
